@@ -1,0 +1,23 @@
+{
+  "name": "kardyn-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/generate.mjs && vite --host 127.0.0.1",
+    "build": "node scripts/generate.mjs && vite build",
+    "test": "npm run check:generated && npm run build && node --test tests/*.test.mjs",
+    "check:generated": "node scripts/generate.mjs --check",
+    "assets": "node scripts/images.mjs",
+    "check:links": "node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "linkedom": "0.18.15",
+    "sharp": "0.35.6",
+    "vite": "8.4.5"
+  }
+}

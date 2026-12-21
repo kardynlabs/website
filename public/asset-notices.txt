@@ -1,0 +1,19 @@
+Kardyn website asset notices
+
+Scene captures in images/*.webp
+Copyright (c) 2026 Youhana Sheriff and contributors
+Source: https://github.com/kardynlabs/kardyn-engine/tree/v0.12.0/examples
+Kardyn Community License v1.0: see kardyn-license.txt.
+The original scene captures were resized and converted to WebP for this site.
+
+The captured native HUD uses Liberation Sans.
+Upstream: https://github.com/liberationfonts/liberation-fonts
+Digitized data copyright (c) 2010 Google Corporation with Reserved Font
+Arimo, Tinos and Cousine; Copyright (c) 2012 Red Hat, Inc. with Reserved
+Font Name Liberation. SIL Open Font License, Version 1.1.
+Only rendered HUD pixels are included; no Liberation font files are bundled.
+
+The site bundles Space Grotesk Variable from Fontsource.
+Copyright 2020 The Space Grotesk Project Authors
+https://github.com/floriankarsten/space-grotesk
+SIL Open Font License, Version 1.1: see space-grotesk-OFL.txt.
