@@ -17,3 +17,10 @@ The site bundles Space Grotesk Variable from Fontsource.
 Copyright 2020 The Space Grotesk Project Authors
 https://github.com/floriankarsten/space-grotesk
 SIL Open Font License, Version 1.1: see space-grotesk-OFL.txt.
+
+Caldera captures in images/caldera-*.webp
+Copyright (c) 2026 Youhana Sheriff and contributors
+Source: https://github.com/kardynlabs/kardyn-engine/tree/v0.15.0/examples/sanctuary-3d
+Kardyn Community License v1.0: see kardyn-license.txt.
+Captured at tick 60 and converted to WebP; full frame retained.
+Earlier scene captures retain the v0.12.0 provenance above.

@@ -24,3 +24,13 @@ All six captures were visually inspected. East Dock supplied the strongest detai
 Demo paths were derived from `.github/workflows/pages.yml` at v0.12.0 and corroborated by the live landing page. `link-check.txt` records successful HTTP responses for every unique external page and download link in the website.
 
 Official native rendering and platform notes, gameplay guides, license, commercial-use terms, SDK types, and development skills were read at the v0.12.0 tag before writing the page copy. Page content is pinned to the published release.
+
+## Caldera release highlight
+
+The hero, demos and native rendering feature retain the v0.12.0 captures and provenance above. The release highlight uses Caldera from v0.15.0, tag commit `74955d7e3b03b7bf4285ad32e592794a3ee7fd5b`.
+
+The signed native Linux executable was verified against the tag's pinned release key. `KARDYN_TELEMETRY=0 kardyn capture examples/sanctuary-3d/caldera.toml --ticks 60 --width 1280 --height 720` produced the inspected full frame. Sharp WebP quality 84 at widths 640 and 1280 follows the existing pipeline.
+
+Capture executable SHA-256: `b0d522ae1a6ec012e86c739556c3406f8d1a2d0016e663f11fc9dd7f19d9324b`. Original PNG SHA-256: `254712a6e8569e5321dde7294b13f5f2b8d56f4438521e503513084577253510`. The executable and all packaged Caldera scene dependencies were byte-compared with the verified published Linux archive before rollout.
+
+The v0.15.0 release data records publication time and all 15 asset names, byte sizes, URLs and SHA-256 digests. Every asset was downloaded and matched before applying the update. All five archive checksums and four native signatures were checked with the tag's release verifier and pinned key. Source paths were checked in the tag; the refreshed link report covers the resulting public URLs.

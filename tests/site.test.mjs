@@ -12,7 +12,7 @@ const html = render();
 const { document } = parseHTML(html);
 
 test('all downloads correspond to published release assets including checksums', async () => {
-  const evidence = JSON.parse(await readFile('evidence/release-v0.12.0.json', 'utf8'));
+  const evidence = JSON.parse(await readFile('evidence/release-v0.15.0.json', 'utf8'));
   assert.equal(evidence.tag_name, version);
   const assets = new Map(evidence.assets.map(asset => [asset.browser_download_url, asset]));
   const urls = new Set(assets.keys());
@@ -87,7 +87,7 @@ test('production assets resolve from an arbitrary hosting subpath without a CDN'
 });
 
 test('responsive scene images are valid webp files', async () => {
-  for (const scene of ['fps-3d','sanctuary','third-person-3d','flappy-bird','flappy-bird-3d']) {
+  for (const scene of ['fps-3d','sanctuary','third-person-3d','flappy-bird','flappy-bird-3d','caldera']) {
     for (const width of [640,1280]) {
       const m = await sharp(`public/images/${scene}-${width}.webp`).metadata();
       assert.equal(m.width,width);
@@ -126,4 +126,16 @@ test('clipboard unavailable keeps copy hidden; rejected write has an accessible 
   other.querySelector('[data-copy]').click();
   await Promise.resolve();
   assert.match(other.getElementById('copy-status').textContent,/copy it manually/);
+});
+
+
+test('Caldera highlight preserves the hero and demos and pins native feature guides', () => {
+  assert.ok(document.querySelector('.hero-scene img').getAttribute('src').includes('fps-3d'));
+  const feature = document.querySelector('.release-feature');
+  assert.ok(feature.querySelector('img').getAttribute('src').includes('caldera'));
+  for (const guide of ['terrain','environment','particles','profiling']) {
+    assert.ok(feature.querySelector(`a[href$="/docs/${guide}.md"]`).href.includes('/v0.15.0/'));
+  }
+  assert.ok(feature.textContent.includes('supported GPU timestamps'));
+  assert.equal(document.querySelectorAll('.demo-card').length, 3);
 });

@@ -1,0 +1,18 @@
+{
+  "tag": "v0.15.0",
+  "commit": "74955d7e3b03b7bf4285ad32e592794a3ee7fd5b",
+  "source": "Signed Linux build verified against the published v0.15.0 archive",
+  "archive_name": "kardyn-v0.15.0-x86_64-unknown-linux-gnu.tar.gz",
+  "archive_size": 37676088,
+  "archive_sha256": "8e0d1283b2e0aeabea782271633fa560ffdfe129dbdb8f9c81de3267bf999019",
+  "executable_sha256": "b0d522ae1a6ec012e86c739556c3406f8d1a2d0016e663f11fc9dd7f19d9324b",
+  "capture": {
+    "scene": "examples/sanctuary-3d/caldera.toml",
+    "ticks": 60,
+    "width": 1280,
+    "height": 720,
+    "telemetry": "0",
+    "png_sha256": "254712a6e8569e5321dde7294b13f5f2b8d56f4438521e503513084577253510"
+  },
+  "signature_verified": true
+}

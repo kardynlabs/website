@@ -1,0 +1,23 @@
+{
+  "tag": "v0.15.0",
+  "commit": "74955d7e3b03b7bf4285ad32e592794a3ee7fd5b",
+  "files": {
+    "docs/terrain.md": "a1e33c450519f8f1ad108729c5eae091a1b9f09f8b7f1ce118baa69dd40dce89",
+    "docs/environment.md": "e595eaa3ffe0c9ed8eb470d474588994a47cbf6349f8d35d9f738e295b2371e1",
+    "docs/particles.md": "5a3e691d6aa9064972270c8804085861e57575ac9ed3a3ca250e297417602593",
+    "docs/profiling.md": "f3091fc00a11496e099d8b456845585d62c7a6b4cc4793575ea50df299983293",
+    "docs/architecture.md": "8cec089a6a9dd8497dd0a28f47f00abb094e6f09bbe9247e28d53e3c08e20b9a",
+    "docs/game-systems.md": "c7380752a0fe3515de2486cd39b470424455e2bd1b79f9fdb1872e2bf67f2a01",
+    "docs/fingerprints-and-telemetry.md": "f75fb94c2969b99e548438937f35e47945813a15277cf01ac7436851d33407a3",
+    "README.md": "6777f9e5823419912d0d2a414b11078cfc5b2383eb71e68526223553fd4f86c3",
+    "sdk/kardyn.d.ts": "3bb0e14bc53723573c45c51be8cf77d05967726a82360af859f52b5113517692",
+    "skills/kardyn-mcp-testing/SKILL.md": "697d0f120130c34845f17e9cdb8f910e567b041fdce57bc1e6cc156bcb36f486",
+    "skills/kardyn-game-dev/SKILL.md": "6be21ce97efd600cb464950067dd7703fa3e00d00b765ba8813ca7ab1239196d",
+    "LICENSE": "4c0c8dd5b578c90cce5890d1aeceaebadcd5fc877882a81ea24ec3bc9a64f885",
+    "COMMERCIAL-USE.md": "f0bc6a00a47650de7f1cb67937fc560c2916089660dfc3ca288ac267a5d857b0",
+    "install.sh": "4b2d5d0bbf2dcd1f5991679e7c09e366fc2f4c1e1526771fe01654aae0076069",
+    "install.ps1": "55ab9ec44f21752b9067a4a49508bf3bc7b7a6d8c295d62d0e73eb08e8d68d8f",
+    "examples/sanctuary-3d/caldera.toml": "0d1d591294e253b136a7549bbde95dc6b1de996c4f883adfba7aa1e20c8c2495",
+    ".github/workflows/pages.yml": "3a541d911e806c532a654c825dd7909c588a17440e7dc5afbb62932d09c3d9f9"
+  }
+}
