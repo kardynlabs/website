@@ -46,7 +46,7 @@ test('static HTML has substantive accessible content without scripts', () => {
     if (href.startsWith('#') && href.length > 1) assert.ok(document.getElementById(href.slice(1)), href);
     assert.ok(!href.startsWith('javascript:'));
   }
-  for (const d of demos) assert.ok(document.querySelector(`a[href="${demoRoot}${d.id}/"]`));
+  for (const d of demos) assert.ok(document.querySelector(`a[href="${d.href ?? demoRoot + d.id + '/'}"]`));
   assert.ok(document.querySelector('.windows-fallback').textContent.includes(install.windows));
   assert.ok(document.querySelector('[for="install-platform"]'));
 });
@@ -95,7 +95,7 @@ test('production assets resolve from an arbitrary hosting subpath without a CDN'
 });
 
 test('responsive scene images are valid webp files', async () => {
-  for (const scene of ['fps-3d','sanctuary','third-person-3d','flappy-bird','flappy-bird-3d','caldera']) {
+  for (const scene of ['fps-3d','sanctuary','third-person-3d','flappy-bird','flappy-bird-3d','caldera','sparkshift']) {
     for (const width of [640,1280]) {
       const m = await sharp(`public/images/${scene}-${width}.webp`).metadata();
       assert.equal(m.width,width);
@@ -145,5 +145,19 @@ test('Caldera highlight preserves the hero and demos and pins native feature gui
     assert.ok(feature.querySelector(`a[href$="/docs/${guide}.md"]`).href.includes('/v0.15.0/'));
   }
   assert.ok(feature.textContent.includes('supported GPU timestamps'));
-  assert.equal(document.querySelectorAll('.demo-card').length, 3);
+  assert.equal(document.querySelectorAll('.demo-card').length, 4);
+});
+
+test('the Sparkshift card opens a playable export under the website base path', async () => {
+  const site = parseHTML(await readFile('dist/index.html', 'utf8')).document;
+  const links = site.querySelectorAll('a[href="./demo/sparkshift/"]');
+  assert.equal(links.length, 2);
+  const game = parseHTML(await readFile('dist/demo/sparkshift/index.html', 'utf8')).document;
+  assert.equal(game.querySelector('link[rel=canonical]').href,
+    new URL(links[0].href, 'https://kardynlabs.github.io/website/').href);
+  assert.ok(game.querySelector('canvas#board'));
+  for (const id of ['pause', 'music', 'restart']) assert.ok(game.getElementById(id));
+  assert.match(game.querySelector('script[type=module]').textContent, /requestAnimationFrame\(frame\)/);
+  const image = new URL(game.querySelector('meta[property="og:image"]').content);
+  assert.ok(existsSync(image.pathname.replace(/^\/website\//, 'dist/')));
 });

@@ -20,7 +20,7 @@ npm run check:links
 
 `dev` starts Vite on localhost when explicitly run. `build` writes the static site to `dist/`. `test` rebuilds and runs offline Node tests. `check:links` makes read-only HTTP HEAD requests to the website's external links. No deployment configuration or credentials are required.
 
-Serve the contents of `dist/` from any static host at `/` or an arbitrary subpath such as `/kardyn/`. Vite's relative base keeps scripts, styles, fonts, and images within that path. There is no client-side router, backend, CDN, runtime framework, analytics, cookie storage, or embedded game load. Demo links go directly to the separately hosted official games.
+Serve the contents of `dist/` from any static host at `/` or an arbitrary subpath such as `/kardyn/`. Vite's relative base keeps scripts, styles, fonts, and images within that path. There is no client-side router, backend, CDN, runtime framework, analytics, cookie storage, or embedded game load. Sparkshift is a self-contained browser export in `public/demo/sparkshift/`. The other demos link to the engine Pages site. The Sparkshift preview uses the v0.16.0 development build. Downloads remain pinned to the latest verified release.
 
 The generated `index.html` is intentionally committed so the content is inspectable. Edit `src/page.mjs`, then run `npm run build` to regenerate it. All substantive content and download links are present in HTML. JavaScript only enhances the install platform selector and clipboard copy. Without JavaScript, both commands remain available and inactive controls are hidden. Clipboard copy is shown only when the API is available and failures announce manual-copy guidance.
 

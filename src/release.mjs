@@ -19,6 +19,7 @@ export const install = {
 };
 export const demos = [
   { id: 'fps-3d', title: 'East Dock 07', kind: '3D / FIRST PERSON', image: 'fps-3d', alt: 'First-person view of an industrial dock with a carbine and five armored targets.', description: 'Aim, reload, and clear an industrial shooting range.', controls: 'Desktop: WASD move, mouse aim, click fire, R reload.' },
+  { id: 'sparkshift', href: './demo/sparkshift/', title: 'Sparkshift', kind: '2D / MAZE CHASE', image: 'sparkshift', alt: 'A mint ship and a red drone between glowing crystals in a neon maze.', description: 'Collect 62 crystals. Grab a gold cell to chase the drones.', controls: 'Swipe, use the arrow keys or WASD to steer. P pauses.' },
   { id: 'flappy-3d', title: 'Flappy Kardyn 3D', kind: '3D / ARCADE', image: 'flappy-bird-3d', alt: 'A gold bird flying past green pipes and a tree-lined city in 3D.', description: 'A familiar flight through a fully 3D city.', controls: 'Space, click, or touch to flap. R restarts.' },
   { id: 'flappy-2d', title: 'Flappy Kardyn 2D', kind: '2D / ARCADE', image: 'flappy-bird', alt: 'A pixel-art bird above layered green hills and a blue city skyline.', description: 'One more try, in pixels and parallax.', controls: 'Space, click, or touch to flap. R restarts.' },
 ];
