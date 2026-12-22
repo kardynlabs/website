@@ -51,6 +51,14 @@ test('static HTML has substantive accessible content without scripts', () => {
   assert.ok(document.querySelector('[for="install-platform"]'));
 });
 
+test('navigation and starter guides link to the published documentation', () => {
+  const home = 'https://kardynlabs.github.io/docs/';
+  assert.ok(document.querySelector(`header a[href="${home}"]`));
+  assert.ok(document.querySelector(`footer a[href="${home}"]`));
+  assert.ok(document.querySelector(`.guide-list a[href="${home}${version}/"]`));
+  assert.ok(document.querySelector(`.guide-list a[href="${home}${version}/guides/quickstart"]`));
+});
+
 test('production assets resolve from an arbitrary hosting subpath without a CDN', async () => {
   const built = parseHTML(await readFile('dist/index.html','utf8')).document;
   const base = new URL('https://example.com/projects/kardyn/');

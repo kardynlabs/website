@@ -2,6 +2,10 @@
 
 A standalone static public website for Kardyn v0.15.0. Graphite surfaces, mint accents, locally hosted Space Grotesk, and real engine captures form the visual system. The lead scene is East Dock 07, followed by playable 2D and 3D demos, native capabilities, platform downloads, and pinned developer guides.
 
+## GitHub Pages
+
+[Open the website](https://kardynlabs.github.io/website/). Pushes to `main` run `npm test`, which builds and checks the production site, then publish `dist/`. To redeploy, run **Deploy to GitHub Pages** on `main` in Actions.
+
 ## Local workflow
 
 Requires Node.js 22.12 or newer and npm.

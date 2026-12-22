@@ -2,6 +2,7 @@
 export const version = 'v0.15.0';
 export const repository = 'https://github.com/kardynlabs/kardyn-engine';
 export const source = `${repository}/tree/${version}`;
+export const docsHome = 'https://kardynlabs.github.io/docs/';
 export const docs = `${source}/docs`;
 export const release = `${repository}/releases/tag/${version}`;
 export const demoRoot = 'https://kardynlabs.github.io/kardyn-engine/';
