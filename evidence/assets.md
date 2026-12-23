@@ -34,3 +34,9 @@ The signed native Linux executable was verified against the tag's pinned release
 Capture executable SHA-256: `b0d522ae1a6ec012e86c739556c3406f8d1a2d0016e663f11fc9dd7f19d9324b`. Original PNG SHA-256: `254712a6e8569e5321dde7294b13f5f2b8d56f4438521e503513084577253510`. The executable and all packaged Caldera scene dependencies were byte-compared with the verified published Linux archive before rollout.
 
 The v0.15.0 release data records publication time and all 15 asset names, byte sizes, URLs and SHA-256 digests. Every asset was downloaded and matched before applying the update. All five archive checksums and four native signatures were checked with the tag's release verifier and pinned key. Source paths were checked in the tag; the refreshed link report covers the resulting public URLs.
+
+## Soundcheck release highlight
+
+The signed v0.16.0 Linux player rendered `examples/soundcheck-2d/scene.toml` at tick 35 of the bundled `replay.json`. The 1280 by 720 frame shows the native settings panel with Bass selected. Both full-frame WebP images use quality 84. The other game captures retain their earlier provenance. Sparkshift uses the updated browser export with a shield-break effect.
+
+The original PNG has SHA-256 `fea2c1d3e332766c7ed1c9f06f805a55d752534493a866a2279af9a0e9fef6fe`. The release evidence includes verified sizes and digests for all 15 assets. The new source manifest records hashes from the release tag.

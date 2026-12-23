@@ -28,5 +28,11 @@ Earlier scene captures retain the v0.12.0 provenance above.
 Sparkshift in demo/sparkshift/ and images/sparkshift-*.webp
 Copyright (c) 2026 Youhana Sheriff and contributors
 Kardyn Community License v1.0: see kardyn-license.txt.
-Browser export from the v0.16.0 development build. The preview images
+Browser export built for v0.16.0. The preview images
 are cropped WebP captures of the native game.
+
+Soundcheck in images/soundcheck-*.webp
+Copyright (c) 2026 Youhana Sheriff and contributors
+Source: https://github.com/kardynlabs/kardyn-engine/tree/v0.16.0/examples/soundcheck-2d
+Kardyn Community License v1.0: see kardyn-license.txt.
+Captured from the released native player at tick 35 and converted to WebP.

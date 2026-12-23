@@ -1,5 +1,5 @@
 // Update the release and asset names together after checking the published release.
-export const version = 'v0.15.0';
+export const version = 'v0.16.0';
 export const repository = 'https://github.com/kardynlabs/kardyn-engine';
 export const source = `${repository}/tree/${version}`;
 export const docsHome = 'https://kardynlabs.github.io/docs/';
@@ -7,10 +7,10 @@ export const docs = `${source}/docs`;
 export const release = `${repository}/releases/tag/${version}`;
 export const demoRoot = 'https://kardynlabs.github.io/kardyn-engine/';
 export const platforms = [
-  { id: 'linux', name: 'Linux', architecture: 'x86_64', triple: 'x86_64-unknown-linux-gnu', extension: 'tar.gz', size: '37.7 MB' },
-  { id: 'mac-arm', name: 'macOS', architecture: 'Apple silicon', triple: 'aarch64-apple-darwin', extension: 'tar.gz', size: '34.6 MB' },
-  { id: 'mac-intel', name: 'macOS', architecture: 'Intel', triple: 'x86_64-apple-darwin', extension: 'tar.gz', size: '35.4 MB' },
-  { id: 'windows', name: 'Windows', architecture: 'x86_64', triple: 'x86_64-pc-windows-msvc', extension: 'zip', size: '35.0 MB' },
+  { id: 'linux', name: 'Linux', architecture: 'x86_64', triple: 'x86_64-unknown-linux-gnu', extension: 'tar.gz', size: '38.1 MB' },
+  { id: 'mac-arm', name: 'macOS', architecture: 'Apple silicon', triple: 'aarch64-apple-darwin', extension: 'tar.gz', size: '35.0 MB' },
+  { id: 'mac-intel', name: 'macOS', architecture: 'Intel', triple: 'x86_64-apple-darwin', extension: 'tar.gz', size: '35.8 MB' },
+  { id: 'windows', name: 'Windows', architecture: 'x86_64', triple: 'x86_64-pc-windows-msvc', extension: 'zip', size: '35.3 MB' },
 ];
 export function archive(platform) { return `${repository}/releases/download/${version}/kardyn-${version}-${platform.triple}.${platform.extension}`; }
 export const install = {
