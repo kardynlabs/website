@@ -1,11 +1,13 @@
 // Published assets and tag commit verified by the release cutover.
-export const version = 'v0.18.0';
-export const commit = '1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2';
+export const version = 'v0.19.0';
+export const commit = '882fc604932821fa792c59895e0cc4b8bf58dca7';
 export const repository = 'https://github.com/kardynlabs/kardyn-engine';
 export const source = `${repository}/tree/${commit}`;
 export const docsHome = 'https://kardynlabs.github.io/docs/';
 export const browserGuide = `${docsHome}${version}/guides/browser`;
 export const upgradeGuide = `${docsHome}${version}/guides/upgrade`;
+export const relayGuide = `${docsHome}${version}/guides/top-down-2d`;
+export const validationGuide = `${docsHome}${version}/guides/project-validation`;
 export const docs = `${source}/docs`;
 export const release = `${repository}/releases/tag/${version}`;
 export const demoRoot = 'https://kardynlabs.github.io/kardyn-engine/';
@@ -13,7 +15,7 @@ export const platforms = [
   { id: 'linux', name: 'Linux', architecture: 'x86_64', triple: 'x86_64-unknown-linux-gnu', extension: 'tar.gz', size: '50.7 MB' },
   { id: 'mac-arm', name: 'macOS', architecture: 'Apple silicon', triple: 'aarch64-apple-darwin', extension: 'tar.gz', size: '44.9 MB' },
   { id: 'mac-intel', name: 'macOS', architecture: 'Intel', triple: 'x86_64-apple-darwin', extension: 'tar.gz', size: '46.3 MB' },
-  { id: 'windows', name: 'Windows', architecture: 'x86_64', triple: 'x86_64-pc-windows-msvc', extension: 'zip', size: '45.7 MB' },
+  { id: 'windows', name: 'Windows', architecture: 'x86_64', triple: 'x86_64-pc-windows-msvc', extension: 'zip', size: '45.8 MB' },
 ];
 export function archive(platform) { return `${repository}/releases/download/${version}/kardyn-${version}-${platform.triple}.${platform.extension}`; }
 export const install = {

@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { parseHTML } from 'linkedom';
 import sharp from 'sharp';
 import { render } from '../src/page.mjs';
-import { version, platforms, archive, demos, demoRoot, install, browserGuide, upgradeGuide, source, commit } from '../src/release.mjs';
+import { version, platforms, archive, demos, demoRoot, install, browserGuide, upgradeGuide, docsHome, source, commit } from '../src/release.mjs';
 import { enhance } from '../src/enhance.mjs';
 
 const html = render();
@@ -21,6 +21,8 @@ test('all downloads correspond to published release assets including checksums',
   for (const p of platforms) {
     assert.ok(urls.has(archive(p)));
     assert.ok(urls.has(`${archive(p)}.sha256`));
+    assert.ok(document.querySelector(`.download-card a[href="${archive(p)}"]`));
+    assert.ok(document.querySelector(`.download-card .checksum[href="${archive(p)}.sha256"]`));
     assert.equal(p.size, `${(assets.get(archive(p)).size / 1000000).toFixed(1)} MB`);
   }
   assert.equal(platforms.length, 4);
@@ -153,41 +155,83 @@ test('Soundcheck highlight preserves the hero and demos and pins native feature 
   assert.equal(document.querySelectorAll('.demo-card').length, 4);
 });
 
-test('stable release copy, metadata and installers agree on v0.18.0', () => {
-  assert.equal(version, 'v0.18.0');
-  assert.match(document.querySelector('.release-link').textContent, /v0\.18\.0 \/ STABLE/);
-  assert.match(document.querySelector('meta[name="description"]').content, /stable v0\.18\.0/);
-  assert.match(document.querySelector('meta[property="og:description"]').content, /stable v0\.18\.0/);
-  assert.match(install.unix, /\/v0\.18\.0\/install\.sh \| KARDYN_VERSION=v0\.18\.0 sh$/);
-  assert.match(install.windows, /KARDYN_VERSION="v0\.18\.0"; irm .*\/v0\.18\.0\/install\.ps1/);
+test('stable release copy, metadata and installers agree on the published version', () => {
+  assert.ok(['v0.18.0', 'v0.19.0'].includes(version));
+  assert.ok(document.querySelector('.release-link').textContent.includes(`${version} / STABLE`));
+  for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
+    assert.ok(document.querySelector(selector).content.includes(`stable ${version}`));
+  }
+  const raw = `https://raw.githubusercontent.com/kardynlabs/kardyn-engine/${version}`;
+  assert.equal(install.unix, `curl -fsSL ${raw}/install.sh | KARDYN_VERSION=${version} sh`);
+  assert.equal(install.windows, `$env:KARDYN_VERSION="${version}"; irm ${raw}/install.ps1 | iex`);
   const native = document.querySelector('.multiplayer-feature');
   assert.match(native.textContent, /two to eight players/);
   assert.match(native.textContent, /FROM v0\.17\.0/);
-  assert.ok(native.querySelector('a[href="https://kardynlabs.github.io/docs/v0.18.0/guides/multiplayer"]'));
+  assert.ok(native.querySelector(`a[href="${docsHome}${version}/guides/multiplayer"]`));
 });
 
 test('released browser player separates crossplay, hardware checks and physics limits', () => {
   const browser = document.getElementById('browser-player');
-  assert.match(browser.textContent, /NEW IN v0\.18\.0 \/ BROWSER PLAYER/);
+  const label = version === 'v0.18.0' ? 'NEW IN' : 'FROM';
+  assert.equal(browser.querySelector('.eyebrow').textContent, `${label} v0.18.0 / BROWSER PLAYER`);
   assert.match(browser.textContent, /WebSocket to a native host/);
   assert.match(browser.textContent, /web\/sparkshift\.html and the web assets in the wasm32 archive/);
   assert.match(browser.textContent, /executable from a native archive/);
   assert.match(browser.textContent, /separate from the hosted single-player Sparkshift maze/);
-  assert.match(browser.textContent, /Physical GPU, hardware audio and mobile verification remain pending/);
-  assert.match(browser.textContent, /headless Chromium with software rendering/);
+  const footer = browser.querySelector('.preview-footer').textContent;
+  if (version === 'v0.18.0') {
+    assert.match(footer, /Physical GPU, hardware audio and mobile verification remain pending/);
+    assert.match(footer, /headless Chromium with software rendering/);
+  } else {
+    assert.match(footer, /AMD RDNA 2.*Chrome.*WebGPU.*WebGL/);
+    assert.match(footer, /Apple M3 Pro.*Chrome.*Safari 26\.6\.2.*WebGPU.*WebGL/);
+    assert.match(footer, /Firefox Canvas fallback/);
+    assert.match(footer, /Safari.*file-backed WAV decoding/);
+    assert.match(footer, /Sparkshift.*Linux.*macOS.*separate machines.*Tailscale/);
+    assert.match(footer, /audible speaker checks.*graphical Firefox.*hardware WebGL.*mobile verification.*pending/i);
+    assert.match(footer, /JavaScript physics remains an approximation/);
+  }
   assert.match(browser.textContent, /separate JavaScript solver/);
   assert.match(browser.textContent, /Mesh colliders use bounds/);
   assert.match(browser.textContent, /bounded substeps/);
-  assert.equal(browserGuide, 'https://kardynlabs.github.io/docs/v0.18.0/guides/browser');
-  assert.equal(upgradeGuide, 'https://kardynlabs.github.io/docs/v0.18.0/guides/upgrade');
+  assert.equal(browserGuide, `https://kardynlabs.github.io/docs/${version}/guides/browser`);
+  assert.equal(upgradeGuide, `https://kardynlabs.github.io/docs/${version}/guides/upgrade`);
   assert.ok(browser.querySelector(`a[href="${browserGuide}"]`));
   assert.ok(browser.querySelector(`a[href="${upgradeGuide}"]`));
   assert.ok(!html.includes('guide/browser-preview'));
-  assert.ok(!html.includes('IN DEVELOPMENT'));
-  for (const link of document.querySelectorAll('a[href]')) {
-    assert.ok(!/releases\/(?:tag|download)\/v0\.17\.0/.test(link.href), link.href);
-  }
+  assert.doesNotMatch(browser.textContent, /in development/i);
   assert.match(document.getElementById('play').textContent, /Sparkshift above is a single-player maze chase/);
+});
+
+test('Relay Garden links to the preview until the developer workflow ships', () => {
+  const workflow = document.getElementById('workflow-preview');
+  assert.match(workflow.textContent, /Clone Relay Garden or scaffold/i);
+  assert.match(workflow.textContent, /kardyn validate.*broken assets.*scenes.*prefabs.*meshes.*script imports/);
+  assert.match(workflow.textContent, /headless replay/);
+  assert.match(workflow.textContent, /Verify the desktop package and its executable/);
+  assert.match(workflow.textContent, /browser and native exports.*--force.*stages.*fails.*last working build stays intact/);
+  const label = workflow.querySelector('.eyebrow').textContent;
+  const links = [...workflow.querySelectorAll('a')].map(link => link.href);
+  if (version === 'v0.18.0') {
+    assert.equal(label, 'In development for v0.19.0');
+    assert.deepEqual(links, ['https://kardynlabs.github.io/docs/guide/workflow-preview']);
+    const stable = parseHTML(html).document;
+    stable.getElementById('workflow-preview').remove();
+    assert.doesNotMatch(stable.documentElement.outerHTML, /v0\.19\.0/);
+  } else {
+    assert.equal(label, 'NEW IN v0.19.0 / DEVELOPER WORKFLOW');
+    assert.deepEqual(links, ['upgrade', 'top-down-2d', 'project-validation'].map(guide => `${docsHome}${version}/guides/${guide}`));
+    assert.doesNotMatch(html, /guide\/workflow-preview|In development for v0\.19\.0|Stable downloads and installers remain/);
+  }
+});
+
+test('all release links and installer commands stay on the stable tag', () => {
+  for (const link of document.querySelectorAll('a[href*="/releases/"]')) {
+    assert.equal(link.href.match(/\/releases\/(?:tag|download)\/([^/]+)/)?.[1], version);
+  }
+  assert.ok(document.querySelector(`#download a[href$="/${version}/kardyn-${version}-wasm32.tar.gz"]`));
+  assert.equal(document.getElementById('install-command').textContent, install.unix);
+  assert.equal(document.querySelector('.windows-fallback code').textContent, install.windows);
 });
 
 test('release evidence pins the tag commit and verified published assets', async () => {
@@ -197,16 +241,30 @@ test('release evidence pins the tag commit and verified published assets', async
   assert.equal(source, `https://github.com/kardynlabs/kardyn-engine/tree/${commit}`);
   assert.equal(provenance.commit, commit);
   assert.equal(provenance.tag, version);
-  assert.equal(provenance.verification.native_signatures, true);
+  assert.equal(provenance.published_at, evidence.published_at);
   assert.equal(provenance.verification.asset_digests, true);
-  assert.equal(provenance.verification.hardware, 'pending');
-  assert.equal(provenance.verification.tag_commit_api_sha256.length, 64);
+  assert.match(provenance.verification.release_api_sha256, /^[a-f0-9]{64}$/);
+  if (version === 'v0.18.0') {
+    assert.equal(provenance.verification.native_signatures, true);
+    assert.equal(provenance.verification.hardware, 'pending');
+    assert.equal(provenance.verification.tag_commit_api_sha256.length, 64);
+  } else {
+    assert.equal(provenance.verification.archive_checksums, true);
+    assert.equal(provenance.verification.hardware, 'partial');
+  }
   for (const asset of evidence.assets) {
     assert.match(asset.digest, /^sha256:[a-f0-9]{64}$/);
     assert.equal(provenance.assets[asset.name], asset.digest.slice(7));
   }
   const names = new Set(evidence.assets.map(asset => asset.name));
-  for (const platform of platforms) assert.ok(names.has(`kardyn-${version}-${platform.triple}.sig`));
+  const archives = platforms.map(p => archive(p).split('/').at(-1));
+  if (version === 'v0.19.0') archives.push(`kardyn-${version}-wasm32.tar.gz`);
+  for (const name of archives) {
+    assert.ok(names.has(name) && names.has(name + '.sha256'), name);
+    if (!name.includes('-wasm32.')) {
+      assert.ok(names.has(name.replace(/\.(tar\.gz|zip)$/, '.sig')), name);
+    }
+  }
   assert.ok(names.has('kardyn-release.pub'));
 });
 

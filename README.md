@@ -1,6 +1,6 @@
 # Kardyn website
 
-A standalone static public website for stable Kardyn v0.18.0, with browser animation, scene transitions and Crystal Race WebSocket crossplay. Graphite surfaces, mint accents, locally hosted Space Grotesk, and real engine captures form the visual system. The lead scene is East Dock 07, followed by playable 2D and 3D demos, native multiplayer, platform downloads, pinned developer guides and the browser player guide.
+A standalone static public website for stable Kardyn v0.19.0, with the Relay Garden developer workflow, browser animation, scene transitions and Crystal Race WebSocket crossplay. Graphite surfaces, mint accents, locally hosted Space Grotesk, and real engine captures form the visual system. The lead scene is East Dock 07, followed by playable 2D and 3D demos, native multiplayer, platform downloads, pinned developer guides and the browser player guide.
 
 ## GitHub Pages
 
@@ -30,6 +30,20 @@ The generated `index.html` is intentionally committed so the content is inspecta
 
 `src/release.mjs` is the single source for the version, release assets, platform labels, commands, docs root, and demo links.
 
+The [Relay Garden workflow](https://kardynlabs.github.io/docs/v0.19.0/guides/top-down-2d) covers project setup, [asset validation](https://kardynlabs.github.io/docs/v0.19.0/guides/project-validation), headless replays, desktop package verification and staged exports.
+
+### v0.19.0 cutover
+
+Use the published GitHub release API response, the independently verified 40-hex tag commit and a directory containing every downloaded release asset. Verify archive contents and signatures against the trusted release key separately before applying the cutover. The website script checks release metadata, local file sizes, SHA-256 digests and archive checksum files offline. It requires a signature file for each native archive and the wasm32 archive. It does not authenticate signatures or resolve the tag.
+
+```sh
+node scripts/release-v019.mjs --release-json /abs/path/to/published-v0.19.0-release.json --commit "$TAG_COMMIT" --assets-dir /abs/path/to/verified-v0.19.0-assets --check
+```
+
+Run the same command without `--check` to write the evidence, release settings, landing page, README and generated HTML. Run `npm test` and both local link checks before publishing.
+
+### General release checklist
+
 1. Verify the official release, asset names, platform support, and file sizes.
 2. Update `src/release.mjs`. Keep source and documentation links pinned to the same release.
 3. Save the verified tag, publication date, and asset names, sizes, URLs and digests from the GitHub release API response in `evidence/release-<version>.json` including draft/prerelease status. Tests select that fixture from the current version automatically.
@@ -37,7 +51,7 @@ The generated `index.html` is intentionally committed so the content is inspecta
 5. Run `npm test` and `npm run check:links -- --local`. With the sibling docs checkout built using `DOCS_BASE=/docs/ npm run build`, add `--docs` to the local check to verify the landing page against those exact docs pages and SDK.
 6. When publishing, deploy the docs first and verify the routes with `npm run check:links` before publishing the website.
 
-The install commands reference the v0.18.0 tagged installer scripts and explicitly select v0.18.0. Native archives contain examples, SDK, and offline docs. The installer installs the CLI only. All native downloads expose the corresponding published SHA-256 file. Linux ARM64 is not advertised because this release has no corresponding asset. macOS Apple silicon and Intel are separate choices instead of unreliable automatic architecture detection.
+The install commands reference the v0.19.0 tagged installer scripts and explicitly select v0.19.0. Native archives contain examples, SDK, and offline docs. The installer installs the CLI only. All native downloads expose the corresponding published SHA-256 file. Linux ARM64 is not advertised because this release has no corresponding asset. macOS Apple silicon and Intel are separate choices instead of unreliable automatic architecture detection.
 
 ## Scene assets and provenance
 
@@ -68,10 +82,10 @@ The retained v0.16.0 Soundcheck highlight links to the hosted Soundcheck, audio 
 
 ## Stable release and browser player
 
-The v0.18.0 download names, byte sizes, URLs and SHA-256 digests come from the published GitHub release fields in `evidence/release-v0.18.0.json`. `evidence/source-v0.18.0.json` records the exact tag commit, source file hashes, response hashes and verified local asset digests. Source links use that commit. The release cutover checks every downloaded asset against its published digest, checks archive contents and verifies native executable signatures against the existing trust anchor. It does not execute the downloaded binaries.
+The v0.19.0 download names, byte sizes, URLs and SHA-256 digests come from the published GitHub release fields in `evidence/release-v0.19.0.json`. `evidence/source-v0.19.0.json` records the supplied tag commit, release response hash and verified local asset digests. Source links use that commit.
 
-The browser player adds renderer fallbacks, skeletal animation, browser physics, inventory and scene transitions. The [browser guide](https://kardynlabs.github.io/docs/v0.18.0/guides/browser) and [upgrade guide](https://kardynlabs.github.io/docs/v0.18.0/guides/upgrade) use versioned clean paths. The coordinated docs build must contain these pages before the website is published.
+The browser player adds renderer fallbacks, skeletal animation, browser physics, inventory and scene transitions. The [browser guide](https://kardynlabs.github.io/docs/v0.19.0/guides/browser) and [upgrade guide](https://kardynlabs.github.io/docs/v0.19.0/guides/upgrade) use versioned clean paths. The coordinated docs build must contain these pages before the website is published.
 
 Sparkshift Crystal Race is a separate two-player example. Native archives include its executable. The wasm32 archive includes `web/sparkshift.html` and its browser modules and assets. Serve the web directory over HTTP and enable the matching native host's WebSocket listener on loopback or a trusted private network. The CLI-only installer does not install either example bundle. The website's hosted Sparkshift maze stays single-player.
 
-Automated checks use simulated Canvas and headless Chromium with SwiftShader. Physical GPU, hardware audio and mobile verification remain pending. Browser physics uses a separate JavaScript solver, bounds for mesh colliders and bounded substeps for continuous collision detection. Contacts and trajectories can differ from native Box2D and Jolt. Those software limits remain even after hardware checks pass.
+Automated checks use simulated Canvas and headless Chromium with SwiftShader. Verified on AMD RDNA 2 (Chrome WebGPU and WebGL) and Apple M3 Pro (Chrome and Safari 26.6.2 WebGPU and WebGL). Firefox Canvas fallback and Safari file-backed WAV decoding passed. Sparkshift crossplay ran from Linux to macOS on separate machines over Tailscale. Audible speaker checks, graphical Firefox with hardware WebGL and mobile verification remain pending. JavaScript physics remains an approximation. Browser physics uses a separate JavaScript solver, bounds for mesh colliders and bounded substeps for continuous collision detection. Contacts and trajectories can differ from native Box2D and Jolt. Those software limits remain even after hardware checks pass.
