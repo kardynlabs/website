@@ -5,7 +5,8 @@ import { existsSync } from 'node:fs';
 import { parseHTML } from 'linkedom';
 import sharp from 'sharp';
 import { render } from '../src/page.mjs';
-import { version, platforms, archive, demos, demoRoot, install, browserGuide, upgradeGuide, docsHome, source, commit } from '../src/release.mjs';
+import * as releaseMeta from '../src/release.mjs';
+const { version, platforms, archive, demos, demoRoot, install, browserGuide, upgradeGuide, docsHome, source, commit } = releaseMeta;
 import { enhance } from '../src/enhance.mjs';
 
 const html = render();
@@ -156,7 +157,7 @@ test('Soundcheck highlight preserves the hero and demos and pins native feature 
 });
 
 test('stable release copy, metadata and installers agree on the published version', () => {
-  assert.ok(['v0.18.0', 'v0.19.0'].includes(version));
+  assert.ok(['v0.19.0', 'v0.20.0'].includes(version));
   assert.ok(document.querySelector('.release-link').textContent.includes(`${version} / STABLE`));
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
     assert.ok(document.querySelector(selector).content.includes(`stable ${version}`));
@@ -219,9 +220,41 @@ test('Relay Garden links to the preview until the developer workflow ships', () 
     stable.getElementById('workflow-preview').remove();
     assert.doesNotMatch(stable.documentElement.outerHTML, /v0\.19\.0/);
   } else {
-    assert.equal(label, 'NEW IN v0.19.0 / DEVELOPER WORKFLOW');
+    const expectedLabel = version === 'v0.19.0'
+      ? 'NEW IN v0.19.0 / DEVELOPER WORKFLOW'
+      : 'FROM v0.19.0 / DEVELOPER WORKFLOW';
+    assert.equal(label, expectedLabel);
     assert.deepEqual(links, ['upgrade', 'top-down-2d', 'project-validation'].map(guide => `${docsHome}${version}/guides/${guide}`));
-    assert.doesNotMatch(html, /guide\/workflow-preview|In development for v0\.19\.0|Stable downloads and installers remain/);
+    assert.doesNotMatch(html, /guide\/workflow-preview|In development for v0\.19\.0/);
+    assert.doesNotMatch(workflow.textContent, /Stable downloads and installers/);
+  }
+});
+
+test('v0.20.0 highlight stays separate in preview and promotes cleanly on cutover', async () => {
+  const site = parseHTML(await readFile('dist/index.html', 'utf8')).document;
+  const preview = site.getElementById('v020-preview');
+  assert.equal(preview.getAttribute('aria-labelledby'), preview.querySelector('h2').id);
+  assert.match(preview.textContent, /Signal Drift.*desktop and web/);
+  assert.match(preview.textContent, /original multi-scene vertical slice.*title screen.*settings.*arcade arena.*pause menu.*save.*rematch/);
+  assert.match(preview.textContent, /Web Audio.*synthesize.*frequency_hz.*revolute.*fixed.*distance.*joints/);
+  assert.match(preview.textContent, /Browser multiplayer.*standard web exports.*\?ws=\.\.\..*game scripts.*kardyn host.*world\.network/);
+  const links = [...preview.querySelectorAll('a')].map(link => link.href);
+  if (version === 'v0.19.0') {
+    assert.equal(preview.querySelector('.eyebrow').textContent, 'In development for v0.20.0');
+    assert.match(preview.textContent, /Stable downloads and installers stay on v0\.19\.0/);
+    assert.equal(releaseMeta.v020Preview, 'https://kardynlabs.github.io/docs/guide/v020-preview');
+    assert.deepEqual(links, [releaseMeta.v020Preview]);
+    preview.remove();
+    assert.doesNotMatch(site.documentElement.outerHTML, /v0\.20\.0|guide\/v020-preview/);
+  } else {
+    assert.equal(preview.querySelector('.eyebrow').textContent, 'NEW IN v0.20.0 / SIGNAL DRIFT');
+    assert.equal(releaseMeta.v020Preview, undefined);
+    assert.equal(releaseMeta.signalDriftDemo, 'https://kardynlabs.github.io/kardyn-engine/signal-drift/');
+    assert.equal(releaseMeta.networkScriptingGuide, `${docsHome}${version}/guides/network-scripting`);
+    assert.deepEqual(links, [releaseMeta.signalDriftDemo, upgradeGuide, browserGuide, releaseMeta.networkScriptingGuide]);
+    assert.ok(site.querySelector(`#play a[href="${releaseMeta.signalDriftDemo}"]`));
+    assert.doesNotMatch(html, /guide\/v020-preview|In development for v0\.20\.0/);
+    assert.doesNotMatch(preview.textContent, /Stable downloads and installers|will use|will support|will connect/);
   }
 });
 
@@ -258,14 +291,17 @@ test('release evidence pins the tag commit and verified published assets', async
   }
   const names = new Set(evidence.assets.map(asset => asset.name));
   const archives = platforms.map(p => archive(p).split('/').at(-1));
-  if (version === 'v0.19.0') archives.push(`kardyn-${version}-wasm32.tar.gz`);
+  if (['v0.19.0', 'v0.20.0'].includes(version)) archives.push(`kardyn-${version}-wasm32.tar.gz`);
   for (const name of archives) {
     assert.ok(names.has(name) && names.has(name + '.sha256'), name);
-    if (!name.includes('-wasm32.')) {
+    if (name.includes('-wasm32.')) {
+      assert.ok(!names.has(name.replace(/\.tar\.gz$/, '.sig')), `Unexpected wasm signature: ${name}`);
+    } else {
       assert.ok(names.has(name.replace(/\.(tar\.gz|zip)$/, '.sig')), name);
     }
   }
   assert.ok(names.has('kardyn-release.pub'));
+  if (version === 'v0.20.0') assert.equal(evidence.assets.length, 15);
 });
 
 test('the Sparkshift card opens a playable export under the website base path', async () => {

@@ -1,9 +1,10 @@
 // Published assets and tag commit verified by the release cutover.
-export const version = 'v0.19.0';
-export const commit = '882fc604932821fa792c59895e0cc4b8bf58dca7';
+export const version = 'v0.20.0';
+export const commit = 'b56e508745fc6e2a390b16de73ed9be237a8d3d4';
 export const repository = 'https://github.com/kardynlabs/kardyn-engine';
 export const source = `${repository}/tree/${commit}`;
 export const docsHome = 'https://kardynlabs.github.io/docs/';
+export const networkScriptingGuide = `${docsHome}${version}/guides/network-scripting`;
 export const browserGuide = `${docsHome}${version}/guides/browser`;
 export const upgradeGuide = `${docsHome}${version}/guides/upgrade`;
 export const relayGuide = `${docsHome}${version}/guides/top-down-2d`;
@@ -11,9 +12,10 @@ export const validationGuide = `${docsHome}${version}/guides/project-validation`
 export const docs = `${source}/docs`;
 export const release = `${repository}/releases/tag/${version}`;
 export const demoRoot = 'https://kardynlabs.github.io/kardyn-engine/';
+export const signalDriftDemo = `${demoRoot}signal-drift/`;
 export const platforms = [
   { id: 'linux', name: 'Linux', architecture: 'x86_64', triple: 'x86_64-unknown-linux-gnu', extension: 'tar.gz', size: '50.7 MB' },
-  { id: 'mac-arm', name: 'macOS', architecture: 'Apple silicon', triple: 'aarch64-apple-darwin', extension: 'tar.gz', size: '44.9 MB' },
+  { id: 'mac-arm', name: 'macOS', architecture: 'Apple silicon', triple: 'aarch64-apple-darwin', extension: 'tar.gz', size: '45.0 MB' },
   { id: 'mac-intel', name: 'macOS', architecture: 'Intel', triple: 'x86_64-apple-darwin', extension: 'tar.gz', size: '46.3 MB' },
   { id: 'windows', name: 'Windows', architecture: 'x86_64', triple: 'x86_64-pc-windows-msvc', extension: 'zip', size: '45.8 MB' },
 ];

@@ -1,0 +1,217 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { copyFile, link, mkdir, mkdtemp, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { commit, docsHome, platforms, repository, version } from '../src/release.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const tag = 'v0.20.0';
+const previous = 'v0.19.0';
+const archives = [...platforms, { triple: 'wasm32', extension: 'tar.gz' }]
+  .map(({ triple, extension }) => `kardyn-${tag}-${triple}.${extension}`);
+const expectedAssets = new Set([
+  'kardyn-release.pub',
+  ...archives.flatMap(name => name.includes('-wasm32.')
+    ? [name, `${name}.sha256`]
+    : [name, `${name}.sha256`, name.replace(/\.(tar\.gz|zip)$/, '.sig')]),
+]);
+assert.equal(expectedAssets.size, 15, 'Expected 15-asset v0.20.0 release layout');
+
+function validateRelease({ tag_name, draft, prerelease, published_at, html_url, assets }) {
+  assert.equal(tag_name, tag, 'Expected tag_name v0.20.0');
+  assert.equal(draft, false, 'Expected draft: false');
+  assert.equal(prerelease, false, 'Expected prerelease: false');
+  assert.equal(html_url, `${repository}/releases/tag/${tag}`, 'Unexpected release URL');
+  assert.equal(typeof published_at, 'string', 'Invalid published_at');
+  assert.match(published_at, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/, 'Invalid published_at');
+  const published = new Date(published_at);
+  assert.ok(published <= Date.now() && published.toISOString().slice(0, 19) === published_at.slice(0, 19),
+    'Invalid or future published_at');
+  assert.ok(Array.isArray(assets), 'Missing release assets');
+  const names = new Set();
+  const metadata = assets.map(({ name, size, browser_download_url, digest }) => {
+    assert.equal(typeof name, 'string', 'Invalid asset name');
+    assert.match(name, /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/, 'Invalid asset name');
+    assert.ok(!names.has(name), `Duplicate asset: ${name}`);
+    names.add(name);
+    assert.ok(Number.isSafeInteger(size) && size > 0, `Invalid size: ${name}`);
+    assert.equal(browser_download_url, `${repository}/releases/download/${tag}/${name}`, `Invalid URL: ${name}`);
+    assert.equal(typeof digest, 'string', `Invalid digest: ${name}`);
+    assert.match(digest, /^sha256:[0-9a-f]{64}$/, `Invalid digest: ${name}`);
+    return { name, size, browser_download_url, digest };
+  });
+  assert.ok(names.has('kardyn-release.pub'), 'Missing kardyn-release.pub');
+  for (const name of archives) {
+    assert.ok(names.has(name), `Missing archive: ${name}`);
+    assert.ok(names.has(name + '.sha256'), `Missing checksum: ${name}`);
+    if (!name.includes('-wasm32.')) {
+      assert.ok(names.has(name.replace(/\.(tar\.gz|zip)$/, '.sig')),
+        `Missing signature: ${name}`);
+    }
+  }
+  for (const name of names) {
+    assert.ok(expectedAssets.has(name), `Unexpected asset: ${name}`);
+  }
+  assert.equal(metadata.length, 15, `Expected 15 release assets, got ${metadata.length}`);
+  return { tag_name, html_url, published_at, draft, prerelease, assets: metadata };
+}
+
+async function verifyDownloads(directory, assets) {
+  const digests = {};
+  for (const { name, size, digest } of assets) {
+    const path = join(directory, name);
+    const file = await stat(path);
+    assert.ok(file.isFile() && file.size === size, `Size mismatch: ${name}`);
+    const hash = createHash('sha256');
+    for await (const chunk of createReadStream(path)) hash.update(chunk);
+    digests[name] = hash.digest('hex');
+    assert.equal('sha256:' + digests[name], digest, `Digest mismatch: ${name}`);
+  }
+  for (const name of archives) {
+    const checksum = (await readFile(join(directory, name + '.sha256'), 'utf8')).trim();
+    const match = checksum.match(/^([a-f0-9]{64})(?:[ \t]+\*?(.+))?$/);
+    assert.ok(match && match[1] === digests[name] && (!match[2] || match[2] === name),
+      `Checksum mismatch: ${name}`);
+  }
+  return digests;
+}
+
+// Fail on source drift before replacing any files.
+function replaceOnce(text, before, after) {
+  assert.equal(text.split(before).length, 2, `Expected one occurrence of ${before}`);
+  return text.replace(before, () => after);
+}
+
+function releaseModule(text, newCommit, assets) {
+  text = replaceOnce(text, `export const version = '${version}'`, `export const version = '${tag}'`);
+  text = replaceOnce(text, `export const commit = '${commit}'`, `export const commit = '${newCommit}'`);
+  for (const [i, { triple, extension, size }] of platforms.entries()) {
+    const bytes = assets.find(asset => asset.name === archives[i]).size;
+    const prefix = `triple: '${triple}', extension: '${extension}', size: '`;
+    text = replaceOnce(text, prefix + size, prefix + (bytes / 1_000_000).toFixed(1) + ' MB');
+  }
+  if (version === previous) {
+    text = replaceOnce(text, 'export const v020Preview = `${docsHome}guide/v020-preview`;',
+      'export const networkScriptingGuide = `${docsHome}${version}/guides/network-scripting`;');
+    text = replaceOnce(text, "export const demoRoot = 'https://kardynlabs.github.io/kardyn-engine/';",
+      "export const demoRoot = 'https://kardynlabs.github.io/kardyn-engine/';\n" +
+      'export const signalDriftDemo = `${demoRoot}signal-drift/`;');
+  }
+  return text;
+}
+
+function promotePage(text) {
+  text = replaceOnce(text, 'v020Preview,', 'networkScriptingGuide, signalDriftDemo,');
+  text = replaceOnce(text, 'Relay Garden workflow.', 'Signal Drift and browser multiplayer.');
+  text = replaceOnce(text, 'the Relay Garden developer workflow',
+    'Signal Drift, browser audio synthesis, physics joints and scripted multiplayer');
+  text = replaceOnce(text,
+    'Sparkshift above is a single-player maze chase. Native physics, scripting, and rendering features do not all carry over.',
+    'Sparkshift above is a single-player maze chase. <a href="${signalDriftDemo}">Play Signal Drift ${icon()}</a> for the multi-scene ${version} arcade slice. Native physics, scripting, and rendering features do not all carry over.');
+  text = replaceOnce(text, 'NEW IN ${version} / DEVELOPER WORKFLOW', 'FROM v0.19.0 / DEVELOPER WORKFLOW');
+  text = replaceOnce(text, 'In development for v0.20.0', 'NEW IN ${version} / SIGNAL DRIFT');
+  text = replaceOnce(text,
+    'The next browser player also adds synthesized cues, physics joints and multiplayer for your own game scripts.',
+    'The ${version} browser player also adds synthesized cues, physics joints and multiplayer for your own game scripts.');
+  text = replaceOnce(text,
+    'The browser player will use Web Audio to synthesize <code>frequency_hz</code> cues. Its physics solver will support <code>revolute</code>, <code>fixed</code> and <code>distance</code> joints.',
+    'The browser player uses Web Audio to synthesize <code>frequency_hz</code> cues. Its physics solver supports <code>revolute</code>, <code>fixed</code> and <code>distance</code> joints.');
+  text = replaceOnce(text,
+    'In standard web exports, adding <code>?ws=...</code> to the URL will connect your game scripts to <code>kardyn host</code> through <code>world.network</code>.',
+    'In standard web exports, adding <code>?ws=...</code> to the URL connects your game scripts to <code>kardyn host</code> through <code>world.network</code>.');
+  return replaceOnce(text,
+    '<p>Stable downloads and installers stay on ${version}.</p><a class="text-link" href="${v020Preview}">Read the v0.20.0 preview</a>',
+    '<a class="text-link" href="${signalDriftDemo}">Play Signal Drift ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${browserGuide}">Browser player guide</a><a class="text-link" href="${networkScriptingGuide}">Hosted script sessions</a>');
+}
+
+function promoteReadme(text) {
+  text = replaceOnce(text,
+    'stable Kardyn v0.19.0, with the Relay Garden developer workflow, browser animation, scene transitions and Crystal Race WebSocket crossplay.',
+    'stable Kardyn v0.20.0, with Signal Drift, browser audio synthesis, physics joints, scripted browser multiplayer and the Relay Garden developer workflow.');
+  const guides = `${docsHome}${tag}/guides`;
+  text = text.replace(/^The \[v0\.20\.0 preview\].+$/m,
+    `The [v0.20.0 upgrade guide](${guides}/upgrade) covers [Signal Drift](https://kardynlabs.github.io/kardyn-engine/signal-drift/), browser audio synthesis, physics joints and [hosted script sessions](${guides}/network-scripting).`);
+  text = replaceOnce(text,
+    'v0.19.0 tagged installer scripts and explicitly select v0.19.0',
+    'v0.20.0 tagged installer scripts and explicitly select v0.20.0');
+  text = text.replace(/^The v0\.19\.0 download names.+$/m,
+    'The v0.20.0 download names, byte sizes, URLs and SHA-256 digests come from the published GitHub release fields in `evidence/release-v0.20.0.json`. `evidence/source-v0.20.0.json` records the supplied tag commit, release response hash and verified local asset digests. Source links use that commit.');
+  assert.ok(text.includes('evidence/source-v0.20.0.json') && !text.includes('guide/v020-preview'), 'Unexpected README release copy');
+  return text.replaceAll(docsHome + previous + '/guides/', guides + '/');
+}
+
+async function generate(files) {
+  const stage = await mkdtemp(join(root, '.release-v020-'));
+  try {
+    for (const dir of ['scripts', 'src', 'evidence']) await mkdir(join(stage, dir));
+    await copyFile(join(root, 'scripts/generate.mjs'), join(stage, 'scripts/generate.mjs'));
+    for (const [name, contents] of Object.entries(files)) await writeFile(join(stage, name), contents);
+    execFileSync(process.execPath, ['scripts/generate.mjs'], { cwd: stage });
+    // Keep the previous files until every replacement, including index.html, succeeds.
+    const installed = [];
+    try {
+      for (const name of [...Object.keys(files), 'index.html']) {
+        const target = join(root, name);
+        const backup = join(stage, name + '.previous');
+        let exists = true;
+        try {
+          await link(target, backup);
+        } catch (error) {
+          if (error.code !== 'ENOENT') throw error;
+          exists = false;
+        }
+        await rename(join(stage, name), target);
+        installed.push({ target, backup, exists });
+      }
+    } catch (error) {
+      for (const { target, backup, exists } of installed.reverse()) {
+        if (exists) await rename(backup, target);
+        else await rm(target);
+      }
+      throw error;
+    }
+  } finally {
+    await rm(stage, { recursive: true, force: true });
+  }
+}
+
+async function main() {
+  const { values } = parseArgs({ options: {
+    'release-json': { type: 'string' }, commit: { type: 'string' },
+    'assets-dir': { type: 'string' }, check: { type: 'boolean' },
+  } });
+  assert.ok(values['release-json'] && values['assets-dir'], 'Required: --release-json FILE --commit SHA --assets-dir DIR');
+  assert.match(values.commit ?? '', /^[0-9a-f]{40}$/i, 'Expected a 40-hex tag commit');
+  assert.ok([previous, tag].includes(version), `Unexpected website version: ${version}`);
+  const raw = await readFile(values['release-json']);
+  const release = validateRelease(JSON.parse(raw));
+  const assets = await verifyDownloads(values['assets-dir'], release.assets);
+  const provenance = {
+    tag, commit: values.commit.toLowerCase(), published_at: release.published_at, assets,
+    verification: {
+      release_api_sha256: createHash('sha256').update(raw).digest('hex'),
+      asset_digests: true, archive_checksums: true, hardware: 'partial',
+      browser_physics: 'JavaScript approximation with bounds and bounded substeps',
+    },
+  };
+  const read = name => readFile(join(root, name), 'utf8');
+  const page = await read('src/page.mjs');
+  const readme = await read('README.md');
+  const files = {
+    [`evidence/release-${tag}.json`]: JSON.stringify(release, null, 2) + '\n',
+    [`evidence/source-${tag}.json`]: JSON.stringify(provenance, null, 2) + '\n',
+    'src/page.mjs': version === previous ? promotePage(page) : page,
+    'README.md': version === previous ? promoteReadme(readme) : readme,
+    'src/release.mjs': releaseModule(await read('src/release.mjs'), provenance.commit, release.assets),
+  };
+  if (!values.check) await generate(files);
+  console.log(`Verified ${release.assets.length} assets for ${tag}. ${values.check ? 'No files written.' : 'Website regenerated.'}`);
+}
+
+main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
