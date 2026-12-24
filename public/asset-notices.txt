@@ -36,3 +36,9 @@ Copyright (c) 2026 Youhana Sheriff and contributors
 Source: https://github.com/kardynlabs/kardyn-engine/tree/v0.16.0/examples/soundcheck-2d
 Kardyn Community License v1.0: see kardyn-license.txt.
 Captured from the released native player at tick 35 and converted to WebP.
+
+Signal Drift in images/signal-drift-*.webp
+Copyright (c) 2026 Youhana Sheriff and contributors
+Source: https://github.com/kardynlabs/kardyn-engine/tree/v0.20.0/examples/signal-drift
+Kardyn Community License v1.0: see kardyn-license.txt.
+Captured from the signed v0.20.0 native Linux binary at 1280x720 and converted to WebP.

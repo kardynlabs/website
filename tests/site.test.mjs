@@ -100,7 +100,7 @@ test('production assets resolve from an arbitrary hosting subpath without a CDN'
 });
 
 test('responsive scene images are valid webp files', async () => {
-  for (const scene of ['fps-3d','sanctuary','third-person-3d','flappy-bird','flappy-bird-3d','caldera','sparkshift','soundcheck']) {
+  for (const scene of ['fps-3d','sanctuary','third-person-3d','flappy-bird','flappy-bird-3d','caldera','sparkshift','soundcheck','signal-drift']) {
     for (const width of [640,1280]) {
       const m = await sharp(`public/images/${scene}-${width}.webp`).metadata();
       assert.equal(m.width,width);
@@ -144,6 +144,7 @@ test('clipboard unavailable keeps copy hidden; rejected write has an accessible 
 
 test('Soundcheck highlight preserves the hero and demos and pins native feature guides', () => {
   assert.ok(document.querySelector('.hero-scene img').getAttribute('src').includes('fps-3d'));
+  assert.match(document.querySelector('.hero-scene img').getAttribute('alt'), /industrial dock/i);
   const feature = document.querySelector('.release-feature');
   assert.ok(feature.querySelector('img').getAttribute('src').includes('soundcheck'));
   for (const guide of ['soundcheck','audio-mixing','menu-controls','input-profiles']) {
@@ -153,7 +154,7 @@ test('Soundcheck highlight preserves the hero and demos and pins native feature 
   assert.ok(document.querySelector(`a[href="https://kardynlabs.github.io/docs/${version}/api/"]`));
   assert.ok(document.querySelector(`a[href="https://kardynlabs.github.io/docs/${version}/guides/top-down-2d"]`));
   assert.ok(!html.includes('v0.15.0'));
-  assert.equal(document.querySelectorAll('.demo-card').length, 4);
+  assert.equal(document.querySelectorAll('.demo-card').length, 5);
 });
 
 test('stable release copy, metadata and installers agree on the published version', () => {
@@ -252,7 +253,14 @@ test('v0.20.0 highlight stays separate in preview and promotes cleanly on cutove
     assert.equal(releaseMeta.signalDriftDemo, 'https://kardynlabs.github.io/kardyn-engine/signal-drift/');
     assert.equal(releaseMeta.networkScriptingGuide, `${docsHome}${version}/guides/network-scripting`);
     assert.deepEqual(links, [releaseMeta.signalDriftDemo, upgradeGuide, browserGuide, releaseMeta.networkScriptingGuide]);
-    assert.ok(site.querySelector(`#play a[href="${releaseMeta.signalDriftDemo}"]`));
+    const featuredCard = site.querySelector('#play .demo-card.demo-card-featured');
+    assert.ok(featuredCard);
+    const cardLinks = featuredCard.querySelectorAll(`a[href="${releaseMeta.signalDriftDemo}"]`);
+    assert.equal(cardLinks.length, 2);
+    const cardImage = featuredCard.querySelector('img');
+    assert.equal(cardImage.getAttribute('src'), './images/signal-drift-1280.webp');
+    assert.match(cardImage.getAttribute('srcset'), /\.\/images\/signal-drift-640\.webp 640w/);
+    assert.match(cardImage.getAttribute('srcset'), /\.\/images\/signal-drift-1280\.webp 1280w/);
     assert.doesNotMatch(html, /guide\/v020-preview|In development for v0\.20\.0/);
     assert.doesNotMatch(preview.textContent, /Stable downloads and installers|will use|will support|will connect/);
   }
