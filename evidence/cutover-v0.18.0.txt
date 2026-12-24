@@ -1,0 +1,11 @@
+Kardyn website v0.18.0 local cutover verification
+Published tag commit 1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2
+Published release https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.18.0
+PASS every downloaded asset matches its published size and SHA-256 digest
+PASS tagged release verifier with --require-signed
+PASS npm test in an isolated website copy
+PASS 12 documentation routes and v0.18.0 SDK.
+PASS 36 local links, assets and fragments across 2 HTML pages.
+Physical GPU, hardware audio and mobile verification remain pending
+Browser physics remains a separate approximation
+HTTP links still require verification after docs publication

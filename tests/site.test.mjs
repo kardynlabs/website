@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { parseHTML } from 'linkedom';
 import sharp from 'sharp';
 import { render } from '../src/page.mjs';
-import { version, platforms, archive, demos, demoRoot, install } from '../src/release.mjs';
+import { version, platforms, archive, demos, demoRoot, install, browserGuide, upgradeGuide, source, commit } from '../src/release.mjs';
 import { enhance } from '../src/enhance.mjs';
 
 const html = render();
@@ -14,6 +14,8 @@ const { document } = parseHTML(html);
 test('all downloads correspond to published release assets including checksums', async () => {
   const evidence = JSON.parse(await readFile(`evidence/release-${version}.json`, 'utf8'));
   assert.equal(evidence.tag_name, version);
+  assert.equal(evidence.draft, false);
+  assert.equal(evidence.prerelease, false);
   const assets = new Map(evidence.assets.map(asset => [asset.browser_download_url, asset]));
   const urls = new Set(assets.keys());
   for (const p of platforms) {
@@ -142,13 +144,70 @@ test('Soundcheck highlight preserves the hero and demos and pins native feature 
   const feature = document.querySelector('.release-feature');
   assert.ok(feature.querySelector('img').getAttribute('src').includes('soundcheck'));
   for (const guide of ['soundcheck','audio-mixing','menu-controls','input-profiles']) {
-    assert.ok(feature.querySelector(`a[href="https://kardynlabs.github.io/docs/${version}/guides/${guide}"]`));
+    assert.ok(feature.querySelector(`a[href="https://kardynlabs.github.io/docs/v0.16.0/guides/${guide}"]`));
   }
   assert.ok(feature.textContent.includes('desktop archive'));
   assert.ok(document.querySelector(`a[href="https://kardynlabs.github.io/docs/${version}/api/"]`));
   assert.ok(document.querySelector(`a[href="https://kardynlabs.github.io/docs/${version}/guides/top-down-2d"]`));
   assert.ok(!html.includes('v0.15.0'));
   assert.equal(document.querySelectorAll('.demo-card').length, 4);
+});
+
+test('stable release copy, metadata and installers agree on v0.18.0', () => {
+  assert.equal(version, 'v0.18.0');
+  assert.match(document.querySelector('.release-link').textContent, /v0\.18\.0 \/ STABLE/);
+  assert.match(document.querySelector('meta[name="description"]').content, /stable v0\.18\.0/);
+  assert.match(document.querySelector('meta[property="og:description"]').content, /stable v0\.18\.0/);
+  assert.match(install.unix, /\/v0\.18\.0\/install\.sh \| KARDYN_VERSION=v0\.18\.0 sh$/);
+  assert.match(install.windows, /KARDYN_VERSION="v0\.18\.0"; irm .*\/v0\.18\.0\/install\.ps1/);
+  const native = document.querySelector('.multiplayer-feature');
+  assert.match(native.textContent, /two to eight players/);
+  assert.match(native.textContent, /FROM v0\.17\.0/);
+  assert.ok(native.querySelector('a[href="https://kardynlabs.github.io/docs/v0.18.0/guides/multiplayer"]'));
+});
+
+test('released browser player separates crossplay, hardware checks and physics limits', () => {
+  const browser = document.getElementById('browser-player');
+  assert.match(browser.textContent, /NEW IN v0\.18\.0 \/ BROWSER PLAYER/);
+  assert.match(browser.textContent, /WebSocket to a native host/);
+  assert.match(browser.textContent, /web\/sparkshift\.html and the web assets in the wasm32 archive/);
+  assert.match(browser.textContent, /executable from a native archive/);
+  assert.match(browser.textContent, /separate from the hosted single-player Sparkshift maze/);
+  assert.match(browser.textContent, /Physical GPU, hardware audio and mobile verification remain pending/);
+  assert.match(browser.textContent, /headless Chromium with software rendering/);
+  assert.match(browser.textContent, /separate JavaScript solver/);
+  assert.match(browser.textContent, /Mesh colliders use bounds/);
+  assert.match(browser.textContent, /bounded substeps/);
+  assert.equal(browserGuide, 'https://kardynlabs.github.io/docs/v0.18.0/guides/browser');
+  assert.equal(upgradeGuide, 'https://kardynlabs.github.io/docs/v0.18.0/guides/upgrade');
+  assert.ok(browser.querySelector(`a[href="${browserGuide}"]`));
+  assert.ok(browser.querySelector(`a[href="${upgradeGuide}"]`));
+  assert.ok(!html.includes('guide/browser-preview'));
+  assert.ok(!html.includes('IN DEVELOPMENT'));
+  for (const link of document.querySelectorAll('a[href]')) {
+    assert.ok(!/releases\/(?:tag|download)\/v0\.17\.0/.test(link.href), link.href);
+  }
+  assert.match(document.getElementById('play').textContent, /Sparkshift above is a single-player maze chase/);
+});
+
+test('release evidence pins the tag commit and verified published assets', async () => {
+  const evidence = JSON.parse(await readFile(`evidence/release-${version}.json`, 'utf8'));
+  const provenance = JSON.parse(await readFile(`evidence/source-${version}.json`, 'utf8'));
+  assert.match(commit, /^[a-f0-9]{40}$/);
+  assert.equal(source, `https://github.com/kardynlabs/kardyn-engine/tree/${commit}`);
+  assert.equal(provenance.commit, commit);
+  assert.equal(provenance.tag, version);
+  assert.equal(provenance.verification.native_signatures, true);
+  assert.equal(provenance.verification.asset_digests, true);
+  assert.equal(provenance.verification.hardware, 'pending');
+  assert.equal(provenance.verification.tag_commit_api_sha256.length, 64);
+  for (const asset of evidence.assets) {
+    assert.match(asset.digest, /^sha256:[a-f0-9]{64}$/);
+    assert.equal(provenance.assets[asset.name], asset.digest.slice(7));
+  }
+  const names = new Set(evidence.assets.map(asset => asset.name));
+  for (const platform of platforms) assert.ok(names.has(`kardyn-${version}-${platform.triple}.sig`));
+  assert.ok(names.has('kardyn-release.pub'));
 });
 
 test('the Sparkshift card opens a playable export under the website base path', async () => {

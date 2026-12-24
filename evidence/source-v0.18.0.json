@@ -1,0 +1,45 @@
+{
+  "tag": "v0.18.0",
+  "commit": "1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2",
+  "published_at": "2026-12-24T08:08:20Z",
+  "files": {
+    "docs/v0.18.0.md": "68dac0a88e5a16616416a34e31ae391bc241768edc7ae4b30a6879780f132810",
+    "docs/browser.md": "41ffba9ef694d6b78e211fcd5f692147e064ccc6d89af8bd8786aa8fd6f4ef7a",
+    "docs/multiplayer.md": "ac541b4b2c843bc21ac13494e56bfad10146825b121460f0bb8d90db34688a8a",
+    "docs/network-scripting.md": "7cc6de608ef53d461e3b9e964b75bc34a66cac2c85ca521a73e4b7c0a9b4f398",
+    "docs/architecture.md": "75e2d99a32212cd9c6093645e0fd524554aca1a6d263b7265e3804d21f86ef90",
+    "install.sh": "ef83fa4e535624681d6da3f611fcb038c640f83df6166abe48fd043ab84fb516",
+    "install.ps1": "3ce84fec2bde6d43fa3e8094f348730e6e1164b158a1c2f50081735d8571e436",
+    "web/sparkshift.html": "a73d5b39871da2a58fab7d94735aa70b7725a261843fc90ca283b8c1e7dc3d2f",
+    "web/sparkshift.mjs": "bcc23529040005809cc695c4bda85d337d58b1b3ab3adc7f1ef96c48d95c00f8",
+    "web/net.mjs": "3247c3d305615a64d1847b03596e6426ce29805f081e431d942a52f63278e20e",
+    "scripts/verify-release.py": "d50d6afa5d7e0da6bd1fccffba00f17d2daa6815c1a8ddf97f89ba753aeba846",
+    "keys/kardyn-release.pub": "e6c41b21256c2a482a98598f2bc5a029b003754b28ed61e6e72350e2249d2b21"
+  },
+  "assets": {
+    "kardyn-release.pub": "e6c41b21256c2a482a98598f2bc5a029b003754b28ed61e6e72350e2249d2b21",
+    "kardyn-v0.18.0-aarch64-apple-darwin.sig": "473869f3cb1975ef31e81f786466ed1f742c1634d57fa811a68353e81636d635",
+    "kardyn-v0.18.0-aarch64-apple-darwin.tar.gz": "dd5196727cb5e093dc30cafbf40c7ea559e2a05797813d12c904923abbaf838e",
+    "kardyn-v0.18.0-aarch64-apple-darwin.tar.gz.sha256": "f7e5fd49b71234f288c17dc61ee05c0e21c6632153f5710bb7d1f7a24b6f515b",
+    "kardyn-v0.18.0-wasm32.tar.gz": "a17f60d91d00b3ede64484ff69dd52c4d24432ef848e5223af56c668f982acfe",
+    "kardyn-v0.18.0-wasm32.tar.gz.sha256": "5150d2b20a28c58fa976bd7e9808a03cb5702420603ac2f9bb46c91d1a476ebf",
+    "kardyn-v0.18.0-x86_64-apple-darwin.sig": "99d2361763c75a3b6b932787b5eca3af11af1a724770e18ace88b9dbe489c286",
+    "kardyn-v0.18.0-x86_64-apple-darwin.tar.gz": "583f4f8c3ef4ac89963143a5504bfaeaf7a221bd1839df0c464f4c9c0dd711fc",
+    "kardyn-v0.18.0-x86_64-apple-darwin.tar.gz.sha256": "08b5e1506361ed0ad1d8c459b3f5a85d7aa79bd25bc31b971282a9a528967523",
+    "kardyn-v0.18.0-x86_64-pc-windows-msvc.sig": "9eb180a350b3fc9546cc0b54361cd009718f7d2bcf96c956df6dced71cbe6057",
+    "kardyn-v0.18.0-x86_64-pc-windows-msvc.zip": "ce5c0cfd92f8b1f0c36a76477e0a6ac6917642086ac208ba528e645c7d67319c",
+    "kardyn-v0.18.0-x86_64-pc-windows-msvc.zip.sha256": "5e4fb13d51ba77f61efb8aa4e287df58f84f7faa15d283fcabde8c8b01662127",
+    "kardyn-v0.18.0-x86_64-unknown-linux-gnu.sig": "fefcdc57be6518189f884a41843e29b9c9b7d80a97e24b4672a6ad8c11c71bb0",
+    "kardyn-v0.18.0-x86_64-unknown-linux-gnu.tar.gz": "6c85460e43ace4cabd8f06a4dbed3356a5f60244ff4b67f2f494835fa2e259ff",
+    "kardyn-v0.18.0-x86_64-unknown-linux-gnu.tar.gz.sha256": "a180a011e8d75769d2e8a9cf1d813f2f91f5b2197a3a5fee543ac1752e7e8e46"
+  },
+  "verification": {
+    "release_api_sha256": "46e82cc36d9ba7efd4451332a1fa03f5280aaa19aa7d49ff12af9e67de56b05e",
+    "tag_commit_api_sha256": "7970efcd16ecf413b9ffb6696bc925116016f18a5338a7a0e2d0dc89d402bc67",
+    "native_signatures": true,
+    "asset_digests": true,
+    "archive_contents": true,
+    "hardware": "pending",
+    "browser_physics": "JavaScript approximation with bounds and bounded substeps"
+  }
+}

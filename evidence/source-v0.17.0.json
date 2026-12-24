@@ -1,0 +1,12 @@
+{
+  "tag": "v0.17.0",
+  "commit": "440b99b2c38ddf8344437981f2688ce7e91c7ee7",
+  "files": {
+    "docs/v0.17.0.md": "2e174f4dab8e9ceafdd546e539e6c56b87c24cfc94c38eca912176f1e0afca85",
+    "docs/multiplayer.md": "5eeb3a44288623ba94b7573a429ca2b7240ba3e3d09ca7b21ab0890bcb9c9fa3",
+    "docs/network-scripting.md": "7cc6de608ef53d461e3b9e964b75bc34a66cac2c85ca521a73e4b7c0a9b4f398",
+    "docs/architecture.md": "75e2d99a32212cd9c6093645e0fd524554aca1a6d263b7265e3804d21f86ef90",
+    "install.sh": "1ee6aa54cd399d18ded74d7a7f1d849b8d1229743599af22354135467f9997d7",
+    "install.ps1": "74a1a9685ddafd2b07cee17d7bde9fd2c12b600b93bc603c5e3a65e681fc101d"
+  }
+}

@@ -1,6 +1,6 @@
 # Kardyn website
 
-A standalone static public website for Kardyn v0.16.0. Graphite surfaces, mint accents, locally hosted Space Grotesk, and real engine captures form the visual system. The lead scene is East Dock 07, followed by playable 2D and 3D demos, native capabilities, platform downloads, and pinned developer guides.
+A standalone static public website for stable Kardyn v0.18.0, with browser animation, scene transitions and Crystal Race WebSocket crossplay. Graphite surfaces, mint accents, locally hosted Space Grotesk, and real engine captures form the visual system. The lead scene is East Dock 07, followed by playable 2D and 3D demos, native multiplayer, platform downloads, pinned developer guides and the browser player guide.
 
 ## GitHub Pages
 
@@ -15,10 +15,12 @@ npm ci
 npm run dev
 npm run build
 npm test
+npm run check:links -- --local
+npm run check:links -- --local --docs
 npm run check:links
 ```
 
-`dev` starts Vite on localhost when explicitly run. `build` writes the static site to `dist/`. `test` rebuilds and runs offline Node tests. `check:links` makes read-only HTTP HEAD requests to the website's external links. No deployment configuration or credentials are required.
+`dev` starts Vite on localhost when explicitly run. `build` writes the static site to `dist/`. `test` rebuilds and runs offline Node tests. `check:links -- --local` checks built HTML links, fragments, assets and responsive image paths without network access. `check:links` makes read-only HTTP HEAD requests to the website's external links. For a coordinated build, run `DOCS_BASE=/docs/ npm run build` in the sibling docs repository first. Then use `npm run check:links -- --local --docs` here to verify docs destinations, fragments and the pinned SDK against that build. Deploy the docs before the website and repeat the HTTP checks.
 
 Serve the contents of `dist/` from any static host at `/` or an arbitrary subpath such as `/kardyn/`. Vite's relative base keeps scripts, styles, fonts, and images within that path. There is no client-side router, backend, CDN, runtime framework, analytics, cookie storage, or embedded game load. Sparkshift is a self-contained browser export in `public/demo/sparkshift/`. The other demos link to the engine Pages site. The Sparkshift browser demo includes the shield impact effect and simplified audio controls. Downloads remain pinned to the latest verified release.
 
@@ -30,11 +32,12 @@ The generated `index.html` is intentionally committed so the content is inspecta
 
 1. Verify the official release, asset names, platform support, and file sizes.
 2. Update `src/release.mjs`. Keep source and documentation links pinned to the same release.
-3. Save the verified tag, publication date, and asset names, sizes, URLs and digests from the GitHub release API response in `evidence/release-<version>.json` and update the offline release fixture path in `tests/site.test.mjs`.
-4. Revisit the feature and limitation copy in `src/page.mjs`, comparing it with that release's docs and bundled examples. Do not describe unreleased main-branch features as released.
-5. Run `npm test` and `npm run check:links`. Capture a new link report if needed.
+3. Save the verified tag, publication date, and asset names, sizes, URLs and digests from the GitHub release API response in `evidence/release-<version>.json` including draft/prerelease status. Tests select that fixture from the current version automatically.
+4. Revisit the feature and limitation copy in `src/page.mjs`, comparing it with that release's docs and bundled examples. Keep hardware verification and browser physics limits explicit.
+5. Run `npm test` and `npm run check:links -- --local`. With the sibling docs checkout built using `DOCS_BASE=/docs/ npm run build`, add `--docs` to the local check to verify the landing page against those exact docs pages and SDK.
+6. When publishing, deploy the docs first and verify the routes with `npm run check:links` before publishing the website.
 
-The install commands reference the tagged installer scripts and explicitly select v0.16.0. Native archives contain examples, SDK, and offline docs; the installer installs the CLI only. All native downloads expose the corresponding published SHA-256 file. Linux ARM64 is not advertised because this release has no corresponding asset. macOS Apple silicon and Intel are separate choices instead of unreliable automatic architecture detection.
+The install commands reference the v0.18.0 tagged installer scripts and explicitly select v0.18.0. Native archives contain examples, SDK, and offline docs. The installer installs the CLI only. All native downloads expose the corresponding published SHA-256 file. Linux ARM64 is not advertised because this release has no corresponding asset. macOS Apple silicon and Intel are separate choices instead of unreliable automatic architecture detection.
 
 ## Scene assets and provenance
 
@@ -55,10 +58,20 @@ Space Grotesk is bundled locally from the locked Fontsource dependency. Its copy
 
 Automated checks cover release asset existence against the saved official response, native archive checksum links, direct demo links, semantic HTML and image alternatives, in-page target integrity, valid responsive image dimensions, subpath-safe production assets, no CDN stylesheet dependency, reduced-motion styles, a JS size budget, platform selection, and clipboard success/failure/unavailability.
 
-The refreshed external link report records successful responses for the current public page and asset links, plus both version-pinned installer scripts. HTTP checks confirm availability, not gameplay behavior. The live demos are maintained by the engine's Pages workflow and are not frozen to the native release.
+The existing link-check reports are historical records. The local v0.18.0 cutover report is in `evidence/cutover-v0.18.0.txt`. It records offline checks only. Run the HTTP link check after publishing the coordinated docs update and save its output separately. HTTP checks confirm availability, not gameplay behavior. The live demos are maintained by the engine's Pages workflow and are not frozen to the native release.
 
-This implementation was not opened in a browser and no server was started. Responsive behavior is implemented at 760px and 1100px breakpoints; browser-based visual, keyboard, screen-reader, and narrow-screen review remains for the integrating reviewer. The site uses direct links, avoiding iframe pointer-lock and autoplay complications.
+Local Chromium checks covered the landing page at widths of 320, 360, 375, 768 and 1440 pixels. Physical devices and screen readers still need separate testing. The site uses direct links, avoiding iframe pointer-lock and autoplay complications.
 
-Native wgpu captures represent the native renderer. Browser exports use a separate Canvas/WebGL player; native Box2D/Jolt and QuickJS-ng are not part of the WASM core. Platform notes link to the release documentation rather than promising full parity. The page also explains the Kardyn Community License commercial-modification requirements and links to the authoritative terms.
+Native wgpu captures represent the native renderer. The browser player uses WebGPU, WebGL and Canvas. The WASM core excludes native Box2D, Jolt and QuickJS-ng. Platform notes link to the release documentation rather than promising full parity. The page also explains the Kardyn Community License commercial-modification requirements and links to the authoritative terms.
 
-The v0.16.0 release highlight links to the hosted Soundcheck, audio mixing, menu and input guides. Native menus and disk audio streaming require the desktop runtime.
+The retained v0.16.0 Soundcheck highlight links to the hosted Soundcheck, audio mixing, menu and input guides. Native menus and disk audio streaming require the desktop runtime.
+
+## Stable release and browser player
+
+The v0.18.0 download names, byte sizes, URLs and SHA-256 digests come from the published GitHub release fields in `evidence/release-v0.18.0.json`. `evidence/source-v0.18.0.json` records the exact tag commit, source file hashes, response hashes and verified local asset digests. Source links use that commit. The release cutover checks every downloaded asset against its published digest, checks archive contents and verifies native executable signatures against the existing trust anchor. It does not execute the downloaded binaries.
+
+The browser player adds renderer fallbacks, skeletal animation, browser physics, inventory and scene transitions. The [browser guide](https://kardynlabs.github.io/docs/v0.18.0/guides/browser) and [upgrade guide](https://kardynlabs.github.io/docs/v0.18.0/guides/upgrade) use versioned clean paths. The coordinated docs build must contain these pages before the website is published.
+
+Sparkshift Crystal Race is a separate two-player example. Native archives include its executable. The wasm32 archive includes `web/sparkshift.html` and its browser modules and assets. Serve the web directory over HTTP and enable the matching native host's WebSocket listener on loopback or a trusted private network. The CLI-only installer does not install either example bundle. The website's hosted Sparkshift maze stays single-player.
+
+Automated checks use simulated Canvas and headless Chromium with SwiftShader. Physical GPU, hardware audio and mobile verification remain pending. Browser physics uses a separate JavaScript solver, bounds for mesh colliders and bounded substeps for continuous collision detection. Contacts and trajectories can differ from native Box2D and Jolt. Those software limits remain even after hardware checks pass.

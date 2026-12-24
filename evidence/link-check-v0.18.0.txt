@@ -1,0 +1,40 @@
+
+> kardyn-website@1.0.0 check:links
+> node scripts/check-links.mjs
+
+200 https://kardynlabs.github.io/kardyn-engine/flappy-3d/
+200 https://kardynlabs.github.io/kardyn-engine/fps-3d/
+200 https://kardynlabs.github.io/docs/
+200 https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.18.0
+200 https://github.com/kardynlabs/kardyn-engine
+200 https://kardynlabs.github.io/docs/v0.18.0/api/
+200 https://kardynlabs.github.io/kardyn-engine/flappy-2d/
+200 https://kardynlabs.github.io/docs/v0.18.0/guides/multiplayer
+200 https://github.com/kardynlabs/kardyn-engine/tree/1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2/skills/kardyn-mcp-testing/SKILL.md
+200 https://github.com/kardynlabs/kardyn-engine/tree/1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2/docs/architecture.md
+200 https://kardynlabs.github.io/docs/v0.16.0/guides/input-profiles
+200 https://kardynlabs.github.io/docs/v0.16.0/guides/menu-controls
+200 https://kardynlabs.github.io/docs/v0.16.0/guides/soundcheck
+200 https://kardynlabs.github.io/docs/v0.16.0/guides/audio-mixing
+200 https://github.com/kardynlabs/kardyn-engine/tree/1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2/docs/v0.18.0.md
+200 https://kardynlabs.github.io/docs/v0.18.0/guides/upgrade
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-x86_64-unknown-linux-gnu.tar.gz.sha256
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-x86_64-unknown-linux-gnu.tar.gz
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-aarch64-apple-darwin.tar.gz
+200 https://kardynlabs.github.io/docs/v0.18.0/guides/browser
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-x86_64-apple-darwin.tar.gz
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-x86_64-apple-darwin.tar.gz.sha256
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-x86_64-pc-windows-msvc.zip
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-aarch64-apple-darwin.tar.gz.sha256
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-x86_64-pc-windows-msvc.zip.sha256
+200 https://kardynlabs.github.io/docs/v0.18.0/guides/quickstart
+200 https://kardynlabs.github.io/docs/v0.18.0/guides/top-down-2d
+200 https://github.com/kardynlabs/kardyn-engine/releases/download/v0.18.0/kardyn-v0.18.0-wasm32.tar.gz
+200 https://github.com/kardynlabs/kardyn-engine/tree/1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2/docs/fingerprints-and-telemetry.md
+200 https://github.com/kardynlabs/kardyn-engine/tree/1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2/docs/game-systems.md
+200 https://kardynlabs.github.io/docs/v0.18.0/
+200 https://raw.githubusercontent.com/kardynlabs/kardyn-engine/v0.18.0/install.sh
+200 https://github.com/kardynlabs/kardyn-engine/tree/1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2/COMMERCIAL-USE.md
+200 https://github.com/kardynlabs/kardyn-engine/tree/1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2/skills/kardyn-game-dev/SKILL.md
+200 https://github.com/kardynlabs/kardyn-engine/tree/1301f9b4f7aa1a57388c9fe2a03d5dcf5d0ee1a2/LICENSE
+200 https://raw.githubusercontent.com/kardynlabs/kardyn-engine/v0.18.0/install.ps1
