@@ -1,4 +1,4 @@
-import { version, repository, source, docs, docsHome, browserGuide, upgradeGuide, relayGuide, validationGuide, networkScriptingGuide, signalDriftDemo, release, demoRoot, platforms, archive, install, demos } from './release.mjs';
+import { version, repository, source, docs, docsHome, relayArenaGuide, inputProfilesGuide, audioStreamingGuide, browserGuide, upgradeGuide, relayGuide, validationGuide, networkScriptingGuide, signalDriftDemo, release, demoRoot, platforms, archive, install, demos } from './release.mjs';
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const icon = (type = 'external') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${type === 'play' ? '<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>' : type === 'download' ? '<path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/>' : '<path d="M5 19 19 5M5 5h14v14"/>'}</svg>`;
 const logo = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 4h7v10L23 4h9L18 17l14 11H21L12 20v8H5z" fill="currentColor"/></svg><span>kardyn<span class="brand-dot">.</span></span>`;
@@ -9,7 +9,7 @@ export function render() { return `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111716">
 <meta name="description" content="Kardyn is a Rust and TypeScript engine for 2D and 3D games. Play real browser demos, download stable ${version}, and build with a deterministic, headless-first workflow.">
-<meta property="og:title" content="Kardyn | Small engine. Real play."><meta property="og:description" content="Build 2D and 3D games with Rust, TypeScript, and a headless-first workflow. Play the demos. Get stable ${version} with Signal Drift, browser audio synthesis, physics joints and scripted multiplayer."><meta property="og:type" content="website">
+<meta property="og:title" content="Kardyn | Small engine. Real play."><meta property="og:description" content="Build 2D and 3D games with Rust, TypeScript, and a headless-first workflow. Play the demos. Get stable ${version} with native macOS controllers, browser WAV streaming and four-player Relay Arena."><meta property="og:type" content="website">
 <title>Kardyn | Small engine. Real play.</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/style.css">
 </head>
@@ -22,7 +22,7 @@ export function render() { return `<!doctype html>
 </header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-intro"><div><a class="release-link" href="${release}"><span class="status-dot"></span> ${version} / STABLE <span class="release-detail">Signal Drift and browser multiplayer.</span> ${icon()}</a><h1 id="hero-title">Small engine.<br><span>Real play.</span></h1></div>
+<div class="hero-intro"><div><a class="release-link" href="${release}"><span class="status-dot"></span> ${version} / STABLE <span class="release-detail">macOS controllers, WAV streaming and Relay Arena.</span> ${icon()}</a><h1 id="hero-title">Small engine.<br><span>Real play.</span></h1></div>
 <div class="hero-copy"><p class="eyebrow">2D + 3D. RUST + TYPESCRIPT.</p><p class="lede">Your worlds, from the first tick.<br>A lightweight game engine built for code, creative tools, and fast iteration.</p><div class="actions"><a class="button primary" href="${demoRoot}fps-3d/">${icon('play')} Play a demo</a><a class="text-link" href="#download">Get stable ${version} ${icon('download')}</a></div><p class="micro">Source-available. Free to build and sell games.<a href="#license">License terms</a></p></div></div>
 <figure class="hero-scene"><div class="scene-toolbar"><span><i></i> RENDERED IN KARDYN</span><span>EAST DOCK 07 <b>/</b> NATIVE CAPTURE</span></div>${image('fps-3d', demos.find(d => d.id === 'fps-3d').alt, 'fetchpriority="high"')}<figcaption><div><span class="eyebrow">BUILT WITH THE ENGINE</span><strong>Less setup. More world.</strong></div><a class="scene-play" href="${demoRoot}fps-3d/" aria-label="Play East Dock 07 in your browser">${icon('play')}<span>Play East Dock 07</span></a></figcaption></figure>
 <div class="engine-strip"><span>ONE ENGINE. MANY WAYS TO BUILD.</span><p>Rust core <b>+</b> TypeScript gameplay <b>+</b> TOML scenes <b>+</b> CLI & MCP</p></div>
@@ -58,7 +58,7 @@ export function render() { return `<!doctype html>
 <div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${relayGuide}">Build Relay Garden</a><a class="text-link" href="${validationGuide}">Validate your project</a></div>
 </section>
 <section id="v020-preview" class="guide-preview wrap" aria-labelledby="v020-title">
-<div class="preview-heading"><div><p class="eyebrow">NEW IN ${version} / SIGNAL DRIFT</p><h2 id="v020-title">From title screen<br>to rematch.</h2></div>
+<div class="preview-heading"><div><p class="eyebrow">FROM v0.20.0 / SIGNAL DRIFT</p><h2 id="v020-title">From title screen<br>to rematch.</h2></div>
 <p>Signal Drift brings a full arcade round to desktop and web. The ${version} browser player also adds synthesized cues, physics joints and multiplayer for your own game scripts.</p></div>
 <div class="preview-grid">
 <article><span class="feature-index">[ 01 / PLAY ]</span><h3>Signal Drift.</h3><p>This original multi-scene vertical slice starts at the title screen. Adjust settings, enter the arcade arena, open the pause menu, load a save or start a rematch.</p></article>
@@ -66,6 +66,16 @@ export function render() { return `<!doctype html>
 <article><span class="feature-index">[ 03 / CONNECT ]</span><h3>Browser multiplayer.</h3><p>In standard web exports, adding <code>?ws=...</code> to the URL connects your game scripts to <code>kardyn host</code> through <code>world.network</code>.</p></article>
 </div>
 <div class="preview-footer"><a class="text-link" href="${signalDriftDemo}">Play Signal Drift ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${browserGuide}">Browser player guide</a><a class="text-link" href="${networkScriptingGuide}">Hosted script sessions</a></div>
+</section>
+<section id="v021-preview" class="guide-preview wrap" aria-labelledby="v021-title">
+<div class="preview-heading"><div><p class="eyebrow">NEW IN ${version} / RELAY ARENA</p><h2 id="v021-title">Controllers, streaming<br>and four-player play.</h2></div>
+<p>Kardyn ${version} adds a native macOS gamepad backend, streamed browser WAV playback and a four-player scripted arena.</p></div>
+<div class="preview-grid">
+<article><span class="feature-index">[ 01 / INPUT ]</span><h3>macOS IOKit HID.</h3><p>A native macOS IOKit HID controller backend brings desktop controller support to macOS.</p></article>
+<article><span class="feature-index">[ 02 / AUDIO ]</span><h3>Browser WAV streaming.</h3><p>The browser player streams PCM WAV audio using <code>stream = true</code> over bounded HTTP Range requests.</p></article>
+<article><span class="feature-index">[ 03 / MULTIPLAYER ]</span><h3>Four-player Relay Arena.</h3><p>Relay Arena provides a four-player scripted multiplayer example over <code>kardyn host --players 4</code> and <code>?ws=</code>.</p></article>
+</div>
+<div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${relayArenaGuide}">Relay Arena guide</a><a class="text-link" href="${inputProfilesGuide}">Input profiles guide</a><a class="text-link" href="${audioStreamingGuide}">Audio streaming guide</a></div>
 </section>
 <section id="license" class="license-section wrap"><h2>Build freely. Know the terms.</h2><p>Kardyn is source-available under the Kardyn Community License v1.0. You can build and sell games for free; your game code and assets stay yours. Commercial games using a modified engine require submitting the engine changes and signing the CLA before distribution or monetization. Standalone engine redistribution and rebranding are restricted.</p><div class="inline-links"><a href="${source}/LICENSE">Read the license ${icon()}</a><a href="${source}/COMMERCIAL-USE.md">Commercial use ${icon()}</a></div></section>
 </main>

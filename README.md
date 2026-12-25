@@ -1,8 +1,8 @@
 # Kardyn website
 
-A standalone static public website for stable Kardyn v0.20.0, with Signal Drift, browser audio synthesis, physics joints, scripted browser multiplayer and the Relay Garden developer workflow. Graphite surfaces, mint accents, locally hosted Space Grotesk, and real engine captures form the visual system. The lead scene is East Dock 07, followed by playable 2D and 3D demos, native multiplayer, platform downloads, pinned developer guides and the browser player guide.
+A standalone static public website for stable Kardyn v0.21.0, with the native macOS IOKit HID controller backend, browser PCM WAV audio streaming, four-player Relay Arena scripted multiplayer, Signal Drift and the Relay Garden developer workflow. Graphite surfaces, mint accents, locally hosted Space Grotesk, and real engine captures form the visual system. The lead scene is East Dock 07, followed by playable 2D and 3D demos, native multiplayer, platform downloads, pinned developer guides and the browser player guide.
 
-The [v0.20.0 upgrade guide](https://kardynlabs.github.io/docs/v0.20.0/guides/upgrade) covers [Signal Drift](https://kardynlabs.github.io/kardyn-engine/signal-drift/), browser audio synthesis, physics joints and [hosted script sessions](https://kardynlabs.github.io/docs/v0.20.0/guides/network-scripting).
+The [v0.21.0 upgrade guide](https://kardynlabs.github.io/docs/v0.21.0/guides/upgrade) covers the native macOS IOKit HID controller backend ([input profiles](https://kardynlabs.github.io/docs/v0.21.0/guides/input-profiles)), [browser PCM WAV audio streaming](https://kardynlabs.github.io/docs/v0.21.0/guides/audio-streaming), [four-player Relay Arena](https://kardynlabs.github.io/docs/v0.21.0/guides/relay-arena), [Signal Drift](https://kardynlabs.github.io/kardyn-engine/signal-drift/) and [hosted script sessions](https://kardynlabs.github.io/docs/v0.21.0/guides/network-scripting).
 
 ## GitHub Pages
 
@@ -32,7 +32,17 @@ The generated `index.html` is intentionally committed so the content is inspecta
 
 `src/release.mjs` is the single source for the version, release assets, platform labels, commands, docs root, and demo links.
 
-The [Relay Garden workflow](https://kardynlabs.github.io/docs/v0.20.0/guides/top-down-2d) covers project setup, [asset validation](https://kardynlabs.github.io/docs/v0.20.0/guides/project-validation), headless replays, desktop package verification and staged exports.
+The [Relay Garden workflow](https://kardynlabs.github.io/docs/v0.21.0/guides/top-down-2d) covers project setup, [asset validation](https://kardynlabs.github.io/docs/v0.21.0/guides/project-validation), headless replays, desktop package verification and staged exports.
+
+### v0.21.0 cutover
+
+Once Kardyn v0.21.0 is published on GitHub, use the published GitHub release API response, the independently verified 40-hex tag commit and a directory containing every downloaded release asset. Verify archive contents and signatures against the trusted release key separately before applying the cutover. The website script enforces the exact 15-asset v0.21.0 layout (4 native archives with `.sha256` and `.sig`, plus `kardyn-v0.21.0-wasm32.tar.gz` and `.sha256` with no `.sig` for wasm32, plus `kardyn-release.pub`) and checks release metadata, local file sizes, SHA-256 digests and archive checksum files offline. It does not authenticate signatures or resolve the tag.
+
+```sh
+node scripts/release-v021.mjs --release-json /abs/path/to/published-v0.21.0-release.json --commit "$TAG_COMMIT" --assets-dir /abs/path/to/verified-v0.21.0-assets --check
+```
+
+Run the same command without `--check` to write the evidence, release settings, landing page, README and generated HTML and rebuild `dist/`. Run `npm test` and both local link checks (`--local` and `--local --docs` against the coordinated docs build) before publishing.
 
 ### v0.20.0 cutover
 
@@ -63,7 +73,7 @@ Run the same command without `--check` to write the evidence, release settings, 
 5. Run `npm test` and `npm run check:links -- --local`. With the sibling docs checkout built using `DOCS_BASE=/docs/ npm run build`, add `--docs` to the local check to verify the landing page against those exact docs pages and SDK.
 6. When publishing, deploy the docs first and verify the routes with `npm run check:links` before publishing the website.
 
-The install commands reference the v0.20.0 tagged installer scripts and explicitly select v0.20.0. Native archives contain examples, SDK, and offline docs. The installer installs the CLI only. All native downloads expose the corresponding published SHA-256 file. Linux ARM64 is not advertised because this release has no corresponding asset. macOS Apple silicon and Intel are separate choices instead of unreliable automatic architecture detection.
+The install commands reference the v0.21.0 tagged installer scripts and explicitly select v0.21.0. Native archives contain examples, SDK, and offline docs. The installer installs the CLI only. All native downloads expose the corresponding published SHA-256 file. Linux ARM64 is not advertised because this release has no corresponding asset. macOS Apple silicon and Intel are separate choices instead of unreliable automatic architecture detection.
 
 ## Scene assets and provenance
 
@@ -94,9 +104,9 @@ The retained v0.16.0 Soundcheck highlight links to the hosted Soundcheck, audio 
 
 ## Stable release and browser player
 
-The v0.20.0 download names, byte sizes, URLs and SHA-256 digests come from the published GitHub release fields in `evidence/release-v0.20.0.json`. `evidence/source-v0.20.0.json` records the supplied tag commit, release response hash and verified local asset digests. Source links use that commit.
+The v0.21.0 download names, byte sizes, URLs and SHA-256 digests come from the published GitHub release fields in `evidence/release-v0.21.0.json`. `evidence/source-v0.21.0.json` records the supplied tag commit, release response hash and verified local asset digests. Source links use that commit.
 
-The browser player adds renderer fallbacks, skeletal animation, browser physics, inventory and scene transitions. The [browser guide](https://kardynlabs.github.io/docs/v0.20.0/guides/browser) and [upgrade guide](https://kardynlabs.github.io/docs/v0.20.0/guides/upgrade) use versioned clean paths. The coordinated docs build must contain these pages before the website is published.
+The browser player adds renderer fallbacks, skeletal animation, browser physics, inventory and scene transitions. The [browser guide](https://kardynlabs.github.io/docs/v0.21.0/guides/browser) and [upgrade guide](https://kardynlabs.github.io/docs/v0.21.0/guides/upgrade) use versioned clean paths. The coordinated docs build must contain these pages before the website is published.
 
 Sparkshift Crystal Race is a separate two-player example. Native archives include its executable. The wasm32 archive includes `web/sparkshift.html` and its browser modules and assets. Serve the web directory over HTTP and enable the matching native host's WebSocket listener on loopback or a trusted private network. The CLI-only installer does not install either example bundle. The website's hosted Sparkshift maze stays single-player.
 

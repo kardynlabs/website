@@ -158,7 +158,7 @@ test('Soundcheck highlight preserves the hero and demos and pins native feature 
 });
 
 test('stable release copy, metadata and installers agree on the published version', () => {
-  assert.ok(['v0.19.0', 'v0.20.0'].includes(version));
+  assert.ok(['v0.19.0', 'v0.20.0', 'v0.21.0'].includes(version));
   assert.ok(document.querySelector('.release-link').textContent.includes(`${version} / STABLE`));
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
     assert.ok(document.querySelector(selector).content.includes(`stable ${version}`));
@@ -248,13 +248,20 @@ test('v0.20.0 highlight stays separate in preview and promotes cleanly on cutove
     preview.remove();
     assert.doesNotMatch(site.documentElement.outerHTML, /v0\.20\.0|guide\/v020-preview/);
   } else {
-    assert.equal(preview.querySelector('.eyebrow').textContent, 'NEW IN v0.20.0 / SIGNAL DRIFT');
+    const expectedLabel = version === 'v0.20.0'
+      ? 'NEW IN v0.20.0 / SIGNAL DRIFT'
+      : 'FROM v0.20.0 / SIGNAL DRIFT';
+    assert.equal(preview.querySelector('.eyebrow').textContent, expectedLabel);
     assert.equal(releaseMeta.v020Preview, undefined);
     assert.equal(releaseMeta.signalDriftDemo, 'https://kardynlabs.github.io/kardyn-engine/signal-drift/');
     assert.equal(releaseMeta.networkScriptingGuide, `${docsHome}${version}/guides/network-scripting`);
     assert.deepEqual(links, [releaseMeta.signalDriftDemo, upgradeGuide, browserGuide, releaseMeta.networkScriptingGuide]);
     const featuredCard = site.querySelector('#play .demo-card.demo-card-featured');
     assert.ok(featuredCard);
+    const expectedCardLabel = version === 'v0.20.0'
+      ? 'NEW IN v0.20.0 / 2D ARCADE'
+      : 'FROM v0.20.0 / 2D ARCADE';
+    assert.equal(featuredCard.querySelector('.eyebrow').textContent, expectedCardLabel);
     const cardLinks = featuredCard.querySelectorAll(`a[href="${releaseMeta.signalDriftDemo}"]`);
     assert.equal(cardLinks.length, 2);
     const cardImage = featuredCard.querySelector('img');
@@ -263,6 +270,48 @@ test('v0.20.0 highlight stays separate in preview and promotes cleanly on cutove
     assert.match(cardImage.getAttribute('srcset'), /\.\/images\/signal-drift-1280\.webp 1280w/);
     assert.doesNotMatch(html, /guide\/v020-preview|In development for v0\.20\.0/);
     assert.doesNotMatch(preview.textContent, /Stable downloads and installers|will use|will support|will connect/);
+  }
+});
+
+test('v0.21.0 highlight stays separate in preview and promotes cleanly on cutover', async () => {
+  const site = parseHTML(await readFile('dist/index.html', 'utf8')).document;
+  const preview = site.getElementById('v021-preview');
+  assert.ok(preview);
+  assert.equal(preview.getAttribute('aria-labelledby'), preview.querySelector('h2').id);
+  assert.match(preview.textContent, /macOS IOKit HID controller backend/);
+  assert.match(preview.textContent, /PCM WAV.*stream = true.*bounded HTTP Range requests/);
+  assert.match(preview.textContent, /Relay Arena.*four-player scripted multiplayer.*kardyn host --players 4.*\?ws=/);
+  const links = [...preview.querySelectorAll('a')].map(link => link.href);
+  if (version === 'v0.20.0') {
+    assert.equal(preview.querySelector('.eyebrow').textContent, 'In development for v0.21.0');
+    assert.match(preview.textContent, /Stable downloads and installers stay on v0\.20\.0/);
+    assert.equal(releaseMeta.v021Preview, 'https://kardynlabs.github.io/docs/guide/v021-preview');
+    assert.deepEqual(links, [releaseMeta.v021Preview]);
+
+    assert.ok(site.querySelector('.release-link').textContent.includes('v0.20.0 / STABLE'));
+    assert.ok(site.querySelector('.header-download').textContent.includes('Get v0.20.0'));
+    assert.equal(site.getElementById('install-command').textContent, install.unix);
+    assert.equal(site.querySelector('.windows-fallback code').textContent, install.windows);
+    for (const link of site.querySelectorAll('#download a[href*="/releases/"]')) {
+      assert.equal(link.href.match(/\/releases\/(?:tag|download)\/([^/]+)/)?.[1], 'v0.20.0');
+    }
+
+    preview.remove();
+    assert.doesNotMatch(site.documentElement.outerHTML, /v0\.21\.0|guide\/v021-preview/);
+  } else {
+    assert.equal(preview.querySelector('.eyebrow').textContent, 'NEW IN v0.21.0 / RELAY ARENA');
+    assert.equal(releaseMeta.v021Preview, undefined);
+    assert.equal(releaseMeta.relayArenaGuide, `${docsHome}${version}/guides/relay-arena`);
+    assert.equal(releaseMeta.inputProfilesGuide, `${docsHome}${version}/guides/input-profiles`);
+    assert.equal(releaseMeta.audioStreamingGuide, `${docsHome}${version}/guides/audio-streaming`);
+    assert.deepEqual(links, [
+      upgradeGuide,
+      releaseMeta.relayArenaGuide,
+      releaseMeta.inputProfilesGuide,
+      releaseMeta.audioStreamingGuide,
+    ]);
+    assert.doesNotMatch(html, /guide\/v021-preview|In development for v0\.21\.0/);
+    assert.doesNotMatch(preview.textContent, /Stable downloads and installers|Upcoming work|is in development|will stream/);
   }
 });
 
@@ -299,7 +348,7 @@ test('release evidence pins the tag commit and verified published assets', async
   }
   const names = new Set(evidence.assets.map(asset => asset.name));
   const archives = platforms.map(p => archive(p).split('/').at(-1));
-  if (['v0.19.0', 'v0.20.0'].includes(version)) archives.push(`kardyn-${version}-wasm32.tar.gz`);
+  if (['v0.19.0', 'v0.20.0', 'v0.21.0'].includes(version)) archives.push(`kardyn-${version}-wasm32.tar.gz`);
   for (const name of archives) {
     assert.ok(names.has(name) && names.has(name + '.sha256'), name);
     if (name.includes('-wasm32.')) {
@@ -309,7 +358,7 @@ test('release evidence pins the tag commit and verified published assets', async
     }
   }
   assert.ok(names.has('kardyn-release.pub'));
-  if (version === 'v0.20.0') assert.equal(evidence.assets.length, 15);
+  if (['v0.20.0', 'v0.21.0'].includes(version)) assert.equal(evidence.assets.length, 15);
 });
 
 test('the Sparkshift card opens a playable export under the website base path', async () => {

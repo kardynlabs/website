@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { version as currentVersion } from '../src/release.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const tag = 'v0.20.0';
@@ -75,6 +76,20 @@ async function fixture(t) {
   return { dir, assets, release, run, read, snapshot };
 }
 
+const activeForRelease = ['v0.19.0', 'v0.20.0'].includes(currentVersion);
+
+if (!activeForRelease) {
+  test('v0.20.0 cutover refuses to downgrade a newer release', async t => {
+    const { release, run, snapshot } = await fixture(t);
+    const before = await snapshot();
+    const result = await run(release, commit, '--check');
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, new RegExp(`Unexpected website version: ${currentVersion.replaceAll('.', '\\.')}`));
+    assert.deepEqual(await snapshot(), before);
+  });
+}
+
+if (activeForRelease) {
 test('invalid, incomplete or unexpected v0.20.0 releases cannot replace the site', async t => {
   const { assets, release, run, snapshot } = await fixture(t);
   const before = await snapshot();
@@ -212,3 +227,4 @@ test('offline v0.20.0 dry run, cutover and repeat in a website copy pass the pro
   success(node(dir, '--test', 'tests/site.test.mjs', 'tests/release-v019.test.mjs'));
   success(node(dir, 'scripts/check-links.mjs', '--local'));
 });
+}
