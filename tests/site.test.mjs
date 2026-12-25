@@ -158,7 +158,7 @@ test('Soundcheck highlight preserves the hero and demos and pins native feature 
 });
 
 test('stable release copy, metadata and installers agree on the published version', () => {
-  assert.ok(['v0.19.0', 'v0.20.0', 'v0.21.0'].includes(version));
+  assert.ok(['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0'].includes(version));
   assert.ok(document.querySelector('.release-link').textContent.includes(`${version} / STABLE`));
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
     assert.ok(document.querySelector(selector).content.includes(`stable ${version}`));
@@ -263,7 +263,7 @@ test('v0.20.0 highlight stays separate in preview and promotes cleanly on cutove
       : 'FROM v0.20.0 / 2D ARCADE';
     assert.equal(featuredCard.querySelector('.eyebrow').textContent, expectedCardLabel);
     const cardLinks = featuredCard.querySelectorAll(`a[href="${releaseMeta.signalDriftDemo}"]`);
-    assert.equal(cardLinks.length, 2);
+    assert.equal(cardLinks.length, 3);
     const cardImage = featuredCard.querySelector('img');
     assert.equal(cardImage.getAttribute('src'), './images/signal-drift-1280.webp');
     assert.match(cardImage.getAttribute('srcset'), /\.\/images\/signal-drift-640\.webp 640w/);
@@ -299,7 +299,10 @@ test('v0.21.0 highlight stays separate in preview and promotes cleanly on cutove
     preview.remove();
     assert.doesNotMatch(site.documentElement.outerHTML, /v0\.21\.0|guide\/v021-preview/);
   } else {
-    assert.equal(preview.querySelector('.eyebrow').textContent, 'NEW IN v0.21.0 / RELAY ARENA');
+    const expectedLabel = version === 'v0.21.0'
+      ? 'NEW IN v0.21.0 / RELAY ARENA'
+      : 'FROM v0.21.0 / RELAY ARENA';
+    assert.equal(preview.querySelector('.eyebrow').textContent, expectedLabel);
     assert.equal(releaseMeta.v021Preview, undefined);
     assert.equal(releaseMeta.relayArenaGuide, `${docsHome}${version}/guides/relay-arena`);
     assert.equal(releaseMeta.inputProfilesGuide, `${docsHome}${version}/guides/input-profiles`);
@@ -312,6 +315,60 @@ test('v0.21.0 highlight stays separate in preview and promotes cleanly on cutove
     ]);
     assert.doesNotMatch(html, /guide\/v021-preview|In development for v0\.21\.0/);
     assert.doesNotMatch(preview.textContent, /Stable downloads and installers|Upcoming work|is in development|will stream/);
+  }
+});
+
+test('featured Signal Drift card and v0.22.0 highlight stay separate in preview and promote cleanly on cutover', async () => {
+  const site = parseHTML(await readFile('dist/index.html', 'utf8')).document;
+  assert.equal(site.querySelectorAll('a a').length, 0);
+
+  const featuredCard = site.querySelector('#play .demo-card.demo-card-featured');
+  assert.ok(featuredCard);
+  assert.equal(featuredCard.tagName, 'ARTICLE');
+  const actionLinks = [...featuredCard.querySelectorAll('.demo-actions a')];
+  assert.equal(actionLinks.length, 2);
+  assert.equal(actionLinks[0].textContent.trim(), 'Play Signal Drift');
+  assert.equal(actionLinks[0].href, releaseMeta.signalDriftDemo);
+  assert.equal(actionLinks[1].textContent.trim(), 'Make this game');
+  assert.equal(actionLinks[1].href, releaseMeta.makeSignalDriftGuide);
+
+  const preview = site.getElementById('v022-preview');
+  assert.ok(preview);
+  assert.equal(preview.getAttribute('aria-labelledby'), preview.querySelector('h2').id);
+  assert.match(preview.textContent, /kardyn init my-game --template signal-drift/);
+  assert.match(preview.textContent, /15-minute customize-to-web workflow/);
+  const links = [...preview.querySelectorAll('a')].map(link => link.href);
+
+  if (version === 'v0.21.0') {
+    assert.equal(releaseMeta.makeSignalDriftGuide, 'https://kardynlabs.github.io/docs/guide/make-signal-drift');
+    assert.equal(preview.querySelector('.eyebrow').textContent, 'In development for v0.22.0');
+    assert.match(preview.querySelector('.preview-footer').textContent, /Stable downloads and installers stay on v0\.21\.0\./);
+    assert.deepEqual(links, [releaseMeta.makeSignalDriftGuide]);
+
+    assert.ok(site.querySelector('.release-link').textContent.includes('v0.21.0 / STABLE'));
+    assert.ok(site.querySelector('.header-download').textContent.includes('Get v0.21.0'));
+    assert.equal(site.getElementById('install-command').textContent, install.unix);
+    assert.equal(site.querySelector('.windows-fallback code').textContent, install.windows);
+    for (const link of site.querySelectorAll('a[href*="/releases/"]')) {
+      assert.equal(link.href.match(/\/releases\/(?:tag|download)\/([^/]+)/)?.[1], 'v0.21.0');
+    }
+
+    preview.remove();
+    assert.doesNotMatch(site.documentElement.outerHTML, /v0\.22\.0/);
+  } else {
+    const expectedLabel = version === 'v0.22.0'
+      ? 'NEW IN v0.22.0 / SIGNAL DRIFT STARTER'
+      : 'FROM v0.22.0 / SIGNAL DRIFT STARTER';
+    assert.equal(preview.querySelector('.eyebrow').textContent, expectedLabel);
+    assert.equal(releaseMeta.makeSignalDriftGuide, `${docsHome}${version}/guides/make-signal-drift`);
+    assert.equal(releaseMeta.signalDriftGuide, `${docsHome}${version}/guides/signal-drift`);
+    assert.deepEqual(links, [
+      releaseMeta.makeSignalDriftGuide,
+      upgradeGuide,
+      releaseMeta.signalDriftGuide,
+    ]);
+    assert.doesNotMatch(html, /guide\/make-signal-drift|In development for v0\.22\.0/);
+    assert.doesNotMatch(preview.textContent, /Stable downloads and installers|Upcoming work/);
   }
 });
 
@@ -348,7 +405,7 @@ test('release evidence pins the tag commit and verified published assets', async
   }
   const names = new Set(evidence.assets.map(asset => asset.name));
   const archives = platforms.map(p => archive(p).split('/').at(-1));
-  if (['v0.19.0', 'v0.20.0', 'v0.21.0'].includes(version)) archives.push(`kardyn-${version}-wasm32.tar.gz`);
+  if (['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0'].includes(version)) archives.push(`kardyn-${version}-wasm32.tar.gz`);
   for (const name of archives) {
     assert.ok(names.has(name) && names.has(name + '.sha256'), name);
     if (name.includes('-wasm32.')) {
@@ -358,7 +415,7 @@ test('release evidence pins the tag commit and verified published assets', async
     }
   }
   assert.ok(names.has('kardyn-release.pub'));
-  if (['v0.20.0', 'v0.21.0'].includes(version)) assert.equal(evidence.assets.length, 15);
+  if (['v0.20.0', 'v0.21.0', 'v0.22.0'].includes(version)) assert.equal(evidence.assets.length, 15);
 });
 
 test('the Sparkshift card opens a playable export under the website base path', async () => {

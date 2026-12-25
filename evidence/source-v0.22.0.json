@@ -1,0 +1,29 @@
+{
+  "tag": "v0.22.0",
+  "commit": "d515e23b868fac90f16de6d9878c3367f89dc04a",
+  "published_at": "2026-12-25T20:49:08Z",
+  "assets": {
+    "kardyn-release.pub": "e6c41b21256c2a482a98598f2bc5a029b003754b28ed61e6e72350e2249d2b21",
+    "kardyn-v0.22.0-aarch64-apple-darwin.sig": "9a8a566b54b2bc51a5b1830cbcdd973210a04845c2672b6c31ab43461594d6a7",
+    "kardyn-v0.22.0-aarch64-apple-darwin.tar.gz": "31615ea6152125146b66f2d28ca4487017e647e4cdff1520810b36c1a0a43dc6",
+    "kardyn-v0.22.0-aarch64-apple-darwin.tar.gz.sha256": "a2724ad6bf790f2d6c563ed218290c5a1fff226f7033f1b8730b5757d130ccd3",
+    "kardyn-v0.22.0-wasm32.tar.gz": "723db1bbf5d6817b80da9f9eb714efe4c32758793c073190b92b542c2291b6f8",
+    "kardyn-v0.22.0-wasm32.tar.gz.sha256": "ba0043747a10875a897d374e2e4d087511970a52e7f67f4c3a2dfdaa637ba8f4",
+    "kardyn-v0.22.0-x86_64-apple-darwin.sig": "d786df90280bf8123160e482e4491e2875e449b3c484bb38a0fd97ca69992960",
+    "kardyn-v0.22.0-x86_64-apple-darwin.tar.gz": "3838df1cac9d0bb737fff8704dfb5467a003d825912c319add9701a91f22298f",
+    "kardyn-v0.22.0-x86_64-apple-darwin.tar.gz.sha256": "cbbd385b286505ea42968c0484d0a323023caf568a350122b20b7b42a8cc1b49",
+    "kardyn-v0.22.0-x86_64-pc-windows-msvc.sig": "8e746c757f1c7a0f75ee6bd3dee69a37629bed1765f83e741ae92e823d6614b8",
+    "kardyn-v0.22.0-x86_64-pc-windows-msvc.zip": "2a63fc1b9be1e6344e6724748033ee417c8a12988b2c6476374f589476224631",
+    "kardyn-v0.22.0-x86_64-pc-windows-msvc.zip.sha256": "008bc4295e1fd0875f41e9be1eb379d952b9f0c854b0a2494cf77370a737ce12",
+    "kardyn-v0.22.0-x86_64-unknown-linux-gnu.sig": "bc55429628d6212798ce3f0d2418ac5f39cee96724578e8c928c5ef6126ac77e",
+    "kardyn-v0.22.0-x86_64-unknown-linux-gnu.tar.gz": "1a274c86c80d00e7774fcfce09ef6a6a484f5735cf51135021e1d9398d1d2532",
+    "kardyn-v0.22.0-x86_64-unknown-linux-gnu.tar.gz.sha256": "0605cb54e60d7baee4a9b5e295b5eef5617c2852f8df8238e7d7ba6c7a21bd79"
+  },
+  "verification": {
+    "release_api_sha256": "f48240323a18ef7e644da85905629bd4fa4549db3626220ee5c46c999a066116",
+    "asset_digests": true,
+    "archive_checksums": true,
+    "hardware": "partial",
+    "browser_physics": "JavaScript approximation with bounds and bounded substeps"
+  }
+}
