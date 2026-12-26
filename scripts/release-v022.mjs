@@ -117,22 +117,22 @@ function promotePage(text) {
     'Kardyn v0.21.0 added a native macOS gamepad backend, streamed browser WAV playback and a four-player scripted arena.');
   text = replaceOnce(text, 'In development for v0.22.0', 'NEW IN ${version} / SIGNAL DRIFT STARTER');
   text = replaceOnce(text,
-    'Upcoming work for v0.22.0 adds a Signal Drift starter template and a 15-minute customize-to-web workflow.',
-    'Kardyn ${version} adds a Signal Drift starter template and a 15-minute customize-to-web workflow.');
+    'Upcoming work for v0.22.0 adds the Signal Drift starter template so you can scaffold, verify, and export a playable three-scene game in a few seconds.',
+    'Kardyn ${version} adds the Signal Drift starter template so you can scaffold, verify, and export a playable three-scene game in a few seconds.');
   return replaceOnce(text,
-    '<p>Stable downloads and installers stay on ${version}.</p><a class="text-link" href="${makeSignalDriftGuide}">Read the Make Signal Drift guide ${icon()}</a>',
-    '<a class="text-link" href="${makeSignalDriftGuide}">Make Signal Drift guide ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${signalDriftGuide}">Signal Drift guide</a>');
+    '<p>Stable downloads and installers stay on ${version}.</p><a class="text-link" href="${makeSignalDriftGuide}">Read Signal Drift in a few seconds ${icon()}</a>',
+    '<a class="text-link" href="${makeSignalDriftGuide}">Signal Drift in a few seconds ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${signalDriftGuide}">Signal Drift guide</a>');
 }
 
 function promoteReadme(text) {
   text = replaceOnce(text,
     'stable Kardyn v0.21.0, with the native macOS IOKit HID controller backend, browser PCM WAV audio streaming, four-player Relay Arena scripted multiplayer, Signal Drift and the Relay Garden developer workflow.',
-    'stable Kardyn v0.22.0, with the Signal Drift starter template, 15-minute customize-to-web workflow, four-player Relay Arena scripted multiplayer, browser PCM WAV audio streaming, native macOS IOKit HID controller backend and the Relay Garden developer workflow.');
+    'stable Kardyn v0.22.0, with the Signal Drift starter template (scaffold, verify, and web export in a few seconds), four-player Relay Arena scripted multiplayer, browser PCM WAV audio streaming, native macOS IOKit HID controller backend and the Relay Garden developer workflow.');
   const guides = `${docsHome}${tag}/guides`;
   text = replaceOnce(text,
     'The [v0.21.0 upgrade guide](https://kardynlabs.github.io/docs/v0.21.0/guides/upgrade) covers the native macOS IOKit HID controller backend ([input profiles](https://kardynlabs.github.io/docs/v0.21.0/guides/input-profiles)), [browser PCM WAV audio streaming](https://kardynlabs.github.io/docs/v0.21.0/guides/audio-streaming), [four-player Relay Arena](https://kardynlabs.github.io/docs/v0.21.0/guides/relay-arena), [Signal Drift](https://kardynlabs.github.io/kardyn-engine/signal-drift/) and [hosted script sessions](https://kardynlabs.github.io/docs/v0.21.0/guides/network-scripting).\n\n' +
-    'Beside the featured Signal Drift demo card, the **Make this game** CTA and the **In development for v0.22.0** preview section link to the [Make Signal Drift guide](https://kardynlabs.github.io/docs/guide/make-signal-drift), covering `kardyn init my-game --template signal-drift` and the 15-minute customize-to-web workflow while downloads, checksums, installers and release badges stay pinned to v0.21.0.',
-    `The [v0.22.0 upgrade guide](${guides}/upgrade) covers the [Make Signal Drift guide](${guides}/make-signal-drift) (\`kardyn init my-game --template signal-drift\` and the 15-minute customize-to-web workflow), [Signal Drift](${guides}/signal-drift) ([live demo](https://kardynlabs.github.io/kardyn-engine/signal-drift/)), [four-player Relay Arena](${guides}/relay-arena), [browser PCM WAV audio streaming](${guides}/audio-streaming), [input profiles](${guides}/input-profiles) and [hosted script sessions](${guides}/network-scripting).`);
+    'Beside the featured Signal Drift demo card, the **Starter template** CTA and the **In development for v0.22.0** preview section link to [Signal Drift in a few seconds](https://kardynlabs.github.io/docs/guide/make-signal-drift), covering `kardyn init my-game --template signal-drift` and the scaffold, verify, and web-export workflow while downloads, checksums, installers and release badges stay pinned to v0.21.0.',
+    `The [v0.22.0 upgrade guide](${guides}/upgrade) covers [Signal Drift in a few seconds](${guides}/make-signal-drift) (\`kardyn init my-game --template signal-drift\` and the scaffold, verify, and web-export workflow), [Signal Drift](${guides}/signal-drift) ([live demo](https://kardynlabs.github.io/kardyn-engine/signal-drift/)), [four-player Relay Arena](${guides}/relay-arena), [browser PCM WAV audio streaming](${guides}/audio-streaming), [input profiles](${guides}/input-profiles) and [hosted script sessions](${guides}/network-scripting).`);
   text = replaceOnce(text,
     'v0.21.0 tagged installer scripts and explicitly select v0.21.0',
     'v0.22.0 tagged installer scripts and explicitly select v0.22.0');

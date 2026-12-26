@@ -230,6 +230,8 @@ test('offline v0.22.0 dry run, cutover and repeat in a website copy pass the pro
   assert.deepEqual(provenance.assets, Object.fromEntries(release.assets.map(a => [a.name, a.digest.slice(7)])));
   const readme = await read('README.md');
   assert.match(readme, /stable Kardyn v0\.22\.0/);
+  assert.match(readme, /Signal Drift in a few seconds/);
+  assert.match(readme, /scaffold, verify, and web-export workflow/);
   assert.match(readme, /https:\/\/kardynlabs\.github\.io\/docs\/v0\.22\.0\/guides\/upgrade/);
   assert.match(readme, /https:\/\/kardynlabs\.github\.io\/docs\/v0\.22\.0\/guides\/make-signal-drift/);
   assert.match(readme, /https:\/\/kardynlabs\.github\.io\/docs\/v0\.22\.0\/guides\/signal-drift/);
@@ -242,6 +244,9 @@ test('offline v0.22.0 dry run, cutover and repeat in a website copy pass the pro
   const builtHtml = await read('dist/index.html');
   for (const markup of [html, builtHtml]) {
     assert.match(markup, /NEW IN v0\.22\.0 \/ SIGNAL DRIFT STARTER/);
+    assert.match(markup, /Signal Drift<br>in a few seconds\./);
+    assert.match(markup, /Signal Drift in a few seconds/);
+    assert.match(markup, /Starter template/);
     assert.match(markup, /FROM v0\.21\.0 \/ RELAY ARENA/);
     assert.match(markup, /FROM v0\.20\.0 \/ SIGNAL DRIFT/);
     assert.match(markup, /FROM v0\.20\.0 \/ 2D ARCADE/);

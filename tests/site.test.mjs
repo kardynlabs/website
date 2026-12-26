@@ -329,14 +329,16 @@ test('featured Signal Drift card and v0.22.0 highlight stay separate in preview 
   assert.equal(actionLinks.length, 2);
   assert.equal(actionLinks[0].textContent.trim(), 'Play Signal Drift');
   assert.equal(actionLinks[0].href, releaseMeta.signalDriftDemo);
-  assert.equal(actionLinks[1].textContent.trim(), 'Make this game');
+  assert.equal(actionLinks[1].textContent.trim(), 'Starter template');
   assert.equal(actionLinks[1].href, releaseMeta.makeSignalDriftGuide);
 
   const preview = site.getElementById('v022-preview');
   assert.ok(preview);
   assert.equal(preview.getAttribute('aria-labelledby'), preview.querySelector('h2').id);
+  assert.equal(preview.querySelector('h2').innerHTML, 'Signal Drift<br>in a few seconds.');
   assert.match(preview.textContent, /kardyn init my-game --template signal-drift/);
-  assert.match(preview.textContent, /15-minute customize-to-web workflow/);
+  assert.match(preview.textContent, /scaffold, verify, and export a playable three-scene game in a few seconds/);
+  assert.match(preview.textContent, /Validate assets, verify deterministic replays, and export a playable web build in a few seconds/);
   const links = [...preview.querySelectorAll('a')].map(link => link.href);
 
   if (version === 'v0.21.0') {
@@ -367,6 +369,7 @@ test('featured Signal Drift card and v0.22.0 highlight stay separate in preview 
       upgradeGuide,
       releaseMeta.signalDriftGuide,
     ]);
+    assert.equal(preview.querySelector('.preview-footer a').textContent.trim(), 'Signal Drift in a few seconds');
     assert.doesNotMatch(html, /guide\/make-signal-drift|In development for v0\.22\.0/);
     assert.doesNotMatch(preview.textContent, /Stable downloads and installers|Upcoming work/);
   }
