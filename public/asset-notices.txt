@@ -42,3 +42,8 @@ Copyright (c) 2026 Youhana Sheriff and contributors
 Source: https://github.com/kardynlabs/kardyn-engine/tree/v0.20.0/examples/signal-drift
 Kardyn Community License v1.0: see kardyn-license.txt.
 Captured from the signed v0.20.0 native Linux binary at 1280x720 and converted to WebP.
+
+Third-person 3D timed-challenge media in images/v023-timed-challenge-poster.webp, video/v023-gold-medal.mp4, and video/v023-normal-clear.mp4
+Copyright (c) 2026 Youhana Sheriff and contributors
+Kardyn Community License v1.0: see kardyn-license.txt.
+Captured from native 60 Hz third-person 3D gameplay runs demonstrating a 1-second (60-tick) gold-medal threshold customization (44-tick ability combo clear and 110-tick normal melee clear).

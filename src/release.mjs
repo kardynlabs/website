@@ -1,11 +1,12 @@
 // Published assets and tag commit verified by the release cutover.
-export const version = 'v0.22.0';
-export const commit = 'd515e23b868fac90f16de6d9878c3367f89dc04a';
+export const version = 'v0.23.0';
+export const commit = '35bd2b417dc781853db749cd6366dcb0b8f08a89';
 export const repository = 'https://github.com/kardynlabs/kardyn-engine';
 export const source = `${repository}/tree/${commit}`;
 export const docsHome = 'https://kardynlabs.github.io/docs/';
 export const makeSignalDriftGuide = `${docsHome}${version}/guides/make-signal-drift`;
 export const signalDriftGuide = `${docsHome}${version}/guides/signal-drift`;
+export const thirdPerson3dGuide = `${docsHome}${version}/guides/third-person-3d-starter`;
 export const relayArenaGuide = `${docsHome}${version}/guides/relay-arena`;
 export const inputProfilesGuide = `${docsHome}${version}/guides/input-profiles`;
 export const audioStreamingGuide = `${docsHome}${version}/guides/audio-streaming`;
@@ -19,10 +20,10 @@ export const release = `${repository}/releases/tag/${version}`;
 export const demoRoot = 'https://kardynlabs.github.io/kardyn-engine/';
 export const signalDriftDemo = `${demoRoot}signal-drift/`;
 export const platforms = [
-  { id: 'linux', name: 'Linux', architecture: 'x86_64', triple: 'x86_64-unknown-linux-gnu', extension: 'tar.gz', size: '50.7 MB' },
-  { id: 'mac-arm', name: 'macOS', architecture: 'Apple silicon', triple: 'aarch64-apple-darwin', extension: 'tar.gz', size: '45.0 MB' },
-  { id: 'mac-intel', name: 'macOS', architecture: 'Intel', triple: 'x86_64-apple-darwin', extension: 'tar.gz', size: '46.4 MB' },
-  { id: 'windows', name: 'Windows', architecture: 'x86_64', triple: 'x86_64-pc-windows-msvc', extension: 'zip', size: '45.8 MB' },
+  { id: 'linux', name: 'Linux', architecture: 'x86_64', triple: 'x86_64-unknown-linux-gnu', extension: 'tar.gz', size: '50.9 MB' },
+  { id: 'mac-arm', name: 'macOS', architecture: 'Apple silicon', triple: 'aarch64-apple-darwin', extension: 'tar.gz', size: '45.2 MB' },
+  { id: 'mac-intel', name: 'macOS', architecture: 'Intel', triple: 'x86_64-apple-darwin', extension: 'tar.gz', size: '46.5 MB' },
+  { id: 'windows', name: 'Windows', architecture: 'x86_64', triple: 'x86_64-pc-windows-msvc', extension: 'zip', size: '45.9 MB' },
 ];
 export function archive(platform) { return `${repository}/releases/download/${version}/kardyn-${version}-${platform.triple}.${platform.extension}`; }
 export const install = {

@@ -67,8 +67,8 @@ test('navigation and starter guides link to the published documentation', () => 
 test('production assets resolve from an arbitrary hosting subpath without a CDN', async () => {
   const built = parseHTML(await readFile('dist/index.html','utf8')).document;
   const base = new URL('https://example.com/projects/kardyn/');
-  for (const el of built.querySelectorAll('[src],link[href]')) {
-    const href = el.getAttribute('src') || el.getAttribute('href');
+  for (const el of built.querySelectorAll('[src],[poster],link[href]')) {
+    const href = el.getAttribute('src') || el.getAttribute('poster') || el.getAttribute('href');
     assert.ok(href.startsWith('./'), href);
     const url = new URL(href, base);
     assert.ok(url.pathname.startsWith('/projects/kardyn/'));
@@ -108,6 +108,10 @@ test('responsive scene images are valid webp files', async () => {
       assert.equal(m.height,width*9/16);
     }
   }
+  const poster = await sharp('public/images/v023-timed-challenge-poster.webp').metadata();
+  assert.equal(poster.width, 1280);
+  assert.equal(poster.height, 720);
+  assert.equal(poster.format, 'webp');
 });
 
 test('platform selection updates install command and clipboard success announces result', async t => {
@@ -158,7 +162,7 @@ test('Soundcheck highlight preserves the hero and demos and pins native feature 
 });
 
 test('stable release copy, metadata and installers agree on the published version', () => {
-  assert.ok(['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0'].includes(version));
+  assert.ok(['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0', 'v0.23.0'].includes(version));
   assert.ok(document.querySelector('.release-link').textContent.includes(`${version} / STABLE`));
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
     assert.ok(document.querySelector(selector).content.includes(`stable ${version}`));
@@ -375,6 +379,75 @@ test('featured Signal Drift card and v0.22.0 highlight stay separate in preview 
   }
 });
 
+test('v0.23.0 third-person 3D starter preview stays separate in development and promotes cleanly on cutover', async () => {
+  const site = parseHTML(await readFile('dist/index.html', 'utf8')).document;
+  const preview = site.getElementById('v023-preview');
+  assert.ok(preview);
+  assert.equal(preview.getAttribute('aria-labelledby'), preview.querySelector('h2').id);
+  assert.equal(preview.querySelector('h2').innerHTML, 'Build a 3D game.<br>Let your agent playtest it.');
+  assert.match(preview.textContent, /kardyn init my-game --template third-person-3d/);
+  assert.match(preview.textContent, /Beacon 03.*rigged glTF character.*Jolt 3D physics/);
+  assert.match(preview.textContent, /assets\/courier\.glb.*5 replays.*\.mcp\.json.*AGENTS\.md/);
+  assert.match(preview.textContent, /Entity-filtered inspect and step trim 79-entity snapshots/);
+  assert.match(preview.textContent, /1-second medal threshold \(44-tick ability combo vs 110-tick melee clear\).*60 Hz/);
+  assert.doesNotMatch(preview.textContent, /negative/i);
+
+  assert.match(preview.textContent, /79 entities inspected down to 3\. 91\.4% smaller snapshot\. 44-tick gold medal\./);
+  assert.match(preview.textContent, /CUSTOMIZATION DEMONSTRATION \/ 1-SECOND TIMED CHALLENGE/);
+  assert.match(preview.textContent, /stock third-person 3D starter does not bundle the medal rule/i);
+  assert.match(preview.textContent, /both stock combat replays clear the mission cleanly/i);
+  assert.match(preview.textContent, /1-second \(60-tick\) gold-medal threshold.*44-tick ability combo.*110-tick melee clear/i);
+
+  const videos = [...preview.querySelectorAll('video')];
+  assert.equal(videos.length, 2);
+  for (const video of videos) {
+    assert.ok(video.hasAttribute('controls'));
+    assert.equal(video.getAttribute('preload'), 'none');
+    assert.ok(video.hasAttribute('playsinline'));
+  }
+  assert.equal(videos[0].getAttribute('poster'), './images/v023-timed-challenge-poster.webp');
+  assert.equal(videos[0].querySelector('source')?.getAttribute('src'), './video/v023-gold-medal.mp4');
+  assert.equal(videos[1].querySelector('source')?.getAttribute('src'), './video/v023-normal-clear.mp4');
+  for (const mediaPath of [
+    'dist/images/v023-timed-challenge-poster.webp',
+    'dist/video/v023-gold-medal.mp4',
+    'dist/video/v023-normal-clear.mp4',
+  ]) {
+    assert.ok((await stat(mediaPath)).size > 0, mediaPath);
+  }
+
+  const links = [...preview.querySelectorAll('a')].map(link => link.href);
+
+  if (version === 'v0.22.0') {
+    assert.equal(releaseMeta.thirdPerson3dPreview, 'https://kardynlabs.github.io/docs/guide/third-person-3d-starter');
+    assert.equal(preview.querySelector('.eyebrow').textContent, 'In development for v0.23.0');
+    assert.match(preview.querySelector('.preview-footer').textContent, /Stable downloads and installers stay on v0\.22\.0\./);
+    assert.equal(preview.querySelector('.preview-footer a').textContent.trim(), 'Read the v0.23.0 3D starter preview');
+    assert.deepEqual(links, [releaseMeta.thirdPerson3dPreview]);
+
+    assert.ok(site.querySelector('.release-link').textContent.includes('v0.22.0 / STABLE'));
+    assert.ok(site.querySelector('.header-download').textContent.includes('Get v0.22.0'));
+    assert.equal(site.getElementById('install-command').textContent, install.unix);
+    assert.equal(site.querySelector('.windows-fallback code').textContent, install.windows);
+    for (const link of site.querySelectorAll('a[href*="/releases/"]')) {
+      assert.equal(link.href.match(/\/releases\/(?:tag|download)\/([^/]+)/)?.[1], 'v0.22.0');
+    }
+
+    preview.remove();
+    assert.doesNotMatch(site.documentElement.outerHTML, /v0\.23\.0|guide\/third-person-3d-starter/);
+  } else {
+    const expectedLabel = version === 'v0.23.0'
+      ? 'NEW IN v0.23.0 / THIRD-PERSON 3D STARTER'
+      : 'FROM v0.23.0 / THIRD-PERSON 3D STARTER';
+    assert.equal(preview.querySelector('.eyebrow').textContent, expectedLabel);
+    assert.equal(releaseMeta.thirdPerson3dPreview, undefined);
+    assert.equal(releaseMeta.thirdPerson3dGuide, `${docsHome}${version}/guides/third-person-3d-starter`);
+    assert.deepEqual(links, [releaseMeta.thirdPerson3dGuide, upgradeGuide]);
+    assert.doesNotMatch(html, /guide\/third-person-3d-starter|In development for v0\.23\.0/);
+    assert.doesNotMatch(preview.textContent, /Stable downloads and installers|Upcoming work/);
+  }
+});
+
 test('all release links and installer commands stay on the stable tag', () => {
   for (const link of document.querySelectorAll('a[href*="/releases/"]')) {
     assert.equal(link.href.match(/\/releases\/(?:tag|download)\/([^/]+)/)?.[1], version);
@@ -408,7 +481,7 @@ test('release evidence pins the tag commit and verified published assets', async
   }
   const names = new Set(evidence.assets.map(asset => asset.name));
   const archives = platforms.map(p => archive(p).split('/').at(-1));
-  if (['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0'].includes(version)) archives.push(`kardyn-${version}-wasm32.tar.gz`);
+  if (['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0', 'v0.23.0'].includes(version)) archives.push(`kardyn-${version}-wasm32.tar.gz`);
   for (const name of archives) {
     assert.ok(names.has(name) && names.has(name + '.sha256'), name);
     if (name.includes('-wasm32.')) {
@@ -418,7 +491,7 @@ test('release evidence pins the tag commit and verified published assets', async
     }
   }
   assert.ok(names.has('kardyn-release.pub'));
-  if (['v0.20.0', 'v0.21.0', 'v0.22.0'].includes(version)) assert.equal(evidence.assets.length, 15);
+  if (['v0.20.0', 'v0.21.0', 'v0.22.0', 'v0.23.0'].includes(version)) assert.equal(evidence.assets.length, 15);
 });
 
 test('the Sparkshift card opens a playable export under the website base path', async () => {

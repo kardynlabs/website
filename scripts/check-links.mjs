@@ -15,8 +15,8 @@ if (process.argv.includes('--local')) {
   for (const file of files.filter(file => file.endsWith('.html'))) {
     const path = resolve(root, file);
     const page = parseHTML(await readFile(path, 'utf8')).document;
-    for (const element of page.querySelectorAll('a[href], [src], link[href]')) {
-      const href = element.getAttribute('src') ?? element.getAttribute('href');
+    for (const element of page.querySelectorAll('a[href], [src], [poster], link[href]')) {
+      const href = element.getAttribute('src') ?? element.getAttribute('poster') ?? element.getAttribute('href');
       if (docs && href.startsWith(docsHome)) {
         const url = new URL(href);
         const route = decodeURIComponent(url.pathname.slice(new URL(docsHome).pathname.length));
