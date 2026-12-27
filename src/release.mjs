@@ -4,6 +4,7 @@ export const commit = '35bd2b417dc781853db749cd6366dcb0b8f08a89';
 export const repository = 'https://github.com/kardynlabs/kardyn-engine';
 export const source = `${repository}/tree/${commit}`;
 export const docsHome = 'https://kardynlabs.github.io/docs/';
+export const roadmapGuide = `${docsHome}guide/road-to-1-0`;
 export const makeSignalDriftGuide = `${docsHome}${version}/guides/make-signal-drift`;
 export const signalDriftGuide = `${docsHome}${version}/guides/signal-drift`;
 export const thirdPerson3dGuide = `${docsHome}${version}/guides/third-person-3d-starter`;

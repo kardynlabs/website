@@ -64,6 +64,19 @@ test('navigation and starter guides link to the published documentation', () => 
   assert.ok(document.querySelector(`.guide-list a[href="${home}${version}/guides/quickstart"]`));
 });
 
+test('the production landing page labels the 1.0 roadmap as development', async () => {
+  const site = parseHTML(await readFile('dist/index.html', 'utf8')).document;
+  const roadmap = site.querySelector('main #road-to-1-0');
+  assert.ok(roadmap);
+  assert.equal(roadmap.getAttribute('aria-labelledby'), roadmap.querySelector('h2').id);
+  assert.equal(roadmap.querySelector('.eyebrow').textContent, 'In development for v0.24.0');
+  assert.equal(roadmap.querySelector('a').href, 'https://kardynlabs.github.io/docs/guide/road-to-1-0');
+  assert.match(roadmap.textContent, /Stable downloads and installers stay on v0\.23\.0\./);
+  assert.equal(version, 'v0.23.0');
+  assert.equal(site.getElementById('install-command').textContent, install.unix);
+  assert.equal(site.querySelector('.windows-fallback code').textContent, install.windows);
+});
+
 test('production assets resolve from an arbitrary hosting subpath without a CDN', async () => {
   const built = parseHTML(await readFile('dist/index.html','utf8')).document;
   const base = new URL('https://example.com/projects/kardyn/');
