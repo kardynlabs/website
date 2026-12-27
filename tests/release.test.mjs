@@ -220,6 +220,16 @@ test('the performance release links to its own measurements', async t => {
   success(node(dir, '--test', 'tests/site.test.mjs'));
 });
 
+test('desktop exports link to the packaging guide', async t => {
+  const { dir, read } = await fixture(t);
+  success((await releaseInputs(dir)).run());
+  success((await releaseInputs(dir, 'v0.27.0', futureCommit)).run());
+  const site = parseHTML(await read('dist/index.html')).document;
+  assert.match(site.querySelector('.release-link').textContent, /web package checks/);
+  assert.ok(site.querySelector(`#road-to-1-0 a[href="${docsHome}v0.27.0/guides/upgrade"]`));
+  success(node(dir, '--test', 'tests/site.test.mjs'));
+});
+
 test('every public asset is required and its downloaded bytes must match the published digest', async t => {
   const { dir, snapshot } = await fixture(t);
   const { run, save, release, downloads } = await releaseInputs(dir);

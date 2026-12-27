@@ -5,15 +5,23 @@ const logo = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M
 const image = (name, alt, extra = '') => `<img src="./images/${name}-1280.webp" srcset="./images/${name}-640.webp 640w, ./images/${name}-1280.webp 1280w" sizes="(max-width: 700px) 100vw, ${name === 'fps-3d' ? '1200px' : name === 'signal-drift' ? '800px' : '600px'}" width="1280" height="720" alt="${alt}" ${extra}>`;
 const compatibilityPreview = version === 'v0.22.0' || version === 'v0.23.0';
 const showPlaytest = compatibilityPreview;
+const platformRelease = version === 'v0.27.0';
 const performanceRelease = version === 'v0.26.0';
 const stability = version === 'v0.25.0';
-const releaseDetail = performanceRelease ? 'Faster simulation and GPU instancing.' : stability ? 'Native save recovery and scene asset cleanup.' : compatibilityPreview ? 'Third-person 3D starter and compact MCP playtesting.' : 'Project upgrade previews and desktop or web validation.';
-const releaseFeatures = performanceRelease ? 'GPU instancing, leaner scripts and large-scene benchmarks' : stability ? 'interrupted save recovery, scene asset cleanup and headless memory tests' : compatibilityPreview ? 'the third-person 3D starter template, compact MCP playtesting, and native desktop export' : 'project upgrade previews and target validation for desktop and web';
+const releaseDetail = platformRelease ? 'Standalone desktop and web package checks.' : performanceRelease ? 'Faster simulation and GPU instancing.' : stability ? 'Native save recovery and scene asset cleanup.' : compatibilityPreview ? 'Third-person 3D starter and compact MCP playtesting.' : 'Project upgrade previews and desktop or web validation.';
+const releaseFeatures = platformRelease ? 'relocated desktop game tests and web package checks' : performanceRelease ? 'GPU instancing, leaner scripts and large-scene benchmarks' : stability ? 'interrupted save recovery, scene asset cleanup and headless memory tests' : compatibilityPreview ? 'the third-person 3D starter template, compact MCP playtesting, and native desktop export' : 'project upgrade previews and target validation for desktop and web';
 const playtestLabel = version === 'v0.23.0' ? 'NEW IN v0.23.0' : 'FROM v0.23.0';
 const compatibilityLabel = version === 'v0.24.0' ? 'NEW IN v0.24.0' : 'FROM v0.24.0';
 
 function roadmap() {
   const roadmapLink = `<a class="text-link" href="${roadmapGuide}">Read the developer roadmap ${icon()}</a>`;
+  if (platformRelease) return `<div class="preview-heading"><div><p class="eyebrow">NEW IN v0.27.0 / PACKAGING</p><h2 id="roadmap-title">Will it run outside your project folder?</h2></div>
+<p>Check a standalone game on its target desktop. Run the same test with Signal Drift in 2D and Beacon 03 in 3D.</p></div>
+<div class="preview-grid">
+<article><h3>Move the build.</h3><p>The packaging check moves each export, hides the original source folder and launches the game twice. It verifies that neither the source nor the installed files changed.</p></article>
+<article><h3>Verify the web export.</h3><p>Check the size and checksum of every file in the web manifest. Then run the game in your target browsers to test graphics, controls, saves and sound.</p></article>
+</div>
+<div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Test a game package ${icon()}</a>${roadmapLink}</div>`;
   if (performanceRelease) return `<div class="preview-heading"><div><p class="eyebrow">NEW IN v0.26.0 / PERFORMANCE</p><h2 id="roadmap-title">Put 4,096 entities in a scene.</h2></div>
 <p>Run the same replay on two builds. Compare simulation time, GPU work and the final game state on your own hardware.</p></div>
 <div class="preview-grid">
