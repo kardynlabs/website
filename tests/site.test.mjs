@@ -74,6 +74,10 @@ test('the production landing page labels compatibility according to the stable r
     assert.equal(roadmap.querySelector('.eyebrow').textContent, 'In development for v0.24.0');
     assert.match(roadmap.textContent, /Stable downloads and installers stay on v0\.23\.0\./);
     assert.equal(roadmap.querySelector(`a[href="${upgradeGuide}"]`), null);
+  } else if (version === 'v0.26.0') {
+    assert.equal(roadmap.querySelector('.eyebrow').textContent, 'NEW IN v0.26.0 / PERFORMANCE');
+    assert.match(roadmap.textContent, /4,096 entities/);
+    assert.ok(roadmap.querySelector(`a[href="${upgradeGuide}"]`));
   } else if (version === 'v0.25.0') {
     assert.equal(roadmap.querySelector('.eyebrow').textContent, 'NEW IN v0.25.0 / STABILITY');
     assert.match(roadmap.textContent, /Back up the whole save directory/);

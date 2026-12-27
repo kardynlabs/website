@@ -210,6 +210,16 @@ test('the stability release links native recovery to its versioned guide', async
   success(node(dir, '--test', 'tests/site.test.mjs'));
 });
 
+test('the performance release links to its own measurements', async t => {
+  const { dir, read } = await fixture(t);
+  success((await releaseInputs(dir)).run());
+  success((await releaseInputs(dir, 'v0.26.0', futureCommit)).run());
+  const site = parseHTML(await read('dist/index.html')).document;
+  assert.match(site.querySelector('.release-link').textContent, /GPU instancing/);
+  assert.ok(site.querySelector(`#road-to-1-0 a[href="${docsHome}v0.26.0/guides/upgrade"]`));
+  success(node(dir, '--test', 'tests/site.test.mjs'));
+});
+
 test('every public asset is required and its downloaded bytes must match the published digest', async t => {
   const { dir, snapshot } = await fixture(t);
   const { run, save, release, downloads } = await releaseInputs(dir);
