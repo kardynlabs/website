@@ -19,7 +19,7 @@ function roadmap() {
   if (diagnosticRelease) return `<div class="preview-heading"><div><p class="eyebrow">NEW IN v0.28.0 / DIAGNOSTICS</p><h2 id="roadmap-title">Find the problem before export.</h2></div>
 <p>Run <code>kardyn doctor</code> in your game folder. Check the same project for the browser with <code>--target web</code>.</p></div>
 <div class="preview-grid">
-<article><h3>Trace a broken import.</h3><p>Follow the file path to the missing dependency. For unsupported browser features, check the reported symbol and suggested fix.</p></article>
+<article><h3>Find the first change.</h3><p>Run <code>kardyn inspect</code> with <code>--ticks 420 --every 60</code>. Compare checkpoints across builds to see when the replay starts to differ.</p></article>
 <article><h3>Review an upgrade.</h3><p>Check project metadata with <code>kardyn upgrade --check</code>. Compare the declarations from <code>kardyn sdk</code> with your own before replacing them.</p></article>
 </div>
 <div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Debug a project ${icon()}</a>${roadmapLink}</div>`;
