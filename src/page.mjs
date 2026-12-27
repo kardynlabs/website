@@ -19,7 +19,7 @@ function roadmap() {
 <p>Check a standalone game on its target desktop. Run the same test with Signal Drift in 2D and Beacon 03 in 3D.</p></div>
 <div class="preview-grid">
 <article><h3>Move the build.</h3><p>The packaging check moves each export, hides the original source folder and launches the game twice. It verifies that neither the source nor the installed files changed.</p></article>
-<article><h3>Verify the web export.</h3><p>Check the size and checksum of every file in the web manifest. Then run the game in your target browsers to test graphics, controls, saves and sound.</p></article>
+<article><h3>Verify the web export.</h3><p>Check Signal Drift and Animated 3D for missing files, changed checksums and incorrect scene modes. Then run the game in your target browsers to test graphics, controls, saves and sound.</p></article>
 </div>
 <div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Test a game package ${icon()}</a>${roadmapLink}</div>`;
   if (performanceRelease) return `<div class="preview-heading"><div><p class="eyebrow">NEW IN v0.26.0 / PERFORMANCE</p><h2 id="roadmap-title">Put 4,096 entities in a scene.</h2></div>
