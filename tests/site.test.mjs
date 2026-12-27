@@ -64,15 +64,27 @@ test('navigation and starter guides link to the published documentation', () => 
   assert.ok(document.querySelector(`.guide-list a[href="${home}${version}/guides/quickstart"]`));
 });
 
-test('the production landing page labels the 1.0 roadmap as development', async () => {
+test('the production landing page labels compatibility according to the stable release', async () => {
   const site = parseHTML(await readFile('dist/index.html', 'utf8')).document;
   const roadmap = site.querySelector('main #road-to-1-0');
   assert.ok(roadmap);
   assert.equal(roadmap.getAttribute('aria-labelledby'), roadmap.querySelector('h2').id);
-  assert.equal(roadmap.querySelector('.eyebrow').textContent, 'In development for v0.24.0');
-  assert.equal(roadmap.querySelector('a').href, 'https://kardynlabs.github.io/docs/guide/road-to-1-0');
-  assert.match(roadmap.textContent, /Stable downloads and installers stay on v0\.23\.0\./);
-  assert.equal(version, 'v0.23.0');
+  assert.ok(roadmap.querySelector('a[href="https://kardynlabs.github.io/docs/guide/road-to-1-0"]'));
+  if (version === 'v0.23.0') {
+    assert.equal(roadmap.querySelector('.eyebrow').textContent, 'In development for v0.24.0');
+    assert.match(roadmap.textContent, /Stable downloads and installers stay on v0\.23\.0\./);
+    assert.equal(roadmap.querySelector(`a[href="${upgradeGuide}"]`), null);
+  } else {
+    const label = version === 'v0.24.0' ? 'NEW IN' : 'FROM';
+    assert.equal(roadmap.querySelector('.eyebrow').textContent, `${label} v0.24.0 / COMPATIBILITY`);
+    assert.ok(roadmap.querySelector(`a[href="${upgradeGuide}"]`));
+    assert.match(roadmap.textContent, /optional metadata upgrade/);
+    assert.match(roadmap.textContent, /kardyn upgrade my-game --json/);
+    assert.match(roadmap.textContent, /kardyn\.project\.bak/);
+    assert.match(roadmap.textContent, /kardyn validate my-game --target desktop/);
+    assert.match(roadmap.textContent, /--target web/);
+    assert.doesNotMatch(roadmap.textContent, /In development for v0\.24\.0/);
+  }
   assert.equal(site.getElementById('install-command').textContent, install.unix);
   assert.equal(site.querySelector('.windows-fallback code').textContent, install.windows);
 });
@@ -175,7 +187,7 @@ test('Soundcheck highlight preserves the hero and demos and pins native feature 
 });
 
 test('stable release copy, metadata and installers agree on the published version', () => {
-  assert.ok(['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0', 'v0.23.0'].includes(version));
+  assert.match(version, /^v\d+\.\d+\.\d+$/);
   assert.ok(document.querySelector('.release-link').textContent.includes(`${version} / STABLE`));
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
     assert.ok(document.querySelector(selector).content.includes(`stable ${version}`));
@@ -486,7 +498,13 @@ test('release evidence pins the tag commit and verified published assets', async
     assert.equal(provenance.verification.tag_commit_api_sha256.length, 64);
   } else {
     assert.equal(provenance.verification.archive_checksums, true);
-    assert.equal(provenance.verification.hardware, 'partial');
+    if (provenance.verification.tag_ref_api_sha256) {
+      assert.match(provenance.verification.tag_ref_api_sha256, /^[a-f0-9]{64}$/);
+      assert.ok(Array.isArray(provenance.verification.tag_object_api_sha256));
+      for (const hash of provenance.verification.tag_object_api_sha256) assert.match(hash, /^[a-f0-9]{64}$/);
+    } else {
+      assert.equal(provenance.verification.hardware, 'partial');
+    }
   }
   for (const asset of evidence.assets) {
     assert.match(asset.digest, /^sha256:[a-f0-9]{64}$/);
@@ -494,7 +512,7 @@ test('release evidence pins the tag commit and verified published assets', async
   }
   const names = new Set(evidence.assets.map(asset => asset.name));
   const archives = platforms.map(p => archive(p).split('/').at(-1));
-  if (['v0.19.0', 'v0.20.0', 'v0.21.0', 'v0.22.0', 'v0.23.0'].includes(version)) archives.push(`kardyn-${version}-wasm32.tar.gz`);
+  if (version !== 'v0.18.0') archives.push(`kardyn-${version}-wasm32.tar.gz`);
   for (const name of archives) {
     assert.ok(names.has(name) && names.has(name + '.sha256'), name);
     if (name.includes('-wasm32.')) {
@@ -504,7 +522,7 @@ test('release evidence pins the tag commit and verified published assets', async
     }
   }
   assert.ok(names.has('kardyn-release.pub'));
-  if (['v0.20.0', 'v0.21.0', 'v0.22.0', 'v0.23.0'].includes(version)) assert.equal(evidence.assets.length, 15);
+  if (!['v0.18.0', 'v0.19.0'].includes(version)) assert.equal(evidence.assets.length, 15);
 });
 
 test('the Sparkshift card opens a playable export under the website base path', async () => {

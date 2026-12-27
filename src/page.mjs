@@ -3,13 +3,34 @@ const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAl
 const icon = (type = 'external') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${type === 'play' ? '<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>' : type === 'download' ? '<path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/>' : '<path d="M5 19 19 5M5 5h14v14"/>'}</svg>`;
 const logo = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 4h7v10L23 4h9L18 17l14 11H21L12 20v8H5z" fill="currentColor"/></svg><span>kardyn<span class="brand-dot">.</span></span>`;
 const image = (name, alt, extra = '') => `<img src="./images/${name}-1280.webp" srcset="./images/${name}-640.webp 640w, ./images/${name}-1280.webp 1280w" sizes="(max-width: 700px) 100vw, ${name === 'fps-3d' ? '1200px' : name === 'signal-drift' ? '800px' : '600px'}" width="1280" height="720" alt="${alt}" ${extra}>`;
+const compatibilityPreview = version === 'v0.22.0' || version === 'v0.23.0';
+const showPlaytest = compatibilityPreview;
+const releaseDetail = compatibilityPreview ? 'Third-person 3D starter and compact MCP playtesting.' : 'Project upgrade previews and desktop or web validation.';
+const releaseFeatures = compatibilityPreview ? 'the third-person 3D starter template, compact MCP playtesting, and native desktop export' : 'project upgrade previews and target validation for desktop and web';
+const playtestLabel = version === 'v0.23.0' ? 'NEW IN v0.23.0' : 'FROM v0.23.0';
+const compatibilityLabel = version === 'v0.24.0' ? 'NEW IN v0.24.0' : 'FROM v0.24.0';
+
+function roadmap() {
+  const roadmapLink = `<a class="text-link" href="${roadmapGuide}">Read the developer roadmap ${icon()}</a>`;
+  if (compatibilityPreview) return `<div class="preview-heading"><div><p class="eyebrow">In development for v0.24.0</p><h2 id="roadmap-title">The path to Kardyn 1.0.</h2></div>
+<p>Preview a project upgrade before applying it, then check your project for desktop or web export. Native 2D and 3D are the core 1.0 candidates. Browser exports cover a subset and multiplayer is experimental. Mobile and editors are deferred.</p></div>
+<div class="preview-footer"><p>Stable downloads and installers stay on ${version}.</p>${roadmapLink}</div>`;
+  return `<div class="preview-heading"><div><p class="eyebrow">${compatibilityLabel} / COMPATIBILITY</p><h2 id="roadmap-title">The path to Kardyn 1.0.</h2></div>
+<p>Open existing v0.23.0 projects and preview an optional metadata upgrade. Desktop single-player 2D and 3D are the 1.0 candidates. Browser exports cover a documented subset, multiplayer is experimental, and mobile and editors are deferred.</p></div>
+<div class="preview-grid">
+<article><h3>Preview the upgrade.</h3><p>Run <code>kardyn upgrade my-game --json</code> to see the proposed change. Use <code>--apply</code> to update <code>kardyn.project</code>, keep its UUID, and write the original to <code>kardyn.project.bak</code>. Back up player data separately.</p></article>
+<article><h3>Check the export target.</h3><p>Run <code>kardyn validate my-game --target desktop</code> for a desktop project. Use <code>--target web</code> for browser preflight, then run the export in a browser to check gameplay, rendering, and physics.</p></article>
+</div>
+<div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Project upgrade and validation guide ${icon()}</a>${roadmapLink}</div>`;
+}
+
 export function render() { return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111716">
 <meta name="description" content="Kardyn is a Rust and TypeScript engine for 2D and 3D games. Play real browser demos, download stable ${version}, and build with a deterministic, headless-first workflow.">
-<meta property="og:title" content="Kardyn | Small engine. Real play."><meta property="og:description" content="Build 2D and 3D games with Rust, TypeScript, and a headless-first workflow. Play the demos. Get stable ${version} with the third-person 3D starter template, compact MCP playtesting, and native desktop export."><meta property="og:type" content="website">
+<meta property="og:title" content="Kardyn | Small engine. Real play."><meta property="og:description" content="Build 2D and 3D games with Rust, TypeScript, and a headless-first workflow. Play the demos. Get stable ${version} with ${releaseFeatures}."><meta property="og:type" content="website">
 <title>Kardyn | Small engine. Real play.</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/style.css">
 </head>
@@ -22,19 +43,17 @@ export function render() { return `<!doctype html>
 </header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-intro"><div><a class="release-link" href="${release}"><span class="status-dot"></span> ${version} / STABLE <span class="release-detail">Third-person 3D starter and compact MCP playtesting.</span> ${icon()}</a><h1 id="hero-title">Small engine.<br><span>Real play.</span></h1></div>
-<div class="hero-copy"><p class="eyebrow">2D + 3D. RUST + TYPESCRIPT.</p><p class="lede">Build a 3D game. Let your agent playtest it.<br>Replay a fight, inspect the winning move and ship a native game.</p><div class="actions"><a class="button primary" href="#v023-preview">${icon('play')} Watch the playtest</a><a class="text-link" href="#download">Get stable ${version} ${icon('download')}</a></div><p class="micro">Source-available. Free to build and sell games.<a href="#license">License terms</a></p></div></div>
+<div class="hero-intro"><div><a class="release-link" href="${release}"><span class="status-dot"></span> ${version} / STABLE <span class="release-detail">${releaseDetail}</span> ${icon()}</a><h1 id="hero-title">Small engine.<br><span>Real play.</span></h1></div>
+<div class="hero-copy"><p class="eyebrow">2D + 3D. RUST + TYPESCRIPT.</p><p class="lede">${showPlaytest ? 'Build a 3D game. Let your agent playtest it.<br>Replay a fight, inspect the winning move and ship a native game.' : 'Keep building your game with a previewable upgrade.<br>Check your project for desktop or web export.'}</p><div class="actions">${showPlaytest ? `<a class="button primary" href="#v023-preview">${icon('play')} Watch the playtest</a><a class="text-link" href="#download">Get stable ${version} ${icon('download')}</a>` : `<a class="button primary" href="#road-to-1-0">Upgrade and validate ${icon()}</a><a class="text-link" href="#download">Get stable ${version} ${icon('download')}</a><a class="text-link" href="#v023-preview">${icon('play')} Watch the playtest</a>`}</div><p class="micro">Source-available. Free to build and sell games.<a href="#license">License terms</a></p></div></div>
 <figure class="hero-scene"><div class="scene-toolbar"><span><i></i> RENDERED IN KARDYN</span><span>EAST DOCK 07 <b>/</b> NATIVE CAPTURE</span></div>${image('fps-3d', demos.find(d => d.id === 'fps-3d').alt, 'fetchpriority="high"')}<figcaption><div><span class="eyebrow">BUILT WITH THE ENGINE</span><strong>Less setup. More world.</strong></div><a class="scene-play" href="${demoRoot}fps-3d/" aria-label="Play East Dock 07 in your browser">${icon('play')}<span>Play East Dock 07</span></a></figcaption></figure>
 <div class="engine-strip"><span>ONE ENGINE. MANY WAYS TO BUILD.</span><p>Rust core <b>+</b> TypeScript gameplay <b>+</b> TOML scenes <b>+</b> CLI & MCP</p></div>
 </section>
 <section id="road-to-1-0" class="guide-preview wrap" aria-labelledby="roadmap-title">
-<div class="preview-heading"><div><p class="eyebrow">In development for v0.24.0</p><h2 id="roadmap-title">The path to Kardyn 1.0.</h2></div>
-<p>Preview a project upgrade before applying it, then check your project for desktop or web export. Native 2D and 3D are the core 1.0 candidates. Browser exports cover a subset and multiplayer is experimental. Mobile and editors are deferred.</p></div>
-<div class="preview-footer"><p>Stable downloads and installers stay on ${version}.</p><a class="text-link" href="${roadmapGuide}">Read the developer roadmap ${icon()}</a></div>
+${roadmap()}
 </section>
 <section id="v023-preview" class="guide-preview wrap" aria-labelledby="v023-title">
-<div class="preview-heading"><div><p class="eyebrow">NEW IN ${version} / THIRD-PERSON 3D STARTER</p><h2 id="v023-title">Build a 3D game.<br>Let your agent playtest it.</h2></div>
-<p>Kardyn ${version} ships <code>kardyn init my-game --template third-person-3d</code>, built on Beacon 03 with a rigged glTF character, Jolt 3D physics, combat, abilities, and replay fixtures, paired with compact entity-filtered MCP inspection and standalone desktop export.</p></div>
+<div class="preview-heading"><div><p class="eyebrow">${playtestLabel} / THIRD-PERSON 3D STARTER</p><h2 id="v023-title">Build a 3D game.<br>Let your agent playtest it.</h2></div>
+<p>${version === 'v0.23.0' ? 'Kardyn v0.23.0 ships' : 'Kardyn v0.23.0 added'} <code>kardyn init my-game --template third-person-3d</code>, built on Beacon 03 with a rigged glTF character, Jolt 3D physics, combat, abilities, and replay fixtures, paired with compact entity-filtered MCP inspection and standalone desktop export.</p></div>
 <div class="proof-showcase">
 <div class="proof-header"><div><p class="eyebrow">CUSTOMIZATION DEMONSTRATION / 1-SECOND TIMED CHALLENGE</p><p class="proof-metrics">79 entities inspected down to 3. 91.4% smaller snapshot. 44-tick gold medal.</p></div>
 <p class="proof-note">The stock third-person 3D starter does not bundle the medal rule; both stock combat replays clear the mission cleanly. This customization demonstration adds a 1-second (60-tick) gold-medal threshold that splits the 44-tick ability combo from the 110-tick melee clear.</p></div>

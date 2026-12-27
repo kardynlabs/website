@@ -34,6 +34,22 @@ The generated `index.html` is intentionally committed so the content is inspecta
 
 The [Relay Garden workflow](https://kardynlabs.github.io/docs/v0.23.0/guides/top-down-2d) covers project setup, [asset validation](https://kardynlabs.github.io/docs/v0.23.0/guides/project-validation), headless replays, desktop package verification and staged exports.
 
+### Cutover for v0.24.0 and later
+
+After the engine release is public, save the official API response for `GET /repos/kardynlabs/kardyn-engine/releases/tags/<tag>` and the tag ref response for `GET /repos/kardynlabs/kardyn-engine/git/ref/tags/<tag>`. Resolve the tag to its commit independently and use that full SHA for `TAG_COMMIT`. For an annotated tag, also save `GET /repos/kardynlabs/kardyn-engine/git/tags/<object-sha>` and add `--tag-object-json FILE` for each annotated object in the order the ref resolves. Use freshly retrieved responses from the official repository.
+
+Download all 15 public assets into one directory. Verify the archive contents and native signatures against the trusted release key before applying the cutover. The script works offline. It checks the supplied commit against the tag responses, then checks stable release metadata, all asset URLs, sizes and SHA-256 digests, and the checksum files for the four native archives and wasm32 archive. Signature files and the public key are checked against their published digests. Signature authentication and archive inspection are separate release checks.
+
+```sh
+node scripts/release.mjs --tag v0.24.0 --release-json /abs/path/to/release.json \
+  --tag-ref-json /abs/path/to/tag-ref.json --commit "$TAG_COMMIT" \
+  --assets-dir /abs/path/to/downloads --check
+```
+
+Once the inputs pass, run the same command without `--check` to save the evidence, pin downloads, installers and source links, and regenerate the HTML and `dist/`. The script builds and checks local links in a staging directory before replacing the files. Review the landing-page copy for the target release. For v0.24.0, the page promotes the compatibility preview, links to the versioned upgrade guide and keeps the v0.23.0 3D showcase.
+
+Run `npm test` and `npm run check:links -- --local --docs` against the coordinated docs build. That check covers the versioned upgrade guide, the other linked docs routes and the matching `sdk/<tag>/kardyn.d.ts`. Deploy the docs first, verify the published links with `npm run check:links`, then publish the website. Use the same command with the next stable tag as long as the release uses the same 15-asset layout.
+
 ### v0.23.0 cutover
 
 Once Kardyn v0.23.0 is published on GitHub, use the published GitHub release API response, the independently verified 40-hex tag commit and a directory containing every downloaded release asset. Verify archive contents and signatures against the trusted release key separately before applying the cutover. The website script enforces the exact 15-asset v0.23.0 layout (4 native archives with `.sha256` and `.sig`, plus `kardyn-v0.23.0-wasm32.tar.gz` and `.sha256` with no `.sig` for wasm32, plus `kardyn-release.pub`) and checks release metadata, local file sizes, SHA-256 digests and archive checksum files offline. It does not authenticate signatures or resolve the tag.
