@@ -240,6 +240,16 @@ test('diagnostics link to the project checks', async t => {
   success(node(dir, '--test', 'tests/site.test.mjs'));
 });
 
+test('validation links to the replay and soak guide', async t => {
+  const { dir, read } = await fixture(t);
+  success((await releaseInputs(dir)).run());
+  success((await releaseInputs(dir, 'v0.29.0', futureCommit)).run());
+  const site = parseHTML(await read('dist/index.html')).document;
+  assert.match(site.querySelector('.release-link').textContent, /extended simulation checks/);
+  assert.ok(site.querySelector(`#road-to-1-0 a[href="${docsHome}v0.29.0/guides/upgrade"]`));
+  success(node(dir, '--test', 'tests/site.test.mjs'));
+});
+
 test('every public asset is required and its downloaded bytes must match the published digest', async t => {
   const { dir, snapshot } = await fixture(t);
   const { run, save, release, downloads } = await releaseInputs(dir);

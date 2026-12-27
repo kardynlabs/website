@@ -74,6 +74,10 @@ test('the production landing page labels compatibility according to the stable r
     assert.equal(roadmap.querySelector('.eyebrow').textContent, 'In development for v0.24.0');
     assert.match(roadmap.textContent, /Stable downloads and installers stay on v0\.23\.0\./);
     assert.equal(roadmap.querySelector(`a[href="${upgradeGuide}"]`), null);
+  } else if (version === 'v0.29.0') {
+    assert.equal(roadmap.querySelector('.eyebrow').textContent, 'NEW IN v0.29.0 / VALIDATION');
+    assert.match(roadmap.textContent, /5,184,000 ticks/);
+    assert.ok(roadmap.querySelector(`a[href="${upgradeGuide}"]`));
   } else if (version === 'v0.28.0') {
     assert.equal(roadmap.querySelector('.eyebrow').textContent, 'NEW IN v0.28.0 / DIAGNOSTICS');
     assert.match(roadmap.textContent, /kardyn doctor/);
