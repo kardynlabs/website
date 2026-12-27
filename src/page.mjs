@@ -5,16 +5,24 @@ const logo = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M
 const image = (name, alt, extra = '') => `<img src="./images/${name}-1280.webp" srcset="./images/${name}-640.webp 640w, ./images/${name}-1280.webp 1280w" sizes="(max-width: 700px) 100vw, ${name === 'fps-3d' ? '1200px' : name === 'signal-drift' ? '800px' : '600px'}" width="1280" height="720" alt="${alt}" ${extra}>`;
 const compatibilityPreview = version === 'v0.22.0' || version === 'v0.23.0';
 const showPlaytest = compatibilityPreview;
+const diagnosticRelease = version === 'v0.28.0';
 const platformRelease = version === 'v0.27.0';
 const performanceRelease = version === 'v0.26.0';
 const stability = version === 'v0.25.0';
-const releaseDetail = platformRelease ? 'Standalone desktop and web package checks.' : performanceRelease ? 'Faster simulation and GPU instancing.' : stability ? 'Native save recovery and scene asset cleanup.' : compatibilityPreview ? 'Third-person 3D starter and compact MCP playtesting.' : 'Project upgrade previews and desktop or web validation.';
-const releaseFeatures = platformRelease ? 'relocated desktop game tests and web package checks' : performanceRelease ? 'GPU instancing, leaner scripts and large-scene benchmarks' : stability ? 'interrupted save recovery, scene asset cleanup and headless memory tests' : compatibilityPreview ? 'the third-person 3D starter template, compact MCP playtesting, and native desktop export' : 'project upgrade previews and target validation for desktop and web';
+const releaseDetail = diagnosticRelease ? 'Project diagnostics and SDK checks.' : platformRelease ? 'Standalone desktop and web package checks.' : performanceRelease ? 'Faster simulation and GPU instancing.' : stability ? 'Native save recovery and scene asset cleanup.' : compatibilityPreview ? 'Third-person 3D starter and compact MCP playtesting.' : 'Project upgrade previews and desktop or web validation.';
+const releaseFeatures = diagnosticRelease ? 'project diagnostics and SDK checks' : platformRelease ? 'relocated desktop game tests and web package checks' : performanceRelease ? 'GPU instancing, leaner scripts and large-scene benchmarks' : stability ? 'interrupted save recovery, scene asset cleanup and headless memory tests' : compatibilityPreview ? 'the third-person 3D starter template, compact MCP playtesting, and native desktop export' : 'project upgrade previews and target validation for desktop and web';
 const playtestLabel = version === 'v0.23.0' ? 'NEW IN v0.23.0' : 'FROM v0.23.0';
 const compatibilityLabel = version === 'v0.24.0' ? 'NEW IN v0.24.0' : 'FROM v0.24.0';
 
 function roadmap() {
   const roadmapLink = `<a class="text-link" href="${roadmapGuide}">Read the developer roadmap ${icon()}</a>`;
+  if (diagnosticRelease) return `<div class="preview-heading"><div><p class="eyebrow">NEW IN v0.28.0 / DIAGNOSTICS</p><h2 id="roadmap-title">Find the problem before export.</h2></div>
+<p>Run <code>kardyn doctor</code> in your game folder. Check the same project for the browser with <code>--target web</code>.</p></div>
+<div class="preview-grid">
+<article><h3>Trace a broken import.</h3><p>Follow the file path to the missing dependency. For unsupported browser features, check the reported symbol and suggested fix.</p></article>
+<article><h3>Review an upgrade.</h3><p>Check project metadata with <code>kardyn upgrade --check</code>. Compare the declarations from <code>kardyn sdk</code> with your own before replacing them.</p></article>
+</div>
+<div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Debug a project ${icon()}</a>${roadmapLink}</div>`;
   if (platformRelease) return `<div class="preview-heading"><div><p class="eyebrow">NEW IN v0.27.0 / PACKAGING</p><h2 id="roadmap-title">Will it run outside your project folder?</h2></div>
 <p>Check a standalone game on its target desktop. Run the same test with Signal Drift in 2D and Beacon 03 in 3D.</p></div>
 <div class="preview-grid">
