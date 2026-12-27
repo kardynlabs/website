@@ -5,13 +5,21 @@ const logo = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M
 const image = (name, alt, extra = '') => `<img src="./images/${name}-1280.webp" srcset="./images/${name}-640.webp 640w, ./images/${name}-1280.webp 1280w" sizes="(max-width: 700px) 100vw, ${name === 'fps-3d' ? '1200px' : name === 'signal-drift' ? '800px' : '600px'}" width="1280" height="720" alt="${alt}" ${extra}>`;
 const compatibilityPreview = version === 'v0.22.0' || version === 'v0.23.0';
 const showPlaytest = compatibilityPreview;
-const releaseDetail = compatibilityPreview ? 'Third-person 3D starter and compact MCP playtesting.' : 'Project upgrade previews and desktop or web validation.';
-const releaseFeatures = compatibilityPreview ? 'the third-person 3D starter template, compact MCP playtesting, and native desktop export' : 'project upgrade previews and target validation for desktop and web';
+const stability = version === 'v0.25.0';
+const releaseDetail = stability ? 'Native save recovery and scene asset cleanup.' : compatibilityPreview ? 'Third-person 3D starter and compact MCP playtesting.' : 'Project upgrade previews and desktop or web validation.';
+const releaseFeatures = stability ? 'interrupted save recovery, scene asset cleanup and headless memory tests' : compatibilityPreview ? 'the third-person 3D starter template, compact MCP playtesting, and native desktop export' : 'project upgrade previews and target validation for desktop and web';
 const playtestLabel = version === 'v0.23.0' ? 'NEW IN v0.23.0' : 'FROM v0.23.0';
 const compatibilityLabel = version === 'v0.24.0' ? 'NEW IN v0.24.0' : 'FROM v0.24.0';
 
 function roadmap() {
   const roadmapLink = `<a class="text-link" href="${roadmapGuide}">Read the developer roadmap ${icon()}</a>`;
+  if (stability) return `<div class="preview-heading"><div><p class="eyebrow">NEW IN v0.25.0 / STABILITY</p><h2 id="roadmap-title">Keep progress across restarts.</h2></div>
+<p>Native games now recover interrupted saves made during scene initialization. Back up the whole save directory before upgrading, including hidden files and preferences.</p></div>
+<div class="preview-grid">
+<article><h3>Recover on launch.</h3><p>If initialization stops before commit, the old saves stay in place. After commit, the next launch finishes pending writes. Conflicting edits stop recovery so you can inspect them.</p></article>
+<article><h3>Track scene changes.</h3><p>The desktop player clears old textures, meshes and queued loads after a successful scene change. Run the headless memory test on repeated 2D and 3D transitions from the source checkout.</p></article>
+</div>
+<div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Read the recovery guide ${icon()}</a>${roadmapLink}</div>`;
   if (compatibilityPreview) return `<div class="preview-heading"><div><p class="eyebrow">In development for v0.24.0</p><h2 id="roadmap-title">The path to Kardyn 1.0.</h2></div>
 <p>Preview a project upgrade before applying it, then check your project for desktop or web export. Native 2D and 3D are the core 1.0 candidates. Browser exports cover a subset and multiplayer is experimental. Mobile and editors are deferred.</p></div>
 <div class="preview-footer"><p>Stable downloads and installers stay on ${version}.</p>${roadmapLink}</div>`;

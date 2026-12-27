@@ -200,6 +200,16 @@ test('offline v0.24.0 cutover and a later release pin the verified inputs and pr
   fails(input.run('--check'), /Cannot downgrade/);
 });
 
+test('the stability release links native recovery to its versioned guide', async t => {
+  const { dir, read } = await fixture(t);
+  success((await releaseInputs(dir)).run());
+  success((await releaseInputs(dir, 'v0.25.0', futureCommit)).run());
+  const site = parseHTML(await read('dist/index.html')).document;
+  assert.match(site.querySelector('.release-link').textContent, /Native save recovery/);
+  assert.ok(site.querySelector(`#road-to-1-0 a[href="${docsHome}v0.25.0/guides/upgrade"]`));
+  success(node(dir, '--test', 'tests/site.test.mjs'));
+});
+
 test('every public asset is required and its downloaded bytes must match the published digest', async t => {
   const { dir, snapshot } = await fixture(t);
   const { run, save, release, downloads } = await releaseInputs(dir);
