@@ -1,0 +1,29 @@
+{
+  "tag": "v0.27.0",
+  "commit": "0a8890c36567e11894fe8aca519e1a51b3f9f344",
+  "published_at": "2026-12-28T12:25:19Z",
+  "assets": {
+    "kardyn-release.pub": "e6c41b21256c2a482a98598f2bc5a029b003754b28ed61e6e72350e2249d2b21",
+    "kardyn-v0.27.0-aarch64-apple-darwin.sig": "868c109e43b213a273c2285475edcd38fdd0e60b3a46148af87e5c61a976feb1",
+    "kardyn-v0.27.0-aarch64-apple-darwin.tar.gz": "72af5bb9617dc51d86ce2f9bb211a1c3c1ac829999380d693f06b5321148aa3f",
+    "kardyn-v0.27.0-aarch64-apple-darwin.tar.gz.sha256": "a07b5b7c794557801687235aae7bd6f2f22e6bc3e604a3c8f1bb7b0c5ee0100e",
+    "kardyn-v0.27.0-wasm32.tar.gz": "f370ac280ff345dc72963e59cd15349143b117b26f0d493c0066afd2dae7879c",
+    "kardyn-v0.27.0-wasm32.tar.gz.sha256": "d5393fb3e3147333bd09563f8c21c10acb757acd5e49abd2f25d459fc54a790c",
+    "kardyn-v0.27.0-x86_64-apple-darwin.sig": "6e5683da4b1777644d29f30b047ecd35e001c48820a0f68196b6dd0a7661600a",
+    "kardyn-v0.27.0-x86_64-apple-darwin.tar.gz": "91aa19df25b89e2bffdc7fb20fd77a63d6541778bc911c16682f5827f723db82",
+    "kardyn-v0.27.0-x86_64-apple-darwin.tar.gz.sha256": "8e605d06b016264a7325dfd8a1ee7d7c919cabe7b16b6e4c25a4687eb3c3bc08",
+    "kardyn-v0.27.0-x86_64-pc-windows-msvc.sig": "396f636151e1c1850a54a90507c9d20bfcc578e654a7e878a4a2e23aedbb53cb",
+    "kardyn-v0.27.0-x86_64-pc-windows-msvc.zip": "28d41cca331fda510d426fef9563e3f435e9653cd080ab388757e5afdcb25cb7",
+    "kardyn-v0.27.0-x86_64-pc-windows-msvc.zip.sha256": "9b36beba52a5740b470a0671bf5f296b6e94e9561e9eabb17078e962aae6e017",
+    "kardyn-v0.27.0-x86_64-unknown-linux-gnu.sig": "197d3e2eb3f67323f8777fe625f1221f036a92e513a1ed040729346e618d8a0f",
+    "kardyn-v0.27.0-x86_64-unknown-linux-gnu.tar.gz": "2313373d44aa5394a03bc09fee5835e731f58cd3dc9595adb5e6b55b135f7eb9",
+    "kardyn-v0.27.0-x86_64-unknown-linux-gnu.tar.gz.sha256": "a65d027fb1f5f5e8d27315152c715f2441d6d4f48fe09b9aadd55561e66d5825"
+  },
+  "verification": {
+    "release_api_sha256": "4dbd61f652bb9a8da575054a9e748cca082bd69841155c9f49815e6653ced4ed",
+    "tag_ref_api_sha256": "32432187e90a8ecaa970458dcdcabe6312f50433d6a7a0025159feede1fc7f05",
+    "tag_object_api_sha256": [],
+    "asset_digests": true,
+    "archive_checksums": true
+  }
+}
