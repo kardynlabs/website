@@ -23,7 +23,7 @@ function roadmap() {
 <article><h3>Replay the same run.</h3><p>Finish Signal Drift and clear two rounds in Beacon 03. Compare checkpoints across ten launches of each game.</p></article>
 <article><h3>Simulate a full day.</h3><p>Run 5,184,000 ticks in each mode. Track memory, collisions and object reuse across 10,368 scene changes.</p></article>
 </div>
-<div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Run the validation checks ${icon()}</a>${roadmapLink}</div>`;
+<div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Run the validation checks ${icon()}</a><a class="text-link" href="${repository}/issues/85">Share your test results ${icon()}</a>${roadmapLink}</div>`;
   if (diagnosticRelease) return `<div class="preview-heading"><div><p class="eyebrow">NEW IN v0.28.0 / DIAGNOSTICS</p><h2 id="roadmap-title">Find the problem before export.</h2></div>
 <p>Run <code>kardyn doctor</code> in your game folder. Check the same project for the browser with <code>--target web</code>.</p></div>
 <div class="preview-grid">

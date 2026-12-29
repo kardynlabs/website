@@ -1,6 +1,6 @@
 // Published assets and tag commit verified by the release cutover.
-export const version = 'v0.28.0';
-export const commit = '5a1408e71f5a77021d97f973657d6d80f7e12314';
+export const version = 'v0.29.0';
+export const commit = 'c4b7cb48a042b28f46559139eb3be21e8908de1d';
 export const repository = 'https://github.com/kardynlabs/kardyn-engine';
 export const source = `${repository}/tree/${commit}`;
 export const docsHome = 'https://kardynlabs.github.io/docs/';

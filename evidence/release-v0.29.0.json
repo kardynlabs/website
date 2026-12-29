@@ -1,0 +1,99 @@
+{
+  "tag_name": "v0.29.0",
+  "html_url": "https://github.com/kardynlabs/kardyn-engine/releases/tag/v0.29.0",
+  "published_at": "2026-12-29T08:13:14Z",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "kardyn-release.pub",
+      "size": 32,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-release.pub",
+      "digest": "sha256:e6c41b21256c2a482a98598f2bc5a029b003754b28ed61e6e72350e2249d2b21"
+    },
+    {
+      "name": "kardyn-v0.29.0-aarch64-apple-darwin.sig",
+      "size": 64,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-aarch64-apple-darwin.sig",
+      "digest": "sha256:0c7ab572392e179fc6544fb836337ed6c9f08eb45c63c3629e0a16f1758fdd98"
+    },
+    {
+      "name": "kardyn-v0.29.0-aarch64-apple-darwin.tar.gz",
+      "size": 45844474,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-aarch64-apple-darwin.tar.gz",
+      "digest": "sha256:0ecce0c99bf0d8a8391dcb0cfae9443edc1c0ec984f0b253bed772e69a2cae92"
+    },
+    {
+      "name": "kardyn-v0.29.0-aarch64-apple-darwin.tar.gz.sha256",
+      "size": 109,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-aarch64-apple-darwin.tar.gz.sha256",
+      "digest": "sha256:7d30013f15e107e98ba20400026258bb107090a3b21e28c219de2e8a5a0a8784"
+    },
+    {
+      "name": "kardyn-v0.29.0-wasm32.tar.gz",
+      "size": 735352,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-wasm32.tar.gz",
+      "digest": "sha256:22070289ec9a82ce33474ea66e55e7fabd3022bee45ccb6dd56bacb29299b88f"
+    },
+    {
+      "name": "kardyn-v0.29.0-wasm32.tar.gz.sha256",
+      "size": 95,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-wasm32.tar.gz.sha256",
+      "digest": "sha256:7752294ce5bcdcebc12dc5ca331e3a180479449539c9621e3ad41a0be112371f"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-apple-darwin.sig",
+      "size": 64,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-apple-darwin.sig",
+      "digest": "sha256:b94e65fbdd0bb262e454c1e57af1eee2efa2346e4682c57455839d78cb885ecc"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-apple-darwin.tar.gz",
+      "size": 47232907,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-apple-darwin.tar.gz",
+      "digest": "sha256:b3ebf57a1ad877bb57bf25327a00ac92a1310ecab6efc16c421022cac08b9a9f"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-apple-darwin.tar.gz.sha256",
+      "size": 108,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-apple-darwin.tar.gz.sha256",
+      "digest": "sha256:b0661e3d2c9da9b651483301f507b98e49844fbd249ace8eabaea98a1fe3b37c"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-pc-windows-msvc.sig",
+      "size": 64,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-pc-windows-msvc.sig",
+      "digest": "sha256:ca14cdfebd2b12e45bb82ce047002eaa21b0dfecc56a32d76738adf0ce705eaa"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-pc-windows-msvc.zip",
+      "size": 46695537,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-pc-windows-msvc.zip",
+      "digest": "sha256:00d204995844647c5d7a08bc8f88ec4d5d3864341b2628dd2b688a1a2b516a75"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-pc-windows-msvc.zip.sha256",
+      "size": 108,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-pc-windows-msvc.zip.sha256",
+      "digest": "sha256:db2b55474a44c1c276aac05a4506feaec03809ea2af798d578fde8a1a83cd2f2"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-unknown-linux-gnu.sig",
+      "size": 64,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-unknown-linux-gnu.sig",
+      "digest": "sha256:4fd4c0cade0fc431ff039503cf7bb6f503b553101ab8d204d99a5c83f0090ca0"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-unknown-linux-gnu.tar.gz",
+      "size": 51608598,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-unknown-linux-gnu.tar.gz",
+      "digest": "sha256:a1bb38b697ef080e54138d56edf5e8898a1072d5395800c344a950059ae41e91"
+    },
+    {
+      "name": "kardyn-v0.29.0-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "size": 113,
+      "browser_download_url": "https://github.com/kardynlabs/kardyn-engine/releases/download/v0.29.0/kardyn-v0.29.0-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "digest": "sha256:12680a2eb87f1615a35e19ed5806ef5cb629cb7b11cc0a6c24c34f5ff80db6ea"
+    }
+  ]
+}
