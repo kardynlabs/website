@@ -1,3 +1,5 @@
+import record from './preview.json' with { type: 'json' };
+import { activePreview } from './preview.mjs';
 import { version, repository, source, docs, docsHome, roadmapGuide, makeSignalDriftGuide, signalDriftGuide, thirdPerson3dGuide, relayArenaGuide, inputProfilesGuide, audioStreamingGuide, browserGuide, upgradeGuide, relayGuide, validationGuide, networkScriptingGuide, signalDriftDemo, release, demoRoot, platforms, archive, install, demos } from './release.mjs';
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const icon = (type = 'external') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${type === 'play' ? '<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>' : type === 'download' ? '<path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/>' : '<path d="M5 19 19 5M5 5h14v14"/>'}</svg>`;
@@ -64,6 +66,18 @@ function roadmap() {
 <div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Project upgrade and validation guide ${icon()}</a>${roadmapLink}</div>`;
 }
 
+export function previewFooter(data, stable) {
+  const preview = activePreview(data, stable);
+  if (!stable.startsWith('v0.')) return '';
+  const message = preview
+    ? `<strong><a href="${repository}/releases/tag/${preview.tag}">Try ${preview.tag}</a></strong><br>Test a copy of your game. Save a new checkpoint and restart. Stable downloads stay on ${stable}.`
+    : '<strong>In development for v1.0.0-beta</strong><br>Can the new build keep your progress? Save a checkpoint, restart and test rollback with the original backup.';
+  return `<div class="preview-footer" id="beta-compatibility">
+<p>${message}</p>
+<a class="text-link" href="${roadmapGuide}#beta-compatibility-checks">Compatibility checklist ${icon()}</a>
+</div>`;
+}
+
 export function render() { return `<!doctype html>
 <html lang="en">
 <head>
@@ -90,6 +104,7 @@ export function render() { return `<!doctype html>
 </section>
 <section id="road-to-1-0" class="guide-preview wrap" aria-labelledby="roadmap-title">
 ${roadmap()}
+${previewFooter(record, version)}
 </section>
 <section id="v023-preview" class="guide-preview wrap" aria-labelledby="v023-title">
 <div class="preview-heading"><div><p class="eyebrow">${playtestLabel} / THIRD-PERSON 3D STARTER</p><h2 id="v023-title">Build a 3D game.<br>Let your agent playtest it.</h2></div>
