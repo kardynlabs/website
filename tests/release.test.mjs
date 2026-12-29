@@ -162,7 +162,9 @@ test('offline v0.24.0 cutover and a later release pin the verified inputs and pr
     const route = url.pathname.slice(new URL(docsHome).pathname.length);
     const path = join(builtDocs, route && !route.endsWith('/') ? `${route}.html` : `${route}index.html`);
     await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, '<main id="VPContent"><h1>Fixture documentation</h1></main>');
+    const checklist = route === 'guide/road-to-1-0'
+      ? '<h2 id="beta-compatibility-checks">Beta compatibility checks</h2>' : '';
+    await writeFile(path, `<main id="VPContent"><h1>Fixture documentation</h1>${checklist}</main>`);
   }
   const sdk = join(builtDocs, 'sdk', tag, 'kardyn.d.ts');
   for (const path of [sdk, join(docs, 'vendor', tag, 'kardyn.d.ts')]) {
@@ -170,6 +172,13 @@ test('offline v0.24.0 cutover and a later release pin the verified inputs and pr
     await writeFile(path, 'export interface FixtureSdk {}\n');
   }
   assert.match(success(node(dir, 'scripts/check-links.mjs', '--local', '--docs')), /v0\.24\.0 SDK/);
+  const roadmap = join(builtDocs, 'guide/road-to-1-0.html');
+  const complete = await readFile(roadmap, 'utf8');
+  await writeFile(roadmap, complete + `<a href="${repository}/releases/tag/v1.0.0-beta">Preview</a>`);
+  fails(node(dir, 'scripts/check-links.mjs', '--local', '--docs'), /Preview mismatch/);
+  await writeFile(roadmap, complete.replace('id="beta-compatibility-checks"', ''));
+  fails(node(dir, 'scripts/check-links.mjs', '--local', '--docs'), /#beta-compatibility-checks/);
+  await writeFile(roadmap, complete);
   await writeFile(sdk, 'mismatched SDK');
   fails(node(dir, 'scripts/check-links.mjs', '--local', '--docs'), /deep-equal/);
   await rm(join(builtDocs, tag, 'guides/upgrade.html'));

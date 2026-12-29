@@ -4,7 +4,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { parseHTML } from 'linkedom';
 import sharp from 'sharp';
-import { render } from '../src/page.mjs';
+import record from '../src/preview.json' with { type: 'json' };
+import { previewFooter, render } from '../src/page.mjs';
 import * as releaseMeta from '../src/release.mjs';
 const { version, platforms, archive, demos, demoRoot, install, browserGuide, upgradeGuide, docsHome, source, commit } = releaseMeta;
 import { enhance } from '../src/enhance.mjs';
@@ -109,6 +110,43 @@ test('the production landing page labels compatibility according to the stable r
   }
   assert.equal(site.getElementById('install-command').textContent, install.unix);
   assert.equal(site.querySelector('.windows-fallback code').textContent, install.windows);
+});
+
+test('preview links stay separate from stable installation', () => {
+  assert.doesNotMatch(version, /-(?:beta|rc)/);
+  const beta = document.querySelector('#beta-compatibility');
+  if (!version.startsWith('v0.')) return assert.equal(beta, null);
+  assert.ok(beta.querySelector(`a[href="${releaseMeta.roadmapGuide}#beta-compatibility-checks"]`));
+  if (record && version === record.stable) {
+    assert.ok(beta.querySelector(`a[href="${releaseMeta.repository}/releases/tag/${record.tag}"]`));
+  } else {
+    assert.match(beta.textContent, /In development for v1\.0\.0-beta/);
+    assert.doesNotMatch(html, /\/releases\/(?:tag|download)\/v1\.0\.0-(?:beta|rc)/);
+  }
+});
+
+test('beta and RC records cannot change stable downloads or survive stable 1.0', () => {
+  const stable = 'v0.29.0';
+  for (const tag of ['v1.0.0-beta', 'v1.0.0-rc']) {
+    const files = ['kardyn-release.pub'];
+    for (const { triple, extension } of [...platforms, { triple: 'wasm32', extension: 'tar.gz' }]) {
+      const base = `kardyn-${tag}-${triple}`;
+      files.push(base + '.' + extension, base + '.' + extension + '.sha256');
+      if (triple !== 'wasm32') files.push(base + '.sig');
+    }
+    const sha256 = Object.fromEntries(files.map(name => [name, 'a'.repeat(64)]));
+    const data = { tag, stable, commit: 'b'.repeat(40), published: '2025-01-01T00:00:00Z', sha256 };
+    const footer = previewFooter(data, stable);
+    assert.ok(footer.includes(releaseMeta.repository + '/releases/tag/' + tag));
+    assert.doesNotMatch(footer, /releases\/download|install\.sh|install\.ps1/);
+    assert.equal(previewFooter(data, 'v1.0.0'), '');
+    assert.doesNotMatch(previewFooter(data, 'v0.28.0'), /releases\/tag/);
+    for (const patch of [{ tag: 'v1.0.0' }, { commit: 'bad' }, { sha256: {} }, { published: 'bad' }]) {
+      assert.throws(() => previewFooter({ ...data, ...patch }, stable), /Invalid preview/);
+    }
+    sha256['kardyn-' + tag + '-wasm32.tar.gz'] = 'bad';
+    assert.throws(() => previewFooter(data, stable), /Invalid preview assets/);
+  }
 });
 
 test('production assets resolve from an arbitrary hosting subpath without a CDN', async () => {
@@ -495,8 +533,12 @@ test('v0.23.0 third-person 3D starter preview stays separate in development and 
   }
 });
 
-test('all release links and installer commands stay on the stable tag', () => {
+test('only the compatibility section can link to the verified preview tag', () => {
+  const preview = version === 'v0.29.0' && record
+    ? document.querySelector(`#beta-compatibility a[href="${releaseMeta.repository}/releases/tag/${record.tag}"]`)
+    : null;
   for (const link of document.querySelectorAll('a[href*="/releases/"]')) {
+    if (link === preview) continue;
     assert.equal(link.href.match(/\/releases\/(?:tag|download)\/([^/]+)/)?.[1], version);
   }
   assert.ok(document.querySelector(`#download a[href$="/${version}/kardyn-${version}-wasm32.tar.gz"]`));

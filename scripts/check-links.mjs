@@ -1,5 +1,7 @@
+import record from '../src/preview.json' with { type: 'json' };
+import { activePreview } from '../src/preview.mjs';
 import { render } from '../src/page.mjs';
-import { docsHome, install, version } from '../src/release.mjs';
+import { docsHome, install, repository, version } from '../src/release.mjs';
 import { parseHTML } from 'linkedom';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -49,6 +51,16 @@ if (process.argv.includes('--local')) {
   }
   if (docs) {
     assert.ok(routes.has(version + '/'), 'Missing link to the stable documentation');
+    const preview = activePreview(record, version);
+    const roadmap = parseHTML(await readFile(resolve(docs, 'guide/road-to-1-0.html'), 'utf8')).document;
+    const landing = parseHTML(await readFile(resolve(root, 'index.html'), 'utf8')).document;
+    for (const tag of ['v1.0.0-beta', 'v1.0.0-rc']) {
+      const selector = `a[href="${repository}/releases/tag/${tag}"]`;
+      for (const page of [landing, roadmap]) {
+        assert.equal(Boolean(page.querySelector(selector)), preview?.tag === tag, `Preview mismatch for ${tag}`);
+      }
+    }
+    if (preview) assert.ok(roadmap.querySelector(`a[href="${repository}/tree/${preview.commit}"]`));
     const sdk = await readFile(resolve(docs, 'sdk', version, 'kardyn.d.ts'));
     assert.deepEqual(sdk, await readFile(resolve('../docs/vendor', version, 'kardyn.d.ts')));
     console.log(`PASS ${routes.size} documentation routes and ${version} SDK.`);
