@@ -1,1 +1,23 @@
-null
+{
+  "commit": "f989f267916913af142d6c45823cec0e0c8f9adf",
+  "published": "2026-12-31T13:26:34Z",
+  "sha256": {
+    "kardyn-release.pub": "e6c41b21256c2a482a98598f2bc5a029b003754b28ed61e6e72350e2249d2b21",
+    "kardyn-v1.0.0-beta-aarch64-apple-darwin.sig": "0a4d2c7c8e11dd8dff63bd4bb6938846340a40e50644f4d050c202995923f60f",
+    "kardyn-v1.0.0-beta-aarch64-apple-darwin.tar.gz": "414eb31f60d3d10bff78b6996a082bc07753e339eed17e73d4379414bc0b05c4",
+    "kardyn-v1.0.0-beta-aarch64-apple-darwin.tar.gz.sha256": "d76df7a6549e58197010bf83281b0b2c18d605b2c4e910830d8f8966cbbcb016",
+    "kardyn-v1.0.0-beta-wasm32.tar.gz": "4bee265edde26811be459ad7f5ade5faecb4650d49d9e427f7e920c49c16d32f",
+    "kardyn-v1.0.0-beta-wasm32.tar.gz.sha256": "c07f7f70ee3b06d555503988007886fdd51f3972861b96e91a48fee44dbce3bd",
+    "kardyn-v1.0.0-beta-x86_64-apple-darwin.sig": "0a336835ef3c59730a4e1f43902f8c5cd44d035afad06a7174fabafd38614018",
+    "kardyn-v1.0.0-beta-x86_64-apple-darwin.tar.gz": "86ae55f7accc009ffff9a1631f081bfcbea1fae3d6683186dc38160c0edbe45e",
+    "kardyn-v1.0.0-beta-x86_64-apple-darwin.tar.gz.sha256": "26973e4c6e661e2b2531c9731085ae2f7e6ed194cf19e5ec3761c2fc2b9b0890",
+    "kardyn-v1.0.0-beta-x86_64-pc-windows-msvc.sig": "71c993af4893e07f22a71bf39b45150a697554b27f9469f28f700a0a01ff132d",
+    "kardyn-v1.0.0-beta-x86_64-pc-windows-msvc.zip": "77eb2f30bab196a195c74c10bdc81c4276fa6456220b6bda072a4659702fad9d",
+    "kardyn-v1.0.0-beta-x86_64-pc-windows-msvc.zip.sha256": "ac37b56a813a3a06f25309dff54471ec9060f57e20d1d61f8f89e3220d16d2ad",
+    "kardyn-v1.0.0-beta-x86_64-unknown-linux-gnu.sig": "67a3d1581a6a58b45115a20852f19bafbbfa899e571b3bbfe4a0b370b132090f",
+    "kardyn-v1.0.0-beta-x86_64-unknown-linux-gnu.tar.gz": "a076a9283dc0fea896769c367d6924a6bb6a88ffac062cf77ff3f9e0f8f3239f",
+    "kardyn-v1.0.0-beta-x86_64-unknown-linux-gnu.tar.gz.sha256": "03e1da5e76882eb3ab718699f629b4740ff0ca0c1fb4feb6237c088e78587947"
+  },
+  "stable": "v0.29.0",
+  "tag": "v1.0.0-beta"
+}
