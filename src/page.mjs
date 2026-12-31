@@ -70,7 +70,7 @@ export function previewFooter(data, stable) {
   const preview = activePreview(data, stable);
   if (!stable.startsWith('v0.')) return '';
   const message = preview
-    ? `<strong><a href="${repository}/releases/tag/${preview.tag}">Try ${preview.tag}</a></strong><br>Test a copy of your game. Save a new checkpoint and restart. Stable downloads stay on ${stable}.`
+    ? `<strong><a href="${repository}/releases/tag/${preview.tag}">Try ${preview.tag}</a></strong><br>Try the new script order check on a replay, then test save recovery on a copy of your game. Stable downloads stay on ${stable}.`
     : '<strong>In development for v1.0.0-beta</strong><br>Spot competing scripts with the new order check. Compare held keys and collision callbacks across desktop and browser runs, then test save recovery and rollback.';
   return `<div class="preview-footer" id="beta-compatibility">
 <p>${message}</p>
