@@ -137,6 +137,12 @@ test('beta and RC records cannot change stable downloads or survive stable 1.0',
     const sha256 = Object.fromEntries(files.map(name => [name, 'a'.repeat(64)]));
     const data = { tag, stable, commit: 'b'.repeat(40), published: '2025-01-01T00:00:00Z', sha256 };
     const footer = previewFooter(data, stable);
+    if (tag === 'v1.0.0-rc') {
+      assert.match(footer, /stable or beta project.*verify your saves/);
+      assert.doesNotMatch(footer, /in development/);
+    } else {
+      assert.match(footer, /release candidate is in development/);
+    }
     assert.ok(footer.includes(releaseMeta.repository + '/releases/tag/' + tag));
     assert.doesNotMatch(footer, /releases\/download|install\.sh|install\.ps1/);
     assert.equal(previewFooter(data, 'v1.0.0'), '');
