@@ -116,7 +116,9 @@ test('preview links stay separate from stable installation', () => {
   assert.doesNotMatch(version, /-(?:beta|rc)/);
   const beta = document.querySelector('#beta-compatibility');
   if (!version.startsWith('v0.')) return assert.equal(beta, null);
-  assert.ok(beta.querySelector(`a[href="${releaseMeta.roadmapGuide}#beta-compatibility-checks"]`));
+  const checklist = record?.tag === 'v1.0.0-rc' && version === record.stable
+    ? 'release-candidate-rehearsal' : 'beta-compatibility-checks';
+  assert.ok(beta.querySelector(`a[href="${releaseMeta.roadmapGuide}#${checklist}"]`));
   if (record && version === record.stable) {
     assert.ok(beta.querySelector(`a[href="${releaseMeta.repository}/releases/tag/${record.tag}"]`));
   } else {
@@ -138,6 +140,7 @@ test('beta and RC records cannot change stable downloads or survive stable 1.0',
     const data = { tag, stable, commit: 'b'.repeat(40), published: '2025-01-01T00:00:00Z', sha256 };
     const footer = previewFooter(data, stable);
     if (tag === 'v1.0.0-rc') {
+      assert.ok(footer.includes(releaseMeta.roadmapGuide + "#release-candidate-rehearsal"));
       assert.match(footer, /stable or beta project.*verify your saves/);
       assert.doesNotMatch(footer, /in development/);
     } else {

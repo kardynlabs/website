@@ -76,7 +76,7 @@ export function previewFooter(data, stable) {
     : '<strong>In development for v1.0.0-beta</strong><br>Spot competing scripts with the new order check. Compare held keys and collision callbacks across desktop and browser runs, then test save recovery and rollback.';
   return `<div class="preview-footer" id="beta-compatibility">
 <p>${message}</p>
-<a class="text-link" href="${roadmapGuide}#beta-compatibility-checks">Compatibility checklist ${icon()}</a>
+<a class="text-link" href="${roadmapGuide}#${preview?.tag === 'v1.0.0-rc' ? 'release-candidate-rehearsal' : 'beta-compatibility-checks'}">Compatibility checklist ${icon()}</a>
 </div>`;
 }
 
