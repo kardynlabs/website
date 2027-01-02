@@ -3,10 +3,16 @@ import { activePreview } from './preview.mjs';
 import { version, repository, source, docs, docsHome, roadmapGuide, makeSignalDriftGuide, signalDriftGuide, thirdPerson3dGuide, relayArenaGuide, inputProfilesGuide, audioStreamingGuide, browserGuide, upgradeGuide, relayGuide, validationGuide, networkScriptingGuide, signalDriftDemo, release, demoRoot, platforms, archive, install, demos } from './release.mjs';
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const icon = (type = 'external') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${type === 'play' ? '<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>' : type === 'download' ? '<path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/>' : '<path d="M5 19 19 5M5 5h14v14"/>'}</svg>`;
-const logo = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 4h7v10L23 4h9L18 17l14 11H21L12 20v8H5z" fill="currentColor"/></svg><span>kardyn<span class="brand-dot">.</span></span>`;
+const logo = '<img src="./brand/kardyn-on-dark.svg" width="474" height="115" alt="Kardyn home logo">';
+const tech = [
+  ['Rust core', 'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5'],
+  ['TypeScript', 'm8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18'],
+  ['CLI & MCP', 'M3 4h18v16H3zM6 9l3 3-3 3m6 0h5'],
+  ['Replay testing', 'M3 10a9 9 0 1 1 1.2 7M3 4v6h6m1 0 5 3-5 3z'],
+  ['Desktop & web', 'M2 4h20v13H2zM8 21h8m-4-4v4'],
+];
 const image = (name, alt, extra = '') => `<img src="./images/${name}-1280.webp" srcset="./images/${name}-640.webp 640w, ./images/${name}-1280.webp 1280w" sizes="(max-width: 700px) 100vw, ${name === 'fps-3d' ? '1200px' : name === 'signal-drift' ? '800px' : '600px'}" width="1280" height="720" alt="${alt}" ${extra}>`;
 const compatibilityPreview = version === 'v0.22.0' || version === 'v0.23.0';
-const showPlaytest = compatibilityPreview;
 const validationRelease = version === 'v0.29.0';
 const diagnosticRelease = version === 'v0.28.0';
 const platformRelease = version === 'v0.27.0';
@@ -85,29 +91,50 @@ export function render() { return `<!doctype html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111716">
-<meta name="description" content="Kardyn is a Rust and TypeScript engine for 2D and 3D games. Play real browser demos, download stable ${version}, and build with a deterministic, headless-first workflow.">
-<meta property="og:title" content="Kardyn | Small engine. Real play."><meta property="og:description" content="Build 2D and 3D games with Rust, TypeScript, and a headless-first workflow. Play the demos. Get stable ${version} with ${releaseFeatures}."><meta property="og:type" content="website">
-<title>Kardyn | Small engine. Real play.</title>
+<meta name="description" content="Kardyn is an agent-first Rust and TypeScript engine for 2D and 3D games. Play real browser demos, download stable ${version}, and build with a deterministic, headless-first workflow.">
+<meta property="og:title" content="Kardyn | The agent-first game engine"><meta property="og:description" content="Build 2D and 3D games with Rust, TypeScript, and a headless-first workflow. Play the demos. Get stable ${version} with ${releaseFeatures}."><meta property="og:type" content="website">
+<meta property="og:image" content="https://kardynlabs.github.io/website/brand/social.png">
+<meta property="og:image:alt" content="Kardyn, the agent-first game engine. An explorer faces a glowing portal.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="./brand/apple-touch-icon.png">
+<title>Kardyn | The agent-first game engine</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="header wrap">
-<a class="brand" href="#" aria-label="Kardyn home">${logo}</a>
-<nav aria-label="Main navigation"><a href="#play">Play</a><a href="#engine">Engine</a><a href="${docsHome}">Docs ${icon()}</a><a href="${repository}" class="source-link">GitHub ${icon()}</a></nav>
-<a class="button small header-download" href="#download">Get ${version} ${icon('download')}</a>
+  <a class="brand" href="#" aria-label="Kardyn home">${logo}</a>
+  <nav aria-label="Main navigation">
+    <a href="#play">Play</a><a href="#engine">Engine</a>
+    <a href="${docsHome}">Docs ${icon()}</a><a href="${repository}" class="source-link">GitHub ${icon()}</a>
+  </nav>
+  <a class="button small header-download" href="#download">${icon('download')} Get ${version}</a>
 </header>
 <main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-intro"><div><a class="release-link" href="${release}"><span class="status-dot"></span> ${version} / STABLE <span class="release-detail">${releaseDetail}</span> ${icon()}</a><h1 id="hero-title">Small engine.<br><span>Real play.</span></h1></div>
-<div class="hero-copy"><p class="eyebrow">2D + 3D. RUST + TYPESCRIPT.</p><p class="lede">${showPlaytest ? 'Build a 3D game. Let your agent playtest it.<br>Replay a fight, inspect the winning move and ship a native game.' : 'Keep building your game with a previewable upgrade.<br>Check your project for desktop or web export.'}</p><div class="actions">${showPlaytest ? `<a class="button primary" href="#v023-preview">${icon('play')} Watch the playtest</a><a class="text-link" href="#download">Get stable ${version} ${icon('download')}</a>` : `<a class="button primary" href="#road-to-1-0">Upgrade and validate ${icon()}</a><a class="text-link" href="#download">Get stable ${version} ${icon('download')}</a><a class="text-link" href="#v023-preview">${icon('play')} Watch the playtest</a>`}</div><p class="micro">Source-available. Free to build and sell games.<a href="#license">License terms</a></p></div></div>
-<figure class="hero-scene"><div class="scene-toolbar"><span><i></i> RENDERED IN KARDYN</span><span>EAST DOCK 07 <b>/</b> NATIVE CAPTURE</span></div>${image('fps-3d', demos.find(d => d.id === 'fps-3d').alt, 'fetchpriority="high"')}<figcaption><div><span class="eyebrow">BUILT WITH THE ENGINE</span><strong>Less setup. More world.</strong></div><a class="scene-play" href="${demoRoot}fps-3d/" aria-label="Play East Dock 07 in your browser">${icon('play')}<span>Play East Dock 07</span></a></figcaption></figure>
-<div class="engine-strip"><span>ONE ENGINE. MANY WAYS TO BUILD.</span><p>Rust core <b>+</b> TypeScript gameplay <b>+</b> TOML scenes <b>+</b> CLI & MCP</p></div>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-art" src="./brand/threshold-1774.webp" srcset="./brand/threshold-960.webp 960w, ./brand/threshold-1774.webp 1774w" sizes="(max-width: 660px) 150vw, 100vw" width="1774" height="887" alt="Illustration of an explorer facing a glowing gateway above floating cliffs" fetchpriority="high">
+  <div class="hero-intro wrap">
+    <h1 id="hero-title">The agent-first<br>game engine<span aria-hidden="true"></span></h1>
+    <p class="lede">Build 2D and 3D games in TypeScript. Your agent can run the game, inspect a scene and replay every input from the command line.</p>
+    <div class="actions">
+      <a class="button primary" href="${docsHome}${version}/guides/quickstart">Get started ${icon()}</a>
+      <a class="button play" href="#play">${icon('play')} Play demos</a>
+    </div>
+  </div>
 </section>
-<section id="road-to-1-0" class="guide-preview wrap" aria-labelledby="roadmap-title">
-${roadmap()}
-${previewFooter(record, version)}
-</section>
+<ul class="engine-strip wrap" aria-label="Engine capabilities">${tech.map(([label,d]) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>${label}</li>`).join('')}</ul>
+<section id="play" class="section wrap" aria-labelledby="play-title">
+<div class="section-heading">
+  <h2 id="play-title">Play in your browser</h2>
+  <div class="game-filter" role="group" aria-label="Filter demos" hidden>
+    <button type="button" data-filter="all" aria-pressed="true">All games</button>
+    <button type="button" data-filter="2D" aria-pressed="false">2D</button>
+    <button type="button" data-filter="3D" aria-pressed="false">3D</button>
+  </div>
+</div>
+<p class="sr-only" role="status" id="demo-count"></p>
+<div class="demo-grid">${demos.map(d => { const playHref = d.href ?? demoRoot + d.id + '/'; return `<article data-dimension="${d.dimension}" class="demo-card${d.featured ? ' demo-card-featured' : ''}"><a class="demo-image" href="${playHref}" aria-label="Play ${d.title}">${image(d.image,d.alt,'loading="lazy"')}<span class="play-disc">${icon('play')}</span></a><div class="demo-body"><p class="eyebrow">${d.kind}</p><h3><a href="${playHref}">${d.title} ${icon()}</a></h3><p>${d.description}</p><p class="controls">${d.controls}</p>${d.featured ? `<div class="demo-actions"><a class="button primary small" href="${playHref}">${icon('play')} Play ${d.title}</a><a class="button small" href="${makeSignalDriftGuide}">Starter template ${icon()}</a></div>` : ''}</div></article>`; }).join('')}</div>
+<p class="section-note">The live engine demos use WebGPU, WebGL or Canvas. Sparkshift is a single-player maze chase. Native physics, scripting, and rendering features do not all carry over. <a href="${docs}/architecture.md#current-scope-and-platform-notes">Read the platform notes ${icon()}</a> <a href="#v023-preview">See a 3D playtest</a></p></section>
 <section id="v023-preview" class="guide-preview wrap" aria-labelledby="v023-title">
 <div class="preview-heading"><div><p class="eyebrow">${playtestLabel} / THIRD-PERSON 3D STARTER</p><h2 id="v023-title">Build a 3D game.<br>Let your agent playtest it.</h2></div>
 <p>${version === 'v0.23.0' ? 'Kardyn v0.23.0 ships' : 'Kardyn v0.23.0 added'} <code>kardyn init my-game --template third-person-3d</code>, built on Beacon 03 with a rigged glTF character, Jolt 3D physics, combat, abilities, and replay fixtures, paired with compact entity-filtered MCP inspection and standalone desktop export.</p></div>
@@ -126,27 +153,30 @@ ${previewFooter(record, version)}
 </div>
 <div class="preview-footer"><a class="text-link" href="${thirdPerson3dGuide}">Third-person 3D starter guide ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a></div>
 </section>
-<section id="play" class="section wrap" aria-labelledby="play-title"><div class="section-heading"><div><p class="eyebrow"><span class="section-number">01 /</span> PRESS PLAY</p><h2 id="play-title">Made in Kardyn.<br>Ready in your browser.</h2></div><p>Skip the install. Jump into a real exported game.<br>Dash for cores in Signal Drift, swipe in Sparkshift, fly in Flappy or aim with mouse and keyboard in East Dock.</p></div>
-<div class="demo-grid">${demos.map(d => { const playHref = d.href ?? demoRoot + d.id + '/'; return `<article class="demo-card${d.featured ? ' demo-card-featured' : ''}"><a class="demo-image" href="${playHref}" aria-label="Play ${d.title}">${image(d.image,d.alt,'loading="lazy"')}<span class="play-disc">${icon('play')}</span></a><div class="demo-body"><p class="eyebrow">${d.kind}</p><h3><a href="${playHref}">${d.title} ${icon()}</a></h3><p>${d.description}</p><p class="controls">${d.controls}</p>${d.featured ? `<div class="demo-actions"><a class="button primary small" href="${playHref}">${icon('play')} Play ${d.title}</a><a class="button small" href="${makeSignalDriftGuide}">Starter template ${icon()}</a></div>` : ''}</div></article>`; }).join('')}</div>
-<p class="section-note">The live engine demos use WebGPU, WebGL or Canvas. Sparkshift above is a single-player maze chase. Native physics, scripting, and rendering features do not all carry over. <a href="${docs}/architecture.md#current-scope-and-platform-notes">Read the platform notes ${icon()}</a></p></section>
-<section class="engine-section" id="engine" aria-labelledby="engine-title"><div class="wrap section"><div class="section-heading"><div><p class="eyebrow"><span class="section-number">02 /</span> THE ENGINE</p><h2 id="engine-title">Built to be driven.<br>Designed to be seen.</h2></div><p>Start with a scene and a script.<br>Simulate without a window. Render when you need one.</p></div>
+<section class="engine-section" id="engine" aria-labelledby="engine-title"><div class="wrap section"><div class="section-heading"><div><h2 id="engine-title">Inside Kardyn</h2></div><p>Start with a scene and a script. Run headlessly by default, then open a window when you want to play.</p></div>
 <div class="feature-layout"><figure class="feature-image">${image('sanctuary','Twilight sanctuary with reflective metal, translucent glass, colonnades, and a skinned guardian.','loading="lazy"')}<figcaption><span>SANCTUARY 3D</span><span>PBR / SHADOWS / SSAO</span></figcaption></figure><div class="feature-copy"><span class="feature-index">[ 01 ]</span><h3>Give your world<br>some atmosphere.</h3><p>A native wgpu renderer with PBR materials, cascaded shadows, image-based lighting, skeletal animation, bloom, and ambient occlusion.</p><a class="text-link" href="${docs}/architecture.md">Explore the renderer ${icon()}</a></div></div>
 <div class="capabilities"><article><span class="feature-index">[ 02 ]</span><h3>Two dimensions.<br>One workflow.</h3><p>Box2D v3 for 2D. Jolt Physics 5.7 for 3D. Rigid bodies, character movement, collisions, and raycasts through a shared scripting API.</p><a href="${docs}/architecture.md">Physics & architecture ${icon()}</a></article><article><span class="feature-index">[ 03 ]</span><h3>Code. Run.<br>See it change.</h3><p>TypeScript gameplay on QuickJS-ng, plain-text TOML scenes, and transactional hot reload in a native window. Keep your workflow in your editor.</p><a href="${docsHome}${version}/api/">TypeScript API ${icon()}</a></article><article><span class="feature-index">[ 04 ]</span><h3>Every tick.<br>Testable.</h3><p>A deterministic fixed-timestep core, input replay, headless assertions, offscreen captures, and seven MCP tools for inspecting and driving scenes.</p><a href="${source}/skills/kardyn-mcp-testing/SKILL.md">Testing & MCP guide ${icon()}</a></article></div>
 <article class="multiplayer-feature" aria-labelledby="multiplayer-title"><div><p class="eyebrow">FROM v0.17.0 / NATIVE MULTIPLAYER</p><h3 id="multiplayer-title">Race a friend.<br>Or race the bot.</h3></div><div><p>Sparkshift Crystal Race brings two-player racing, local bots, dedicated servers and reconnect support to the desktop archives. Build native sessions for two to eight players with authoritative snapshots and a TypeScript network bridge.</p><div class="inline-links"><a href="${docsHome}${version}/guides/multiplayer">Native multiplayer guide ${icon()}</a><a href="${docs}/${version}.md">${version} release notes ${icon()}</a></div><p class="micro">Use matching builds on a trusted private LAN. The live Sparkshift maze demo above remains single-player.</p></div></article>
 <div class="release-feature"><div class="release-feature-copy"><p class="eyebrow">FROM v0.16.0</p><h3>Hear the mix as you play.</h3><p>Pause a game, turn down the music and test each sound effect. Build native settings menus with sliders, remappable controls and localized text.</p><div class="inline-links"><a href="${docsHome}v0.16.0/guides/soundcheck">Soundcheck ${icon()}</a><a href="${docsHome}v0.16.0/guides/audio-mixing">Audio mixing ${icon()}</a><a href="${docsHome}v0.16.0/guides/menu-controls">Menus ${icon()}</a><a href="${docsHome}v0.16.0/guides/input-profiles">Input profiles ${icon()}</a></div><p class="micro">Try the listener profile in the desktop archive to switch languages, enable captions and adjust contrast.</p></div><figure>${image('soundcheck','Soundcheck mixer with master, music and effects sliders and Bass selected.','loading="lazy"')}<figcaption>SOUNDCHECK / NATIVE DESKTOP EXAMPLE</figcaption></figure></div></div></section>
-<section id="browser-player" class="browser-preview wrap" aria-labelledby="browser-player-title">
-<div class="preview-heading"><div><p class="eyebrow">FROM v0.18.0 / BROWSER PLAYER</p><h2 id="browser-player-title">More of your game.<br>In the browser.</h2></div><p>The ${version} browser player can animate a rig, carry items between scenes and join a desktop match. Download the browser assets and a matching native host to try Crystal Race.</p></div>
-<div class="preview-grid"><article><span class="feature-index">[ RENDER ]</span><h3>Meshes in motion.</h3><p>Play skeletal animations with WebGPU, WebGL or Canvas fallbacks. Browser physics uses a separate JavaScript solver. Mesh colliders use bounds and continuous collision detection uses bounded substeps, so contacts and trajectories can differ from native Box2D and Jolt.</p></article><article><span class="feature-index">[ PLAY ]</span><h3>Keep the world going.</h3><p>Carry inventory and player state into the next scene. The browser player stages saves and settings until the new scene finishes loading.</p></article><article><span class="feature-index">[ CONNECT ]</span><h3>A shared race.</h3><p>Sparkshift Crystal Race connects over WebSocket to a native host. Use web/sparkshift.html and the web assets in the wasm32 archive with the matching Crystal Race executable from a native archive. This two-player race is separate from the hosted single-player Sparkshift maze. Keep the opt-in listener on loopback or a trusted private network.</p></article></div>
-<div class="preview-footer"><p>Verified on AMD RDNA 2 (Chrome WebGPU and WebGL) and Apple M3 Pro (Chrome and Safari 26.6.2 WebGPU and WebGL). Firefox Canvas fallback and Safari file-backed WAV decoding passed. Sparkshift crossplay ran from Linux to macOS on separate machines over Tailscale. Audible speaker checks, graphical Firefox with hardware WebGL and mobile verification remain pending. JavaScript physics remains an approximation.</p><a class="text-link" href="${browserGuide}">Browser player guide ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version} ${icon()}</a></div>
-</section>
-<section id="download" class="section wrap download-section" aria-labelledby="download-title"><div class="section-heading"><div><p class="eyebrow"><span class="section-number">03 /</span> START BUILDING</p><h2 id="download-title">Your next game<br>starts here<span class="mint">.</span></h2></div><p>Get stable Kardyn ${version}.<br>Native archives include the CLI, examples, SDK, and offline guides.</p></div>
+<section id="download" class="section wrap download-section" aria-labelledby="download-title"><div class="section-heading"><div><a class="release-link" href="${release}">${version} / STABLE <span class="release-detail">${releaseDetail}</span> ${icon()}</a><h2 id="download-title">Download Kardyn</h2></div><p>Get stable Kardyn ${version}.<br>Native archives include the CLI, examples, SDK, and offline guides.</p></div>
 <div class="download-grid">${platforms.map(p=>`<article class="download-card"><span class="platform-icon" aria-hidden="true">${p.id==='windows'?'⊞':p.id.startsWith('mac')?'⌘':'$'}</span><h3>${p.name}</h3><p>${p.architecture} <span>/ ${p.extension.toUpperCase()}</span></p><a class="button" href="${archive(p)}" aria-label="Download Kardyn ${version} for ${p.name} ${p.architecture}">Download <span>${p.size}</span>${icon('download')}</a><a class="checksum" href="${archive(p)}.sha256">SHA-256 checksum ${icon()}</a></article>`).join('')}</div>
 <div class="install-layout"><div><h3>Prefer the terminal?</h3><p>The installer downloads the CLI only.<br>Use a native archive above for the examples and SDK.</p><a class="text-link" href="${release}">All release files & signatures ${icon()}</a></div><div class="terminal"><div class="terminal-header"><span>INSTALL / ${version}</span><label for="install-platform" hidden>Platform <select id="install-platform"><option value="unix">Linux / macOS</option><option value="windows">Windows PowerShell</option></select></label></div><div class="command-row"><code id="install-command">${escape(install.unix)}</code><button class="copy-button" type="button" data-copy="install-command" hidden>Copy</button></div><details class="windows-fallback"><summary>Windows PowerShell command</summary><code>${escape(install.windows)}</code></details><p class="terminal-label">THEN MAKE SOMETHING</p><pre><code><span>kardyn</span> init my-game --template third-person-3d
 <span>kardyn</span> test --headless my-game/scene.toml --replay my-game/abilities.json
 <span>kardyn</span> run my-game/scene.toml --window</code></pre></div></div>
 <p class="section-note">Native rendering needs Vulkan, Metal, or Direct3D 12. Linux ARM64 has no prebuilt archive in this release. The <a href="${repository}/releases/download/${version}/kardyn-${version}-wasm32.tar.gz">WASM runtime</a> includes the browser player and web assets for Crystal Race. Serve its web directory over HTTP with JavaScript MIME types for .js and .mjs files. The native archive supplies the host executable. <a href="${docs}/fingerprints-and-telemetry.md">Development CLI telemetry & opt-out ${icon()}</a></p><p id="copy-status" class="sr-only" role="status" aria-live="polite"></p></section>
 <section class="guides-section wrap" aria-labelledby="guides-title"><div><p class="eyebrow"><span class="section-number">04 /</span> KEEP GOING</p><h2 id="guides-title">A clear path<br>from here.</h2></div><div class="guide-list"><a href="${docsHome}${version}/guides/quickstart"><span><strong>Your first scene</strong><small>Install, scaffold, and run a game.</small></span>${icon()}</a><a href="${relayGuide}"><span><strong>Build Relay Garden</strong><small>Make a top-down game with movement and scoring.</small></span>${icon()}</a><a href="${docs}/game-systems.md"><span><strong>Build the gameplay</strong><small>Input, audio, preferences, and game systems.</small></span>${icon()}</a><a href="${source}/skills/kardyn-game-dev/SKILL.md"><span><strong>Build with coding agents</strong><small>Scene development, visual checks, and packaging.</small></span>${icon()}</a><a href="${docsHome}${version}/"><span><strong>All developer guides</strong><small>Version-pinned documentation for ${version}.</small></span>${icon()}</a></div></section>
-<section id="workflow-preview" class="guide-preview wrap" aria-labelledby="workflow-title">
+<section id="road-to-1-0" class="guide-preview wrap" aria-labelledby="roadmap-title">
+${roadmap()}
+${previewFooter(record, version)}
+</section>
+<section id="browser-player" class="browser-preview wrap" aria-labelledby="browser-player-title">
+<div class="preview-heading"><div><p class="eyebrow">FROM v0.18.0 / BROWSER PLAYER</p><h2 id="browser-player-title">More of your game.<br>In the browser.</h2></div><p>The ${version} browser player can animate a rig, carry items between scenes and join a desktop match. Download the browser assets and a matching native host to try Crystal Race.</p></div>
+<div class="preview-grid"><article><span class="feature-index">[ RENDER ]</span><h3>Meshes in motion.</h3><p>Play skeletal animations with WebGPU, WebGL or Canvas fallbacks. Browser physics uses a separate JavaScript solver. Mesh colliders use bounds and continuous collision detection uses bounded substeps, so contacts and trajectories can differ from native Box2D and Jolt.</p></article><article><span class="feature-index">[ PLAY ]</span><h3>Keep the world going.</h3><p>Carry inventory and player state into the next scene. The browser player stages saves and settings until the new scene finishes loading.</p></article><article><span class="feature-index">[ CONNECT ]</span><h3>A shared race.</h3><p>Sparkshift Crystal Race connects over WebSocket to a native host. Use web/sparkshift.html and the web assets in the wasm32 archive with the matching Crystal Race executable from a native archive. This two-player race is separate from the hosted single-player Sparkshift maze. Keep the opt-in listener on loopback or a trusted private network.</p></article></div>
+<div class="preview-footer"><p>Verified on AMD RDNA 2 (Chrome WebGPU and WebGL) and Apple M3 Pro (Chrome and Safari 26.6.2 WebGPU and WebGL). Firefox Canvas fallback and Safari file-backed WAV decoding passed. Sparkshift crossplay ran from Linux to macOS on separate machines over Tailscale. Audible speaker checks, graphical Firefox with hardware WebGL and mobile verification remain pending. JavaScript physics remains an approximation.</p><a class="text-link" href="${browserGuide}">Browser player guide ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version} ${icon()}</a></div>
+</section>
+<div class="more-guides wrap">
+<details class="more-guide"><summary>Relay Garden and project validation</summary>
+<section id="workflow-preview" class="guide-preview" aria-labelledby="workflow-title">
 <div class="preview-heading"><div><p class="eyebrow">FROM v0.19.0 / DEVELOPER WORKFLOW</p><h2 id="workflow-title">Relay Garden workflow</h2></div>
 <p>Clone Relay Garden or scaffold a new project. Follow the game from its first scene to a desktop package and a browser build.</p></div>
 <div class="preview-grid">
@@ -156,7 +186,9 @@ ${previewFooter(record, version)}
 </div>
 <div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${relayGuide}">Build Relay Garden</a><a class="text-link" href="${validationGuide}">Validate your project</a></div>
 </section>
-<section id="v020-preview" class="guide-preview wrap" aria-labelledby="v020-title">
+</details>
+<details class="more-guide"><summary>Signal Drift and browser multiplayer</summary>
+<section id="v020-preview" class="guide-preview" aria-labelledby="v020-title">
 <div class="preview-heading"><div><p class="eyebrow">FROM v0.20.0 / SIGNAL DRIFT</p><h2 id="v020-title">From title screen<br>to rematch.</h2></div>
 <p>Signal Drift brings a full arcade round to desktop and web. The ${version} browser player also adds synthesized cues, physics joints and multiplayer for your own game scripts.</p></div>
 <div class="preview-grid">
@@ -166,7 +198,9 @@ ${previewFooter(record, version)}
 </div>
 <div class="preview-footer"><a class="text-link" href="${signalDriftDemo}">Play Signal Drift ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${browserGuide}">Browser player guide</a><a class="text-link" href="${networkScriptingGuide}">Hosted script sessions</a></div>
 </section>
-<section id="v021-preview" class="guide-preview wrap" aria-labelledby="v021-title">
+</details>
+<details class="more-guide"><summary>Controller input, audio and Relay Arena</summary>
+<section id="v021-preview" class="guide-preview" aria-labelledby="v021-title">
 <div class="preview-heading"><div><p class="eyebrow">FROM v0.21.0 / RELAY ARENA</p><h2 id="v021-title">Controllers, streaming<br>and four-player play.</h2></div>
 <p>Kardyn v0.21.0 added a native macOS gamepad backend, streamed browser WAV playback and a four-player scripted arena.</p></div>
 <div class="preview-grid">
@@ -176,7 +210,9 @@ ${previewFooter(record, version)}
 </div>
 <div class="preview-footer"><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${relayArenaGuide}">Relay Arena guide</a><a class="text-link" href="${inputProfilesGuide}">Input profiles guide</a><a class="text-link" href="${audioStreamingGuide}">Audio streaming guide</a></div>
 </section>
-<section id="v022-preview" class="guide-preview wrap" aria-labelledby="v022-title">
+</details>
+<details class="more-guide"><summary>Scaffold the Signal Drift starter</summary>
+<section id="v022-preview" class="guide-preview" aria-labelledby="v022-title">
 <div class="preview-heading"><div><p class="eyebrow">FROM v0.22.0 / SIGNAL DRIFT STARTER</p><h2 id="v022-title">Signal Drift<br>in a few seconds.</h2></div>
 <p>Kardyn v0.22.0 added the Signal Drift starter template so you can scaffold, verify, and export a playable three-scene game in a few seconds.</p></div>
 <div class="preview-grid">
@@ -186,8 +222,10 @@ ${previewFooter(record, version)}
 </div>
 <div class="preview-footer"><a class="text-link" href="${makeSignalDriftGuide}">Signal Drift in a few seconds ${icon()}</a><a class="text-link" href="${upgradeGuide}">Upgrade to ${version}</a><a class="text-link" href="${signalDriftGuide}">Signal Drift guide</a></div>
 </section>
+</details>
+</div>
 <section id="license" class="license-section wrap"><h2>Build freely. Know the terms.</h2><p>Kardyn is source-available under the Kardyn Community License v1.0. You can build and sell games for free; your game code and assets stay yours. Commercial games using a modified engine require submitting the engine changes and signing the CLA before distribution or monetization. Standalone engine redistribution and rebranding are restricted.</p><div class="inline-links"><a href="${source}/LICENSE">Read the license ${icon()}</a><a href="${source}/COMMERCIAL-USE.md">Commercial use ${icon()}</a></div></section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#" aria-label="Kardyn home">${logo}</a><p>Small engine. Real play.</p><nav aria-label="Footer navigation"><a href="${repository}">Source ${icon()}</a><a href="${docsHome}">Docs ${icon()}</a><a href="${release}">${version} ${icon()}</a><a href="./asset-notices.txt">Asset notices</a></nav></footer>
+<footer class="wrap footer"><a class="brand" href="#" aria-label="Kardyn home">${logo}</a><p>The agent-first game engine.</p><nav aria-label="Footer navigation"><a href="${repository}">Source ${icon()}</a><a href="${docsHome}">Docs ${icon()}</a><a href="${release}">${version} ${icon()}</a><a href="./asset-notices.txt">Asset notices</a></nav></footer>
 <script type="module" src="./src/main.js"></script>
 </body></html>`; }

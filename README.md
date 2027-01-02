@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/kardyn-on-dark.svg">
+    <img alt="Kardyn website" width="224" src="public/brand/kardyn-on-light.svg">
+  </picture>
+</p>
+
 # Kardyn website
 
 A standalone static public website for stable Kardyn v0.29.0, with the third-person 3D starter template, compact entity-filtered MCP playtesting, standalone desktop export, the Signal Drift starter template, four-player Relay Arena scripted multiplayer, browser PCM WAV audio streaming, native macOS IOKit HID controller backend and the Relay Garden developer workflow. Graphite surfaces, mint accents, locally hosted Space Grotesk, and real engine captures form the visual system. The lead scene is East Dock 07, followed by playable 2D and 3D demos, native multiplayer, platform downloads, pinned developer guides and the browser player guide.

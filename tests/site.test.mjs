@@ -8,7 +8,7 @@ import record from '../src/preview.json' with { type: 'json' };
 import { previewFooter, render } from '../src/page.mjs';
 import * as releaseMeta from '../src/release.mjs';
 const { version, platforms, archive, demos, demoRoot, install, browserGuide, upgradeGuide, docsHome, source, commit } = releaseMeta;
-import { enhance } from '../src/enhance.mjs';
+import { enhance, enhanceDemos } from '../src/enhance.mjs';
 
 const html = render();
 const { document } = parseHTML(html);
@@ -240,9 +240,9 @@ test('clipboard unavailable keeps copy hidden; rejected write has an accessible 
 });
 
 
-test('Soundcheck highlight preserves the hero and demos and pins native feature guides', () => {
-  assert.ok(document.querySelector('.hero-scene img').getAttribute('src').includes('fps-3d'));
-  assert.match(document.querySelector('.hero-scene img').getAttribute('alt'), /industrial dock/i);
+test('Soundcheck highlight preserves the FPS demo and pins native feature guides', () => {
+  assert.ok(document.querySelector('.demo-card img[src*="fps-3d"]').getAttribute('src').includes('fps-3d'));
+  assert.match(document.querySelector('.demo-card img[src*="fps-3d"]').getAttribute('alt'), /industrial dock/i);
   const feature = document.querySelector('.release-feature');
   assert.ok(feature.querySelector('img').getAttribute('src').includes('soundcheck'));
   for (const guide of ['soundcheck','audio-mixing','menu-controls','input-profiles']) {
@@ -300,7 +300,7 @@ test('released browser player separates crossplay, hardware checks and physics l
   assert.ok(browser.querySelector(`a[href="${upgradeGuide}"]`));
   assert.ok(!html.includes('guide/browser-preview'));
   assert.doesNotMatch(browser.textContent, /in development/i);
-  assert.match(document.getElementById('play').textContent, /Sparkshift above is a single-player maze chase/);
+  assert.match(document.getElementById('play').textContent, /Sparkshift is a single-player maze chase/);
 });
 
 test('Relay Garden links to the preview until the developer workflow ships', () => {
@@ -610,4 +610,32 @@ test('the Sparkshift card opens a playable export under the website base path', 
   assert.match(game.querySelector('script[type=module]').textContent, /requestAnimationFrame\(frame\)/);
   const image = new URL(game.querySelector('meta[property="og:image"]').content);
   assert.ok(existsSync(image.pathname.replace(/^\/website\//, 'dist/')));
+});
+
+test('hero illustration, home logo and sharing card use the brand assets', async () => {
+  assert.match(document.querySelector('.header .brand img').getAttribute('src'), /brand\/kardyn-on-dark.svg$/);
+  assert.match(document.querySelector('.hero-art').getAttribute('alt'), /illustration/i);
+  assert.equal(document.querySelector('[property="og:image"]').getAttribute('content'),
+    'https://kardynlabs.github.io/website/brand/social.png');
+  for (const width of [960, 1774]) {
+    assert.equal((await sharp(`dist/brand/threshold-${width}.webp`).metadata()).width, width);
+  }
+});
+
+test('all demos work without scripting and filters announce visible games', () => {
+  const { document: doc } = parseHTML(html);
+  const group = doc.querySelector('.game-filter');
+  assert.ok(group.hidden);
+  assert.equal(doc.querySelectorAll('.demo-card:not([hidden])').length, 5);
+  enhanceDemos(doc);
+  assert.ok(!group.hidden);
+  for (const [dimension, count] of [['2D', 3], ['3D', 2], ['all', 5]]) {
+    const button = group.querySelector(`[data-filter="${dimension}"]`);
+    button.click();
+    assert.deepEqual([...group.querySelectorAll('[aria-pressed="true"]')], [button]);
+    const visible = doc.querySelectorAll('.demo-card:not([hidden])');
+    assert.equal(visible.length, count);
+    assert.ok([...visible].every(card => dimension === 'all' || card.dataset.dimension === dimension));
+    assert.equal(doc.getElementById('demo-count').textContent, `Showing ${count} games.`);
+  }
 });

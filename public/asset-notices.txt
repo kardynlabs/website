@@ -47,3 +47,8 @@ Third-person 3D timed-challenge media in images/v023-timed-challenge-poster.webp
 Copyright (c) 2026 Youhana Sheriff and contributors
 Kardyn Community License v1.0: see kardyn-license.txt.
 Captured from native 60 Hz third-person 3D gameplay runs demonstrating a 1-second (60-tick) gold-medal threshold customization (44-tick ability combo clear and 110-tick normal melee clear).
+
+Kardyn visual identity
+The wordmark, split K symbol, Threshold illustration and social preview in
+brand/ are Kardyn brand assets. Threshold is promotional artwork. The demo
+gallery uses separate captures from the games.

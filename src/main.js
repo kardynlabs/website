@@ -1,4 +1,5 @@
 import '@fontsource-variable/space-grotesk';
-import { enhance } from './enhance.mjs';
+import { enhance, enhanceDemos } from './enhance.mjs';
 
 enhance(document, navigator);
+enhanceDemos(document);
